@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons/discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http_1;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons/discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Google Service Management allows service producers to publish their services
