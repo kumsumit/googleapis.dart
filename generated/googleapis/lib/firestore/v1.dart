@@ -1580,6 +1580,27 @@ class ProjectsDatabasesDocumentsResource {
   /// Document.fields for a field path syntax reference.
   ///
   /// [requestOptions_requestTags] - Optional. The request tags for the request.
+  /// Request tags are user-provided strings used for usage monitoring, cost
+  /// management, and observability. Callers can associate custom application
+  /// context (such as component, microservice, feature name, or operation type)
+  /// with database requests. These tags are collected and aggregated in usage
+  /// and monitoring reports, allowing billable operations and usage metrics to
+  /// be sliced and analyzed by tag. These tags *only* show up in monitoring and
+  /// are visible in administrative operations (such as usage reports). They do
+  /// not affect data storage, query semantics, or request execution.
+  /// Cardinality and Best Practices: - Request tags are most effective when
+  /// using a bounded set of distinct values (e.g., fewer than 100 distinct tags
+  /// across an entire database). Using a large number of distinct tags may
+  /// result in tags being omitted from top usage dashboards. - Use structured
+  /// identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and
+  /// avoid high-cardinality values such as UUIDs, request IDs, timestamps, user
+  /// IDs, or document keys. - Do not include sensitive data or personally
+  /// identifiable information (PII) in request tags, as they show up in
+  /// administrative monitoring. The tags are processed as follows: - Leading
+  /// and trailing whitespace is trimmed. - Empty tags (after trimming) are
+  /// filtered out. - Truncated to a maximum of 510 characters. - Deduplicated
+  /// within the same request. - Limited to a maximum of 50 tags per request
+  /// (excess tags are silently discarded).
   ///
   /// [$fields] - Selector specifying which fields to include in a partial
   /// response.
@@ -1641,6 +1662,27 @@ class ProjectsDatabasesDocumentsResource {
   /// aligned.
   ///
   /// [requestOptions_requestTags] - Optional. The request tags for the request.
+  /// Request tags are user-provided strings used for usage monitoring, cost
+  /// management, and observability. Callers can associate custom application
+  /// context (such as component, microservice, feature name, or operation type)
+  /// with database requests. These tags are collected and aggregated in usage
+  /// and monitoring reports, allowing billable operations and usage metrics to
+  /// be sliced and analyzed by tag. These tags *only* show up in monitoring and
+  /// are visible in administrative operations (such as usage reports). They do
+  /// not affect data storage, query semantics, or request execution.
+  /// Cardinality and Best Practices: - Request tags are most effective when
+  /// using a bounded set of distinct values (e.g., fewer than 100 distinct tags
+  /// across an entire database). Using a large number of distinct tags may
+  /// result in tags being omitted from top usage dashboards. - Use structured
+  /// identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and
+  /// avoid high-cardinality values such as UUIDs, request IDs, timestamps, user
+  /// IDs, or document keys. - Do not include sensitive data or personally
+  /// identifiable information (PII) in request tags, as they show up in
+  /// administrative monitoring. The tags are processed as follows: - Leading
+  /// and trailing whitespace is trimmed. - Empty tags (after trimming) are
+  /// filtered out. - Truncated to a maximum of 510 characters. - Deduplicated
+  /// within the same request. - Limited to a maximum of 50 tags per request
+  /// (excess tags are silently discarded).
   ///
   /// [$fields] - Selector specifying which fields to include in a partial
   /// response.
@@ -1743,6 +1785,27 @@ class ProjectsDatabasesDocumentsResource {
   /// timestamp within the past 7 days.
   ///
   /// [requestOptions_requestTags] - Optional. The request tags for the request.
+  /// Request tags are user-provided strings used for usage monitoring, cost
+  /// management, and observability. Callers can associate custom application
+  /// context (such as component, microservice, feature name, or operation type)
+  /// with database requests. These tags are collected and aggregated in usage
+  /// and monitoring reports, allowing billable operations and usage metrics to
+  /// be sliced and analyzed by tag. These tags *only* show up in monitoring and
+  /// are visible in administrative operations (such as usage reports). They do
+  /// not affect data storage, query semantics, or request execution.
+  /// Cardinality and Best Practices: - Request tags are most effective when
+  /// using a bounded set of distinct values (e.g., fewer than 100 distinct tags
+  /// across an entire database). Using a large number of distinct tags may
+  /// result in tags being omitted from top usage dashboards. - Use structured
+  /// identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and
+  /// avoid high-cardinality values such as UUIDs, request IDs, timestamps, user
+  /// IDs, or document keys. - Do not include sensitive data or personally
+  /// identifiable information (PII) in request tags, as they show up in
+  /// administrative monitoring. The tags are processed as follows: - Leading
+  /// and trailing whitespace is trimmed. - Empty tags (after trimming) are
+  /// filtered out. - Truncated to a maximum of 510 characters. - Deduplicated
+  /// within the same request. - Limited to a maximum of 50 tags per request
+  /// (excess tags are silently discarded).
   ///
   /// [transaction] - Reads the document in a transaction.
   ///
@@ -1828,6 +1891,27 @@ class ProjectsDatabasesDocumentsResource {
   /// Requests with `recursive` may not specify `show_missing`.
   ///
   /// [requestOptions_requestTags] - Optional. The request tags for the request.
+  /// Request tags are user-provided strings used for usage monitoring, cost
+  /// management, and observability. Callers can associate custom application
+  /// context (such as component, microservice, feature name, or operation type)
+  /// with database requests. These tags are collected and aggregated in usage
+  /// and monitoring reports, allowing billable operations and usage metrics to
+  /// be sliced and analyzed by tag. These tags *only* show up in monitoring and
+  /// are visible in administrative operations (such as usage reports). They do
+  /// not affect data storage, query semantics, or request execution.
+  /// Cardinality and Best Practices: - Request tags are most effective when
+  /// using a bounded set of distinct values (e.g., fewer than 100 distinct tags
+  /// across an entire database). Using a large number of distinct tags may
+  /// result in tags being omitted from top usage dashboards. - Use structured
+  /// identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and
+  /// avoid high-cardinality values such as UUIDs, request IDs, timestamps, user
+  /// IDs, or document keys. - Do not include sensitive data or personally
+  /// identifiable information (PII) in request tags, as they show up in
+  /// administrative monitoring. The tags are processed as follows: - Leading
+  /// and trailing whitespace is trimmed. - Empty tags (after trimming) are
+  /// filtered out. - Truncated to a maximum of 510 characters. - Deduplicated
+  /// within the same request. - Limited to a maximum of 50 tags per request
+  /// (excess tags are silently discarded).
   ///
   /// [showMissing] - If the list should show missing documents. A document is
   /// missing if it does not exist, but there are sub-documents nested
@@ -1983,6 +2067,27 @@ class ProjectsDatabasesDocumentsResource {
   /// Requests with `recursive` may not specify `show_missing`.
   ///
   /// [requestOptions_requestTags] - Optional. The request tags for the request.
+  /// Request tags are user-provided strings used for usage monitoring, cost
+  /// management, and observability. Callers can associate custom application
+  /// context (such as component, microservice, feature name, or operation type)
+  /// with database requests. These tags are collected and aggregated in usage
+  /// and monitoring reports, allowing billable operations and usage metrics to
+  /// be sliced and analyzed by tag. These tags *only* show up in monitoring and
+  /// are visible in administrative operations (such as usage reports). They do
+  /// not affect data storage, query semantics, or request execution.
+  /// Cardinality and Best Practices: - Request tags are most effective when
+  /// using a bounded set of distinct values (e.g., fewer than 100 distinct tags
+  /// across an entire database). Using a large number of distinct tags may
+  /// result in tags being omitted from top usage dashboards. - Use structured
+  /// identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and
+  /// avoid high-cardinality values such as UUIDs, request IDs, timestamps, user
+  /// IDs, or document keys. - Do not include sensitive data or personally
+  /// identifiable information (PII) in request tags, as they show up in
+  /// administrative monitoring. The tags are processed as follows: - Leading
+  /// and trailing whitespace is trimmed. - Empty tags (after trimming) are
+  /// filtered out. - Truncated to a maximum of 510 characters. - Deduplicated
+  /// within the same request. - Limited to a maximum of 50 tags per request
+  /// (excess tags are silently discarded).
   ///
   /// [showMissing] - If the list should show missing documents. A document is
   /// missing if it does not exist, but there are sub-documents nested
@@ -2117,6 +2222,27 @@ class ProjectsDatabasesDocumentsResource {
   /// Document.fields for a field path syntax reference.
   ///
   /// [requestOptions_requestTags] - Optional. The request tags for the request.
+  /// Request tags are user-provided strings used for usage monitoring, cost
+  /// management, and observability. Callers can associate custom application
+  /// context (such as component, microservice, feature name, or operation type)
+  /// with database requests. These tags are collected and aggregated in usage
+  /// and monitoring reports, allowing billable operations and usage metrics to
+  /// be sliced and analyzed by tag. These tags *only* show up in monitoring and
+  /// are visible in administrative operations (such as usage reports). They do
+  /// not affect data storage, query semantics, or request execution.
+  /// Cardinality and Best Practices: - Request tags are most effective when
+  /// using a bounded set of distinct values (e.g., fewer than 100 distinct tags
+  /// across an entire database). Using a large number of distinct tags may
+  /// result in tags being omitted from top usage dashboards. - Use structured
+  /// identifiers (for example: `app=cart`, `env=prod`, `service=checkout`) and
+  /// avoid high-cardinality values such as UUIDs, request IDs, timestamps, user
+  /// IDs, or document keys. - Do not include sensitive data or personally
+  /// identifiable information (PII) in request tags, as they show up in
+  /// administrative monitoring. The tags are processed as follows: - Leading
+  /// and trailing whitespace is trimmed. - Empty tags (after trimming) are
+  /// filtered out. - Truncated to a maximum of 510 characters. - Deduplicated
+  /// within the same request. - Limited to a maximum of 50 tags per request
+  /// (excess tags are silently discarded).
   ///
   /// [updateMask_fieldPaths] - The list of field paths in the mask. See
   /// Document.fields for a field path syntax reference.
@@ -5866,7 +5992,48 @@ class GoogleFirestoreAdminV1Index {
   /// Optional.
   GoogleFirestoreAdminV1SearchIndexOptions? searchIndexOptions;
 
-  /// The number of shards for the index.
+  /// The number of physical shards for the index.
+  ///
+  /// In Cloud Firestore, data and index entries are stored in contiguous,
+  /// ordered key ranges called splits. While document keys within a collection
+  /// are hashed to distribute write traffic across splits, secondary index
+  /// entries are ordered lexicographically by their indexed field values. When
+  /// an index contains fields with sequential or monotonically increasing or
+  /// decreasing values (such as timestamps or auto-incrementing IDs), every
+  /// incoming index write targets the boundary of the index keyspace on a
+  /// single split. Because sequential writes continuously advance to the newest
+  /// split at the edge of the range, automatic load-based splitting cannot
+  /// divide the write traffic across storage servers. Under high write rates,
+  /// this concentration creates an append hotspot on that single split,
+  /// resulting in elevated write latency, contention errors, and transaction
+  /// aborts. Sharded indexes solve this write bottleneck by hash partitioning
+  /// the secondary index keyspace. When `shard_count` is configured to N,
+  /// Firestore automatically prepends a virtual computed shard field (with
+  /// values from 0 to N-1) as the leading field of the index. This splits a
+  /// single sequential key range into N independent key ranges, uniformly
+  /// scattering adjacent writes across distinct splits and storage servers to
+  /// enable linear write scaling. Query trade-offs: Hash partitioning trades
+  /// query performance for write throughput. Because matching index entries are
+  /// scattered across all shards, queries executing against a sharded index
+  /// cannot read from a single contiguous range. The query engine must fan out
+  /// parallel seeks across all N shards and merge the ordered results. Even
+  /// index point lookups and queries with `LIMIT 1` must seek across all N
+  /// shards. Sizing and best practices: - Indexes cannot be updated in-place.
+  /// `shard_count` is immutable once an index is created; to "reshard" an
+  /// index, create a new index with the desired `shard_count` and delete the
+  /// original index. - Use sharded indexes only for indexes experiencing write
+  /// bottlenecks (typically exceeding 500-1,000 writes/sec) on sequential or
+  /// timestamp fields. - Do not shard indexes on uniformly distributed fields
+  /// (such as UUIDs or hash tokens), where writes naturally spread across
+  /// splits without sharding. Sharding uniform indexes adds query overhead
+  /// without improving write throughput. - Do not shard read-heavy or low-write
+  /// collections. - Size `shard_count` based on expected peak write throughput.
+  /// Because a single split sustains roughly 500-1,000 writes/sec on sequential
+  /// keys, estimate `shard_count ≈ ceil(peak_write_qps / 500)`. - e.g., 4 for
+  /// up to ~2,000-4,000 writes/sec, 16 for up to ~10,000+ writes/sec. - Setting
+  /// an excessively high shard count produces diminishing write returns while
+  /// needlessly increasing read latency and seek costs. If \<= 1, the index is
+  /// unsharded (1 physical shard).
   ///
   /// Optional.
   core.int? shardCount;
@@ -6507,7 +6674,8 @@ class GoogleFirestoreAdminV1SearchConfig {
 class GoogleFirestoreAdminV1SearchGeoSpec {
   /// Disables geoJSON indexing for the field.
   ///
-  /// By default, geoJSON points are indexed.
+  /// By default, geoJSON points are indexed. Firestore GeoPoints are indexed
+  /// regardless of the value of this field.
   ///
   /// Optional.
   core.bool? geoJsonIndexingDisabled;
@@ -7549,27 +7717,8 @@ class ReadWrite {
   }
 }
 
-/// Options for a server request.
-class RequestOptions {
-  /// The request tags for the request.
-  ///
-  /// Optional.
-  core.List<core.String>? requestTags;
-
-  RequestOptions({this.requestTags});
-
-  RequestOptions.fromJson(core.Map json_)
-    : this(
-        requestTags: (json_['requestTags'] as core.List?)
-            ?.map((value) => value as core.String)
-            .toList(),
-      );
-
-  core.Map<core.String, core.dynamic> toJson() {
-    final requestTags = this.requestTags;
-    return {'requestTags': ?requestTags};
-  }
-}
+/// Options for a request.
+typedef RequestOptions = $RequestOptions;
 
 /// The request for Firestore.Rollback.
 class RollbackRequest {

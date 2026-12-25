@@ -2582,10 +2582,6 @@ class ProjectsLocationsSourceUploadsResource {
   ///
   /// [uploadMedia] - The media to upload.
   ///
-  /// [uploadOptions] - Options for the media upload. Streaming Media without
-  /// the length being known ahead of time is only supported via resumable
-  /// uploads.
-  ///
   /// Completes with a [GoogleCloudRunV2UploadSourceResponse].
   ///
   /// Completes with a [commons.ApiRequestError] if the API endpoint returned an
@@ -2597,7 +2593,6 @@ class ProjectsLocationsSourceUploadsResource {
     GoogleCloudRunV2UploadSourceRequest request,
     core.String parent, {
     core.String? $fields,
-    commons.UploadOptions uploadOptions = commons.UploadOptions.defaultOptions,
     commons.Media? uploadMedia,
   }) async {
     final body_ = convert.json.encode(request);
@@ -2608,11 +2603,6 @@ class ProjectsLocationsSourceUploadsResource {
     core.String url_;
     if (uploadMedia == null) {
       url_ = 'v2/' + core.Uri.encodeFull('$parent') + ':uploadSource';
-    } else if (uploadOptions is commons.ResumableUploadOptions) {
-      url_ =
-          '/resumable/upload/v2/' +
-          core.Uri.encodeFull('$parent') +
-          ':uploadSource';
     } else {
       url_ = '/upload/v2/' + core.Uri.encodeFull('$parent') + ':uploadSource';
     }
@@ -2623,7 +2613,7 @@ class ProjectsLocationsSourceUploadsResource {
       body: body_,
       queryParams: queryParams_,
       uploadMedia: uploadMedia,
-      uploadOptions: uploadOptions,
+      uploadOptions: commons.UploadOptions.defaultOptions,
     );
     return GoogleCloudRunV2UploadSourceResponse.fromJson(
       response_ as core.Map<core.String, core.dynamic>,
@@ -3229,6 +3219,35 @@ class ProjectsLocationsWorkerPoolsRevisionsResource {
   }
 }
 
+/// Configuration for Ambient Networking.
+class GoogleCloudRunV2AmbientNetworking {
+  /// The ambient networking scope of the instance.
+  /// Possible string values are:
+  /// - "AMBIENT_SCOPE_UNSPECIFIED" : Unspecified.
+  /// - "AMBIENT_SCOPE_REGIONAL" : Regional ambient networking.
+  /// - "AMBIENT_SCOPE_GLOBAL" : Global ambient networking.
+  core.String? ambientScope;
+
+  /// Whether ambient networking is enabled.
+  ///
+  /// Optional.
+  core.bool? enabled;
+
+  GoogleCloudRunV2AmbientNetworking({this.ambientScope, this.enabled});
+
+  GoogleCloudRunV2AmbientNetworking.fromJson(core.Map json_)
+    : this(
+        ambientScope: json_['ambientScope'] as core.String?,
+        enabled: json_['enabled'] as core.bool?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final ambientScope = this.ambientScope;
+    final enabled = this.enabled;
+    return {'ambientScope': ?ambientScope, 'enabled': ?enabled};
+  }
+}
+
 /// Settings for Binary Authorization feature.
 class GoogleCloudRunV2BinaryAuthorization {
   /// If present, indicates to use Breakglass using this justification.
@@ -3330,8 +3349,8 @@ class GoogleCloudRunV2BuildConfig {
   /// The Cloud Storage bucket URI where the function source code is located.
   core.String? sourceLocation;
 
-  /// Name of the Cloud Build Custom Worker Pool that should be used to build
-  /// the Cloud Run function.
+  /// Name of the Cloud Build private pool that should be used to build the
+  /// Cloud Run function.
   ///
   /// The format of this field is
   /// `projects/{project}/locations/{region}/workerPools/{workerPool}` where
@@ -3394,6 +3413,141 @@ class GoogleCloudRunV2BuildConfig {
   }
 }
 
+/// Build configuration for a container.
+class GoogleCloudRunV2BuildConfiguration {
+  /// Builds the source using Buildpacks.
+  ///
+  /// Optional.
+  GoogleCloudRunV2BuildConfigurationBuildpacksBuild? buildpacksBuild;
+
+  /// Builds the source using Docker.
+  ///
+  /// Optional.
+  GoogleCloudRunV2BuildConfigurationDockerBuild? dockerBuild;
+
+  /// Artifact Registry URI to store the built image.
+  ///
+  /// Required.
+  core.String? imageRepositoryUri;
+
+  /// The service account to use for the build.
+  ///
+  /// Its resource name in the format
+  /// `projects/{project}/serviceAccounts/{email}`.
+  ///
+  /// Optional.
+  core.String? serviceAccount;
+
+  /// Tags to add to the build.
+  ///
+  /// Optional.
+  core.List<core.String>? tags;
+
+  /// Configuration for the worker.
+  ///
+  /// Optional.
+  GoogleCloudRunV2WorkerConfiguration? workerConfiguration;
+
+  GoogleCloudRunV2BuildConfiguration({
+    this.buildpacksBuild,
+    this.dockerBuild,
+    this.imageRepositoryUri,
+    this.serviceAccount,
+    this.tags,
+    this.workerConfiguration,
+  });
+
+  GoogleCloudRunV2BuildConfiguration.fromJson(core.Map json_)
+    : this(
+        buildpacksBuild: json_.containsKey('buildpacksBuild')
+            ? GoogleCloudRunV2BuildConfigurationBuildpacksBuild.fromJson(
+                json_['buildpacksBuild'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        dockerBuild: json_.containsKey('dockerBuild')
+            ? GoogleCloudRunV2BuildConfigurationDockerBuild.fromJson(
+                json_['dockerBuild'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        imageRepositoryUri: json_['imageRepositoryUri'] as core.String?,
+        serviceAccount: json_['serviceAccount'] as core.String?,
+        tags: (json_['tags'] as core.List?)
+            ?.map((value) => value as core.String)
+            .toList(),
+        workerConfiguration: json_.containsKey('workerConfiguration')
+            ? GoogleCloudRunV2WorkerConfiguration.fromJson(
+                json_['workerConfiguration']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final buildpacksBuild = this.buildpacksBuild;
+    final dockerBuild = this.dockerBuild;
+    final imageRepositoryUri = this.imageRepositoryUri;
+    final serviceAccount = this.serviceAccount;
+    final tags = this.tags;
+    final workerConfiguration = this.workerConfiguration;
+    return {
+      'buildpacksBuild': ?buildpacksBuild,
+      'dockerBuild': ?dockerBuild,
+      'imageRepositoryUri': ?imageRepositoryUri,
+      'serviceAccount': ?serviceAccount,
+      'tags': ?tags,
+      'workerConfiguration': ?workerConfiguration,
+    };
+  }
+}
+
+/// Buildpacks build configuration.
+class GoogleCloudRunV2BuildConfigurationBuildpacksBuild {
+  /// Specify base image other than the default.
+  ///
+  /// Optional.
+  core.String? buildBaseImageUri;
+
+  /// Cache image URI.
+  ///
+  /// Optional.
+  core.String? cacheImageUri;
+
+  /// Environment variables for the build.
+  ///
+  /// Optional.
+  core.Map<core.String, core.String>? environmentVariables;
+
+  GoogleCloudRunV2BuildConfigurationBuildpacksBuild({
+    this.buildBaseImageUri,
+    this.cacheImageUri,
+    this.environmentVariables,
+  });
+
+  GoogleCloudRunV2BuildConfigurationBuildpacksBuild.fromJson(core.Map json_)
+    : this(
+        buildBaseImageUri: json_['buildBaseImageUri'] as core.String?,
+        cacheImageUri: json_['cacheImageUri'] as core.String?,
+        environmentVariables:
+            (json_['environmentVariables']
+                    as core.Map<core.String, core.dynamic>?)
+                ?.map((key, value) => core.MapEntry(key, value as core.String)),
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final buildBaseImageUri = this.buildBaseImageUri;
+    final cacheImageUri = this.cacheImageUri;
+    final environmentVariables = this.environmentVariables;
+    return {
+      'buildBaseImageUri': ?buildBaseImageUri,
+      'cacheImageUri': ?cacheImageUri,
+      'environmentVariables': ?environmentVariables,
+    };
+  }
+}
+
+/// Docker build configuration.
+typedef GoogleCloudRunV2BuildConfigurationDockerBuild = $Empty;
+
 /// Build information of the image.
 class GoogleCloudRunV2BuildInfo {
   /// Entry point of the function when the image is a Cloud Run function.
@@ -3420,6 +3574,42 @@ class GoogleCloudRunV2BuildInfo {
     return {
       'functionTarget': ?functionTarget,
       'sourceLocation': ?sourceLocation,
+    };
+  }
+}
+
+/// BuildStatus holds the status of a build.
+class GoogleCloudRunV2BuildStatus {
+  /// The log URL for the Cloud Build execution.
+  core.String? cloudBuildLogUrl;
+
+  /// The message details of the build.
+  core.String? message;
+
+  /// The status of the build.
+  core.String? status;
+
+  GoogleCloudRunV2BuildStatus({
+    this.cloudBuildLogUrl,
+    this.message,
+    this.status,
+  });
+
+  GoogleCloudRunV2BuildStatus.fromJson(core.Map json_)
+    : this(
+        cloudBuildLogUrl: json_['cloudBuildLogUrl'] as core.String?,
+        message: json_['message'] as core.String?,
+        status: json_['status'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final cloudBuildLogUrl = this.cloudBuildLogUrl;
+    final message = this.message;
+    final status = this.status;
+    return {
+      'cloudBuildLogUrl': ?cloudBuildLogUrl,
+      'message': ?message,
+      'status': ?status,
     };
   }
 }
@@ -3545,6 +3735,36 @@ class GoogleCloudRunV2CancelExecutionRequest {
     final etag = this.etag;
     final validateOnly = this.validateOnly;
     return {'etag': ?etag, 'validateOnly': ?validateOnly};
+  }
+}
+
+/// Configuration for Cloud Build worker.
+class GoogleCloudRunV2CloudBuildWorkerConfiguration {
+  /// The machine type for the Cloud Build worker.
+  ///
+  /// Optional.
+  core.String? machineType;
+
+  /// The name of the Cloud Build worker pool.
+  ///
+  /// Optional.
+  core.String? workerPool;
+
+  GoogleCloudRunV2CloudBuildWorkerConfiguration({
+    this.machineType,
+    this.workerPool,
+  });
+
+  GoogleCloudRunV2CloudBuildWorkerConfiguration.fromJson(core.Map json_)
+    : this(
+        machineType: json_['machineType'] as core.String?,
+        workerPool: json_['workerPool'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final machineType = this.machineType;
+    final workerPool = this.workerPool;
+    return {'machineType': ?machineType, 'workerPool': ?workerPool};
   }
 }
 
@@ -3812,6 +4032,11 @@ class GoogleCloudRunV2Container {
   /// enrolled into automatic base image update.
   core.String? baseImageUri;
 
+  /// The build configuration for the container image.
+  ///
+  /// Optional.
+  GoogleCloudRunV2BuildConfiguration? buildConfig;
+
   /// The build info of the container image.
   ///
   /// Output only.
@@ -3867,6 +4092,8 @@ class GoogleCloudRunV2Container {
 
   /// Location of the source.
   ///
+  /// This field is only supported in Cloud Run Service.
+  ///
   /// Optional.
   GoogleCloudRunV2SourceCode? sourceCode;
 
@@ -3889,6 +4116,7 @@ class GoogleCloudRunV2Container {
   GoogleCloudRunV2Container({
     this.args,
     this.baseImageUri,
+    this.buildConfig,
     this.buildInfo,
     this.command,
     this.dependsOn,
@@ -3912,6 +4140,11 @@ class GoogleCloudRunV2Container {
             ?.map((value) => value as core.String)
             .toList(),
         baseImageUri: json_['baseImageUri'] as core.String?,
+        buildConfig: json_.containsKey('buildConfig')
+            ? GoogleCloudRunV2BuildConfiguration.fromJson(
+                json_['buildConfig'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         buildInfo: json_.containsKey('buildInfo')
             ? GoogleCloudRunV2BuildInfo.fromJson(
                 json_['buildInfo'] as core.Map<core.String, core.dynamic>,
@@ -3978,6 +4211,7 @@ class GoogleCloudRunV2Container {
   core.Map<core.String, core.dynamic> toJson() {
     final args = this.args;
     final baseImageUri = this.baseImageUri;
+    final buildConfig = this.buildConfig;
     final buildInfo = this.buildInfo;
     final command = this.command;
     final dependsOn = this.dependsOn;
@@ -3996,6 +4230,7 @@ class GoogleCloudRunV2Container {
     return {
       'args': ?args,
       'baseImageUri': ?baseImageUri,
+      'buildConfig': ?buildConfig,
       'buildInfo': ?buildInfo,
       'command': ?command,
       'dependsOn': ?dependsOn,
@@ -4099,6 +4334,11 @@ class GoogleCloudRunV2ContainerPort {
 /// ContainerStatus holds the information of container name and image digest
 /// value.
 class GoogleCloudRunV2ContainerStatus {
+  /// The build status of the container image.
+  ///
+  /// Output only.
+  GoogleCloudRunV2BuildStatus? buildStatus;
+
   /// ImageDigest holds the resolved digest for the image specified and resolved
   /// during the creation of Revision.
   ///
@@ -4109,18 +4349,32 @@ class GoogleCloudRunV2ContainerStatus {
   /// The name of the container, if specified.
   core.String? name;
 
-  GoogleCloudRunV2ContainerStatus({this.imageDigest, this.name});
+  GoogleCloudRunV2ContainerStatus({
+    this.buildStatus,
+    this.imageDigest,
+    this.name,
+  });
 
   GoogleCloudRunV2ContainerStatus.fromJson(core.Map json_)
     : this(
+        buildStatus: json_.containsKey('buildStatus')
+            ? GoogleCloudRunV2BuildStatus.fromJson(
+                json_['buildStatus'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         imageDigest: json_['imageDigest'] as core.String?,
         name: json_['name'] as core.String?,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
+    final buildStatus = this.buildStatus;
     final imageDigest = this.imageDigest;
     final name = this.name;
-    return {'imageDigest': ?imageDigest, 'name': ?name};
+    return {
+      'buildStatus': ?buildStatus,
+      'imageDigest': ?imageDigest,
+      'name': ?name,
+    };
   }
 }
 
@@ -4889,8 +5143,29 @@ class GoogleCloudRunV2ExportStatusResponse {
   }
 }
 
-/// Represents a volume backed by a Cloud Storage bucket using Cloud Storage
-/// FUSE.
+/// Represents a volume backed by a Filestore instance.
+class GoogleCloudRunV2FilestoreVolumeSource {
+  /// The resource name of the Filestore volume.
+  ///
+  /// Format:
+  /// `projects/{project}/locations/{location}/volumePools/{volume_pool}/volumes/{volume}`
+  ///
+  /// Required.
+  core.String? volume;
+
+  GoogleCloudRunV2FilestoreVolumeSource({this.volume});
+
+  GoogleCloudRunV2FilestoreVolumeSource.fromJson(core.Map json_)
+    : this(volume: json_['volume'] as core.String?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final volume = this.volume;
+    return {'volume': ?volume};
+  }
+}
+
+/// Represents a volume backed by a Cloud Storage bucket (mounted via Cloud
+/// Storage FUSE or as a block device disk).
 class GoogleCloudRunV2GCSVolumeSource {
   /// Cloud Storage Bucket name.
   core.String? bucket;
@@ -5361,11 +5636,21 @@ class GoogleCloudRunV2Instance {
   /// - "NEVER" : Never restart the instance.
   core.String? restartPolicy;
 
+  /// Configuration for sandboxes.
+  ///
+  /// Optional.
+  GoogleCloudRunV2SandboxConfiguration? sandboxes;
+
   /// Reserved for future use.
   ///
   /// Output only.
   core.bool? satisfiesPzs;
   core.String? serviceAccount;
+
+  /// Enables SSH access to the Instance.
+  ///
+  /// Optional.
+  core.bool? sshEnabled;
 
   /// The Condition of this Instance, containing its readiness status, and
   /// detailed error information in case it did not reach a serving state.
@@ -5437,8 +5722,10 @@ class GoogleCloudRunV2Instance {
     this.observedGeneration,
     this.reconciling,
     this.restartPolicy,
+    this.sandboxes,
     this.satisfiesPzs,
     this.serviceAccount,
+    this.sshEnabled,
     this.terminalCondition,
     this.uid,
     this.updateTime,
@@ -5515,8 +5802,14 @@ class GoogleCloudRunV2Instance {
         observedGeneration: json_['observedGeneration'] as core.String?,
         reconciling: json_['reconciling'] as core.bool?,
         restartPolicy: json_['restartPolicy'] as core.String?,
+        sandboxes: json_.containsKey('sandboxes')
+            ? GoogleCloudRunV2SandboxConfiguration.fromJson(
+                json_['sandboxes'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         satisfiesPzs: json_['satisfiesPzs'] as core.bool?,
         serviceAccount: json_['serviceAccount'] as core.String?,
+        sshEnabled: json_['sshEnabled'] as core.bool?,
         terminalCondition: json_.containsKey('terminalCondition')
             ? GoogleCloudRunV2Condition.fromJson(
                 json_['terminalCondition']
@@ -5574,8 +5867,10 @@ class GoogleCloudRunV2Instance {
     final observedGeneration = this.observedGeneration;
     final reconciling = this.reconciling;
     final restartPolicy = this.restartPolicy;
+    final sandboxes = this.sandboxes;
     final satisfiesPzs = this.satisfiesPzs;
     final serviceAccount = this.serviceAccount;
+    final sshEnabled = this.sshEnabled;
     final terminalCondition = this.terminalCondition;
     final uid = this.uid;
     final updateTime = this.updateTime;
@@ -5614,8 +5909,10 @@ class GoogleCloudRunV2Instance {
       'observedGeneration': ?observedGeneration,
       'reconciling': ?reconciling,
       'restartPolicy': ?restartPolicy,
+      'sandboxes': ?sandboxes,
       'satisfiesPzs': ?satisfiesPzs,
       'serviceAccount': ?serviceAccount,
+      'sshEnabled': ?sshEnabled,
       'terminalCondition': ?terminalCondition,
       'uid': ?uid,
       'updateTime': ?updateTime,
@@ -5769,6 +6066,16 @@ class GoogleCloudRunV2Job {
   ///
   /// Output only.
   core.String? expireTime;
+
+  /// The functional type of the Job.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "FUNCTIONAL_TYPE_UNSPECIFIED" : Specifies that the functional type is
+  /// unspecified.
+  /// - "FUNCTIONAL_TYPE_AGENT" : Represents an AGENT functional type.
+  /// - "FUNCTIONAL_TYPE_MCP_SERVER" : Represents an MCP_SERVER functional type.
+  core.String? functionalType;
 
   /// A number that monotonically increases every time the user modifies the
   /// desired state.
@@ -5931,6 +6238,7 @@ class GoogleCloudRunV2Job {
     this.etag,
     this.executionCount,
     this.expireTime,
+    this.functionalType,
     this.generation,
     this.labels,
     this.lastModifier,
@@ -5975,6 +6283,7 @@ class GoogleCloudRunV2Job {
         etag: json_['etag'] as core.String?,
         executionCount: json_['executionCount'] as core.int?,
         expireTime: json_['expireTime'] as core.String?,
+        functionalType: json_['functionalType'] as core.String?,
         generation: json_['generation'] as core.String?,
         labels: (json_['labels'] as core.Map<core.String, core.dynamic>?)?.map(
           (key, value) => core.MapEntry(key, value as core.String),
@@ -6020,6 +6329,7 @@ class GoogleCloudRunV2Job {
     final etag = this.etag;
     final executionCount = this.executionCount;
     final expireTime = this.expireTime;
+    final functionalType = this.functionalType;
     final generation = this.generation;
     final labels = this.labels;
     final lastModifier = this.lastModifier;
@@ -6047,6 +6357,7 @@ class GoogleCloudRunV2Job {
       'etag': ?etag,
       'executionCount': ?executionCount,
       'expireTime': ?expireTime,
+      'functionalType': ?functionalType,
       'generation': ?generation,
       'labels': ?labels,
       'lastModifier': ?lastModifier,
@@ -6669,6 +6980,11 @@ class GoogleCloudRunV2ResourceRequirements {
 /// A Revision references a container image. Revisions are only created by
 /// updates to its parent Service.
 class GoogleCloudRunV2Revision {
+  /// The ambient networking configuration for this revision.
+  ///
+  /// Output only.
+  GoogleCloudRunV2AmbientNetworking? ambientNetworking;
+
   /// Unstructured key value map that may be set by external tools to store and
   /// arbitrary metadata.
   ///
@@ -6692,6 +7008,13 @@ class GoogleCloudRunV2Revision {
   ///
   /// Output only.
   core.List<GoogleCloudRunV2Condition>? conditions;
+
+  /// Status information for each of the specified containers.
+  ///
+  /// The status includes the resolved digest for specified images.
+  ///
+  /// Output only.
+  core.List<GoogleCloudRunV2ContainerStatus>? containerStatuses;
 
   /// Holds the list which define the units of execution for this Revision.
   core.List<GoogleCloudRunV2Container>? containers;
@@ -6854,6 +7177,11 @@ class GoogleCloudRunV2Revision {
   /// Output only.
   core.bool? reconciling;
 
+  /// Configuration for sandboxes.
+  ///
+  /// Output only.
+  GoogleCloudRunV2SandboxConfiguration? sandboxes;
+
   /// Reserved for future use.
   ///
   /// Output only.
@@ -6910,11 +7238,18 @@ class GoogleCloudRunV2Revision {
   /// https://cloud.google.com/run/docs/configuring/connecting-vpc.
   GoogleCloudRunV2VpcAccess? vpcAccess;
 
+  /// The Revision's workload identity settings.
+  ///
+  /// Optional.
+  GoogleCloudRunV2WorkloadIdentityConfig? workloadIdentityConfig;
+
   GoogleCloudRunV2Revision({
+    this.ambientNetworking,
     this.annotations,
     this.client,
     this.clientVersion,
     this.conditions,
+    this.containerStatuses,
     this.containers,
     this.createTime,
     this.creator,
@@ -6935,6 +7270,7 @@ class GoogleCloudRunV2Revision {
     this.nodeSelector,
     this.observedGeneration,
     this.reconciling,
+    this.sandboxes,
     this.satisfiesPzs,
     this.scaling,
     this.scalingStatus,
@@ -6947,10 +7283,17 @@ class GoogleCloudRunV2Revision {
     this.updateTime,
     this.volumes,
     this.vpcAccess,
+    this.workloadIdentityConfig,
   });
 
   GoogleCloudRunV2Revision.fromJson(core.Map json_)
     : this(
+        ambientNetworking: json_.containsKey('ambientNetworking')
+            ? GoogleCloudRunV2AmbientNetworking.fromJson(
+                json_['ambientNetworking']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         annotations:
             (json_['annotations'] as core.Map<core.String, core.dynamic>?)?.map(
               (key, value) => core.MapEntry(key, value as core.String),
@@ -6960,6 +7303,13 @@ class GoogleCloudRunV2Revision {
         conditions: (json_['conditions'] as core.List?)
             ?.map(
               (value) => GoogleCloudRunV2Condition.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+        containerStatuses: (json_['containerStatuses'] as core.List?)
+            ?.map(
+              (value) => GoogleCloudRunV2ContainerStatus.fromJson(
                 value as core.Map<core.String, core.dynamic>,
               ),
             )
@@ -7000,6 +7350,11 @@ class GoogleCloudRunV2Revision {
             : null,
         observedGeneration: json_['observedGeneration'] as core.String?,
         reconciling: json_['reconciling'] as core.bool?,
+        sandboxes: json_.containsKey('sandboxes')
+            ? GoogleCloudRunV2SandboxConfiguration.fromJson(
+                json_['sandboxes'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         satisfiesPzs: json_['satisfiesPzs'] as core.bool?,
         scaling: json_.containsKey('scaling')
             ? GoogleCloudRunV2RevisionScaling.fromJson(
@@ -7034,13 +7389,21 @@ class GoogleCloudRunV2Revision {
                 json_['vpcAccess'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        workloadIdentityConfig: json_.containsKey('workloadIdentityConfig')
+            ? GoogleCloudRunV2WorkloadIdentityConfig.fromJson(
+                json_['workloadIdentityConfig']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
+    final ambientNetworking = this.ambientNetworking;
     final annotations = this.annotations;
     final client = this.client;
     final clientVersion = this.clientVersion;
     final conditions = this.conditions;
+    final containerStatuses = this.containerStatuses;
     final containers = this.containers;
     final createTime = this.createTime;
     final creator = this.creator;
@@ -7061,6 +7424,7 @@ class GoogleCloudRunV2Revision {
     final nodeSelector = this.nodeSelector;
     final observedGeneration = this.observedGeneration;
     final reconciling = this.reconciling;
+    final sandboxes = this.sandboxes;
     final satisfiesPzs = this.satisfiesPzs;
     final scaling = this.scaling;
     final scalingStatus = this.scalingStatus;
@@ -7073,11 +7437,14 @@ class GoogleCloudRunV2Revision {
     final updateTime = this.updateTime;
     final volumes = this.volumes;
     final vpcAccess = this.vpcAccess;
+    final workloadIdentityConfig = this.workloadIdentityConfig;
     return {
+      'ambientNetworking': ?ambientNetworking,
       'annotations': ?annotations,
       'client': ?client,
       'clientVersion': ?clientVersion,
       'conditions': ?conditions,
+      'containerStatuses': ?containerStatuses,
       'containers': ?containers,
       'createTime': ?createTime,
       'creator': ?creator,
@@ -7098,6 +7465,7 @@ class GoogleCloudRunV2Revision {
       'nodeSelector': ?nodeSelector,
       'observedGeneration': ?observedGeneration,
       'reconciling': ?reconciling,
+      'sandboxes': ?sandboxes,
       'satisfiesPzs': ?satisfiesPzs,
       'scaling': ?scaling,
       'scalingStatus': ?scalingStatus,
@@ -7110,6 +7478,7 @@ class GoogleCloudRunV2Revision {
       'updateTime': ?updateTime,
       'volumes': ?volumes,
       'vpcAccess': ?vpcAccess,
+      'workloadIdentityConfig': ?workloadIdentityConfig,
     };
   }
 }
@@ -7199,6 +7568,11 @@ class GoogleCloudRunV2RevisionScalingStatus {
 /// RevisionTemplate describes the data a revision should have when created from
 /// a template.
 class GoogleCloudRunV2RevisionTemplate {
+  /// The ambient networking configuration for this revision.
+  ///
+  /// Optional.
+  GoogleCloudRunV2AmbientNetworking? ambientNetworking;
+
   /// Unstructured key value map that may be set by external tools to store and
   /// arbitrary metadata.
   ///
@@ -7308,6 +7682,11 @@ class GoogleCloudRunV2RevisionTemplate {
   /// Optional.
   core.String? revision;
 
+  /// Configuration for sandboxes.
+  ///
+  /// Optional.
+  GoogleCloudRunV2SandboxConfiguration? sandboxes;
+
   /// Scaling settings for this Revision.
   ///
   /// Optional.
@@ -7351,7 +7730,13 @@ class GoogleCloudRunV2RevisionTemplate {
   /// Optional.
   GoogleCloudRunV2VpcAccess? vpcAccess;
 
+  /// The Revision's workload identity settings.
+  ///
+  /// Optional.
+  GoogleCloudRunV2WorkloadIdentityConfig? workloadIdentityConfig;
+
   GoogleCloudRunV2RevisionTemplate({
+    this.ambientNetworking,
     this.annotations,
     this.client,
     this.clientVersion,
@@ -7366,6 +7751,7 @@ class GoogleCloudRunV2RevisionTemplate {
     this.maxInstanceRequestConcurrency,
     this.nodeSelector,
     this.revision,
+    this.sandboxes,
     this.scaling,
     this.serviceAccount,
     this.serviceMesh,
@@ -7373,10 +7759,17 @@ class GoogleCloudRunV2RevisionTemplate {
     this.timeout,
     this.volumes,
     this.vpcAccess,
+    this.workloadIdentityConfig,
   });
 
   GoogleCloudRunV2RevisionTemplate.fromJson(core.Map json_)
     : this(
+        ambientNetworking: json_.containsKey('ambientNetworking')
+            ? GoogleCloudRunV2AmbientNetworking.fromJson(
+                json_['ambientNetworking']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         annotations:
             (json_['annotations'] as core.Map<core.String, core.dynamic>?)?.map(
               (key, value) => core.MapEntry(key, value as core.String),
@@ -7410,6 +7803,11 @@ class GoogleCloudRunV2RevisionTemplate {
               )
             : null,
         revision: json_['revision'] as core.String?,
+        sandboxes: json_.containsKey('sandboxes')
+            ? GoogleCloudRunV2SandboxConfiguration.fromJson(
+                json_['sandboxes'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         scaling: json_.containsKey('scaling')
             ? GoogleCloudRunV2RevisionScaling.fromJson(
                 json_['scaling'] as core.Map<core.String, core.dynamic>,
@@ -7435,9 +7833,16 @@ class GoogleCloudRunV2RevisionTemplate {
                 json_['vpcAccess'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        workloadIdentityConfig: json_.containsKey('workloadIdentityConfig')
+            ? GoogleCloudRunV2WorkloadIdentityConfig.fromJson(
+                json_['workloadIdentityConfig']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
+    final ambientNetworking = this.ambientNetworking;
     final annotations = this.annotations;
     final client = this.client;
     final clientVersion = this.clientVersion;
@@ -7452,6 +7857,7 @@ class GoogleCloudRunV2RevisionTemplate {
     final maxInstanceRequestConcurrency = this.maxInstanceRequestConcurrency;
     final nodeSelector = this.nodeSelector;
     final revision = this.revision;
+    final sandboxes = this.sandboxes;
     final scaling = this.scaling;
     final serviceAccount = this.serviceAccount;
     final serviceMesh = this.serviceMesh;
@@ -7459,7 +7865,9 @@ class GoogleCloudRunV2RevisionTemplate {
     final timeout = this.timeout;
     final volumes = this.volumes;
     final vpcAccess = this.vpcAccess;
+    final workloadIdentityConfig = this.workloadIdentityConfig;
     return {
+      'ambientNetworking': ?ambientNetworking,
       'annotations': ?annotations,
       'client': ?client,
       'clientVersion': ?clientVersion,
@@ -7474,6 +7882,7 @@ class GoogleCloudRunV2RevisionTemplate {
       'maxInstanceRequestConcurrency': ?maxInstanceRequestConcurrency,
       'nodeSelector': ?nodeSelector,
       'revision': ?revision,
+      'sandboxes': ?sandboxes,
       'scaling': ?scaling,
       'serviceAccount': ?serviceAccount,
       'serviceMesh': ?serviceMesh,
@@ -7481,6 +7890,7 @@ class GoogleCloudRunV2RevisionTemplate {
       'timeout': ?timeout,
       'volumes': ?volumes,
       'vpcAccess': ?vpcAccess,
+      'workloadIdentityConfig': ?workloadIdentityConfig,
     };
   }
 }
@@ -7523,6 +7933,136 @@ class GoogleCloudRunV2RunJobRequest {
       'etag': ?etag,
       'overrides': ?overrides,
       'validateOnly': ?validateOnly,
+    };
+  }
+}
+
+/// Configuration for sandboxes.
+class GoogleCloudRunV2SandboxConfiguration {
+  /// Sandbox templates that can be launched through the `sandbox` CLI.
+  ///
+  /// Required.
+  core.List<GoogleCloudRunV2SandboxTemplate>? templates;
+
+  GoogleCloudRunV2SandboxConfiguration({this.templates});
+
+  GoogleCloudRunV2SandboxConfiguration.fromJson(core.Map json_)
+    : this(
+        templates: (json_['templates'] as core.List?)
+            ?.map(
+              (value) => GoogleCloudRunV2SandboxTemplate.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final templates = this.templates;
+    return {'templates': ?templates};
+  }
+}
+
+/// Template for a single sandbox.
+class GoogleCloudRunV2SandboxTemplate {
+  /// Arguments to the entrypoint.
+  ///
+  /// The docker image's CMD is used if this is not provided.
+  ///
+  /// Optional.
+  core.List<core.String>? args;
+
+  /// Entrypoint array.
+  ///
+  /// Not executed within a shell. The docker image's ENTRYPOINT is used if this
+  /// is not provided.
+  ///
+  /// Optional.
+  core.List<core.String>? command;
+
+  /// List of environment variables to set in the sandbox.
+  ///
+  /// Optional.
+  core.List<GoogleCloudRunV2EnvVar>? env;
+
+  /// Name of the container image in Dockerhub or Artifact Registry.
+  ///
+  /// If the host is not provided, Dockerhub is assumed.
+  ///
+  /// Required.
+  core.String? image;
+
+  /// Name of the sandbox specified as a DNS_LABEL (RFC 1123).
+  ///
+  /// Required.
+  core.String? name;
+
+  /// Volume to mount into the container's filesystem.
+  ///
+  /// Optional.
+  core.List<GoogleCloudRunV2VolumeMount>? volumeMounts;
+
+  /// Container's working directory.
+  ///
+  /// If not specified, the container runtime's default will be used, which
+  /// might be configured in the container image.
+  ///
+  /// Optional.
+  core.String? workingDir;
+
+  GoogleCloudRunV2SandboxTemplate({
+    this.args,
+    this.command,
+    this.env,
+    this.image,
+    this.name,
+    this.volumeMounts,
+    this.workingDir,
+  });
+
+  GoogleCloudRunV2SandboxTemplate.fromJson(core.Map json_)
+    : this(
+        args: (json_['args'] as core.List?)
+            ?.map((value) => value as core.String)
+            .toList(),
+        command: (json_['command'] as core.List?)
+            ?.map((value) => value as core.String)
+            .toList(),
+        env: (json_['env'] as core.List?)
+            ?.map(
+              (value) => GoogleCloudRunV2EnvVar.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+        image: json_['image'] as core.String?,
+        name: json_['name'] as core.String?,
+        volumeMounts: (json_['volumeMounts'] as core.List?)
+            ?.map(
+              (value) => GoogleCloudRunV2VolumeMount.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+        workingDir: json_['workingDir'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final args = this.args;
+    final command = this.command;
+    final env = this.env;
+    final image = this.image;
+    final name = this.name;
+    final volumeMounts = this.volumeMounts;
+    final workingDir = this.workingDir;
+    return {
+      'args': ?args,
+      'command': ?command,
+      'env': ?env,
+      'image': ?image,
+      'name': ?name,
+      'volumeMounts': ?volumeMounts,
+      'workingDir': ?workingDir,
     };
   }
 }
@@ -7704,13 +8244,6 @@ class GoogleCloudRunV2Service {
   /// This field currently has a 512-character limit.
   core.String? description;
 
-  /// Indicates whether the Service has durable execution enabled.
-  ///
-  /// This field is immutable once the Service is created.
-  ///
-  /// Optional. Immutable.
-  core.bool? durableExecution;
-
   /// A system-generated fingerprint for this version of the resource.
   ///
   /// May be used to detect modification conflict during updates.
@@ -7723,6 +8256,16 @@ class GoogleCloudRunV2Service {
   ///
   /// Output only.
   core.String? expireTime;
+
+  /// The functional type of the Service.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "FUNCTIONAL_TYPE_UNSPECIFIED" : Specifies that the functional type is
+  /// unspecified.
+  /// - "FUNCTIONAL_TYPE_AGENT" : Represents an AGENT functional type.
+  /// - "FUNCTIONAL_TYPE_MCP_SERVER" : Represents an MCP_SERVER functional type.
+  core.String? functionalType;
 
   /// A number that monotonically increases every time the user modifies the
   /// desired state.
@@ -7978,9 +8521,9 @@ class GoogleCloudRunV2Service {
     this.defaultUriDisabled,
     this.deleteTime,
     this.description,
-    this.durableExecution,
     this.etag,
     this.expireTime,
+    this.functionalType,
     this.generation,
     this.iapEnabled,
     this.ingress,
@@ -8042,9 +8585,9 @@ class GoogleCloudRunV2Service {
         defaultUriDisabled: json_['defaultUriDisabled'] as core.bool?,
         deleteTime: json_['deleteTime'] as core.String?,
         description: json_['description'] as core.String?,
-        durableExecution: json_['durableExecution'] as core.bool?,
         etag: json_['etag'] as core.String?,
         expireTime: json_['expireTime'] as core.String?,
+        functionalType: json_['functionalType'] as core.String?,
         generation: json_['generation'] as core.String?,
         iapEnabled: json_['iapEnabled'] as core.bool?,
         ingress: json_['ingress'] as core.String?,
@@ -8119,9 +8662,9 @@ class GoogleCloudRunV2Service {
     final defaultUriDisabled = this.defaultUriDisabled;
     final deleteTime = this.deleteTime;
     final description = this.description;
-    final durableExecution = this.durableExecution;
     final etag = this.etag;
     final expireTime = this.expireTime;
+    final functionalType = this.functionalType;
     final generation = this.generation;
     final iapEnabled = this.iapEnabled;
     final ingress = this.ingress;
@@ -8160,9 +8703,9 @@ class GoogleCloudRunV2Service {
       'defaultUriDisabled': ?defaultUriDisabled,
       'deleteTime': ?deleteTime,
       'description': ?description,
-      'durableExecution': ?durableExecution,
       'etag': ?etag,
       'expireTime': ?expireTime,
+      'functionalType': ?functionalType,
       'generation': ?generation,
       'iapEnabled': ?iapEnabled,
       'ingress': ?ingress,
@@ -8288,7 +8831,7 @@ class GoogleCloudRunV2SourceCode {
   ///
   /// Source code inlined in the request. Cloud Run will store the
   /// inlined_source to Cloud Storage and replace the field with
-  /// cloud_storage_source.
+  /// cloud_storage_source. This field is only supported in Cloud Run Service.
   ///
   /// Optional.
   GoogleCloudRunV2InlinedSource? inlinedSource;
@@ -8360,10 +8903,10 @@ class GoogleCloudRunV2SourceFile {
 }
 
 /// Request message for starting an Instance.
-typedef GoogleCloudRunV2StartInstanceRequest = $InstanceRequest01;
+typedef GoogleCloudRunV2StartInstanceRequest = $InstanceRequest;
 
 /// Request message for deleting an Instance.
-typedef GoogleCloudRunV2StopInstanceRequest = $InstanceRequest01;
+typedef GoogleCloudRunV2StopInstanceRequest = $InstanceRequest;
 
 /// Location of the source in an archive file in Google Cloud Storage.
 class GoogleCloudRunV2StorageSource {
@@ -8489,8 +9032,8 @@ class GoogleCloudRunV2SubmitBuildRequest {
   /// Optional.
   core.List<core.String>? tags;
 
-  /// Name of the Cloud Build Custom Worker Pool that should be used to build
-  /// the function.
+  /// Name of the Cloud Build private pool that should be used to build the
+  /// function.
   ///
   /// The format of this field is
   /// `projects/{project}/locations/{region}/workerPools/{workerPool}` where
@@ -8791,6 +9334,9 @@ class GoogleCloudRunV2Task {
   /// Output only.
   core.int? retried;
 
+  /// Configuration for sandboxes.
+  GoogleCloudRunV2SandboxConfiguration? sandboxes;
+
   /// Reserved for future use.
   ///
   /// Output only.
@@ -8851,6 +9397,11 @@ class GoogleCloudRunV2Task {
   /// Output only.
   GoogleCloudRunV2VpcAccess? vpcAccess;
 
+  /// The Task's workload identity settings.
+  ///
+  /// Optional.
+  GoogleCloudRunV2WorkloadIdentityConfig? workloadIdentityConfig;
+
   GoogleCloudRunV2Task({
     this.annotations,
     this.completionTime,
@@ -8876,6 +9427,7 @@ class GoogleCloudRunV2Task {
     this.observedGeneration,
     this.reconciling,
     this.retried,
+    this.sandboxes,
     this.satisfiesPzs,
     this.scheduledTime,
     this.serviceAccount,
@@ -8885,6 +9437,7 @@ class GoogleCloudRunV2Task {
     this.updateTime,
     this.volumes,
     this.vpcAccess,
+    this.workloadIdentityConfig,
   });
 
   GoogleCloudRunV2Task.fromJson(core.Map json_)
@@ -8940,6 +9493,11 @@ class GoogleCloudRunV2Task {
         observedGeneration: json_['observedGeneration'] as core.String?,
         reconciling: json_['reconciling'] as core.bool?,
         retried: json_['retried'] as core.int?,
+        sandboxes: json_.containsKey('sandboxes')
+            ? GoogleCloudRunV2SandboxConfiguration.fromJson(
+                json_['sandboxes'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         satisfiesPzs: json_['satisfiesPzs'] as core.bool?,
         scheduledTime: json_['scheduledTime'] as core.String?,
         serviceAccount: json_['serviceAccount'] as core.String?,
@@ -8957,6 +9515,12 @@ class GoogleCloudRunV2Task {
         vpcAccess: json_.containsKey('vpcAccess')
             ? GoogleCloudRunV2VpcAccess.fromJson(
                 json_['vpcAccess'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        workloadIdentityConfig: json_.containsKey('workloadIdentityConfig')
+            ? GoogleCloudRunV2WorkloadIdentityConfig.fromJson(
+                json_['workloadIdentityConfig']
+                    as core.Map<core.String, core.dynamic>,
               )
             : null,
       );
@@ -8986,6 +9550,7 @@ class GoogleCloudRunV2Task {
     final observedGeneration = this.observedGeneration;
     final reconciling = this.reconciling;
     final retried = this.retried;
+    final sandboxes = this.sandboxes;
     final satisfiesPzs = this.satisfiesPzs;
     final scheduledTime = this.scheduledTime;
     final serviceAccount = this.serviceAccount;
@@ -8995,6 +9560,7 @@ class GoogleCloudRunV2Task {
     final updateTime = this.updateTime;
     final volumes = this.volumes;
     final vpcAccess = this.vpcAccess;
+    final workloadIdentityConfig = this.workloadIdentityConfig;
     return {
       'annotations': ?annotations,
       'completionTime': ?completionTime,
@@ -9020,6 +9586,7 @@ class GoogleCloudRunV2Task {
       'observedGeneration': ?observedGeneration,
       'reconciling': ?reconciling,
       'retried': ?retried,
+      'sandboxes': ?sandboxes,
       'satisfiesPzs': ?satisfiesPzs,
       'scheduledTime': ?scheduledTime,
       'serviceAccount': ?serviceAccount,
@@ -9029,6 +9596,7 @@ class GoogleCloudRunV2Task {
       'updateTime': ?updateTime,
       'volumes': ?volumes,
       'vpcAccess': ?vpcAccess,
+      'workloadIdentityConfig': ?workloadIdentityConfig,
     };
   }
 }
@@ -9126,6 +9694,11 @@ class GoogleCloudRunV2TaskTemplate {
   /// Optional.
   GoogleCloudRunV2NodeSelector? nodeSelector;
 
+  /// Configuration for sandboxes.
+  ///
+  /// Optional.
+  GoogleCloudRunV2SandboxConfiguration? sandboxes;
+
   /// Email address of the IAM service account associated with the Task of a
   /// Job.
   ///
@@ -9158,6 +9731,11 @@ class GoogleCloudRunV2TaskTemplate {
   /// Optional.
   GoogleCloudRunV2VpcAccess? vpcAccess;
 
+  /// The Task's workload identity settings.
+  ///
+  /// Optional.
+  GoogleCloudRunV2WorkloadIdentityConfig? workloadIdentityConfig;
+
   GoogleCloudRunV2TaskTemplate({
     this.containers,
     this.encryptionKey,
@@ -9165,10 +9743,12 @@ class GoogleCloudRunV2TaskTemplate {
     this.gpuZonalRedundancyDisabled,
     this.maxRetries,
     this.nodeSelector,
+    this.sandboxes,
     this.serviceAccount,
     this.timeout,
     this.volumes,
     this.vpcAccess,
+    this.workloadIdentityConfig,
   });
 
   GoogleCloudRunV2TaskTemplate.fromJson(core.Map json_)
@@ -9190,6 +9770,11 @@ class GoogleCloudRunV2TaskTemplate {
                 json_['nodeSelector'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        sandboxes: json_.containsKey('sandboxes')
+            ? GoogleCloudRunV2SandboxConfiguration.fromJson(
+                json_['sandboxes'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         serviceAccount: json_['serviceAccount'] as core.String?,
         timeout: json_['timeout'] as core.String?,
         volumes: (json_['volumes'] as core.List?)
@@ -9204,6 +9789,12 @@ class GoogleCloudRunV2TaskTemplate {
                 json_['vpcAccess'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        workloadIdentityConfig: json_.containsKey('workloadIdentityConfig')
+            ? GoogleCloudRunV2WorkloadIdentityConfig.fromJson(
+                json_['workloadIdentityConfig']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
@@ -9213,10 +9804,12 @@ class GoogleCloudRunV2TaskTemplate {
     final gpuZonalRedundancyDisabled = this.gpuZonalRedundancyDisabled;
     final maxRetries = this.maxRetries;
     final nodeSelector = this.nodeSelector;
+    final sandboxes = this.sandboxes;
     final serviceAccount = this.serviceAccount;
     final timeout = this.timeout;
     final volumes = this.volumes;
     final vpcAccess = this.vpcAccess;
+    final workloadIdentityConfig = this.workloadIdentityConfig;
     return {
       'containers': ?containers,
       'encryptionKey': ?encryptionKey,
@@ -9224,10 +9817,12 @@ class GoogleCloudRunV2TaskTemplate {
       'gpuZonalRedundancyDisabled': ?gpuZonalRedundancyDisabled,
       'maxRetries': ?maxRetries,
       'nodeSelector': ?nodeSelector,
+      'sandboxes': ?sandboxes,
       'serviceAccount': ?serviceAccount,
       'timeout': ?timeout,
       'volumes': ?volumes,
       'vpcAccess': ?vpcAccess,
+      'workloadIdentityConfig': ?workloadIdentityConfig,
     };
   }
 }
@@ -9441,6 +10036,11 @@ class GoogleCloudRunV2Volume {
   /// Ephemeral storage used as a shared volume.
   GoogleCloudRunV2EmptyDirVolumeSource? emptyDir;
 
+  /// Represents a volume backed by a Filestore instance.
+  ///
+  /// Optional.
+  GoogleCloudRunV2FilestoreVolumeSource? filestore;
+
   /// Persistent storage backed by a Google Cloud Storage bucket.
   GoogleCloudRunV2GCSVolumeSource? gcs;
 
@@ -9458,6 +10058,7 @@ class GoogleCloudRunV2Volume {
   GoogleCloudRunV2Volume({
     this.cloudSqlInstance,
     this.emptyDir,
+    this.filestore,
     this.gcs,
     this.name,
     this.nfs,
@@ -9475,6 +10076,11 @@ class GoogleCloudRunV2Volume {
         emptyDir: json_.containsKey('emptyDir')
             ? GoogleCloudRunV2EmptyDirVolumeSource.fromJson(
                 json_['emptyDir'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        filestore: json_.containsKey('filestore')
+            ? GoogleCloudRunV2FilestoreVolumeSource.fromJson(
+                json_['filestore'] as core.Map<core.String, core.dynamic>,
               )
             : null,
         gcs: json_.containsKey('gcs')
@@ -9498,6 +10104,7 @@ class GoogleCloudRunV2Volume {
   core.Map<core.String, core.dynamic> toJson() {
     final cloudSqlInstance = this.cloudSqlInstance;
     final emptyDir = this.emptyDir;
+    final filestore = this.filestore;
     final gcs = this.gcs;
     final name = this.name;
     final nfs = this.nfs;
@@ -9505,6 +10112,7 @@ class GoogleCloudRunV2Volume {
     return {
       'cloudSqlInstance': ?cloudSqlInstance,
       'emptyDir': ?emptyDir,
+      'filestore': ?filestore,
       'gcs': ?gcs,
       'name': ?name,
       'nfs': ?nfs,
@@ -9617,6 +10225,32 @@ class GoogleCloudRunV2VpcAccess {
       'egress': ?egress,
       'networkInterfaces': ?networkInterfaces,
     };
+  }
+}
+
+/// Configuration for the worker.
+class GoogleCloudRunV2WorkerConfiguration {
+  /// Cloud Build worker configuration.
+  ///
+  /// Optional.
+  GoogleCloudRunV2CloudBuildWorkerConfiguration? cloudBuildWorkerConfiguration;
+
+  GoogleCloudRunV2WorkerConfiguration({this.cloudBuildWorkerConfiguration});
+
+  GoogleCloudRunV2WorkerConfiguration.fromJson(core.Map json_)
+    : this(
+        cloudBuildWorkerConfiguration:
+            json_.containsKey('cloudBuildWorkerConfiguration')
+            ? GoogleCloudRunV2CloudBuildWorkerConfiguration.fromJson(
+                json_['cloudBuildWorkerConfiguration']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final cloudBuildWorkerConfiguration = this.cloudBuildWorkerConfiguration;
+    return {'cloudBuildWorkerConfiguration': ?cloudBuildWorkerConfiguration};
   }
 }
 
@@ -10160,6 +10794,11 @@ class GoogleCloudRunV2WorkerPoolRevisionTemplate {
   /// Optional.
   core.String? revision;
 
+  /// Configuration for sandboxes.
+  ///
+  /// Optional.
+  GoogleCloudRunV2SandboxConfiguration? sandboxes;
+
   /// Email address of the IAM service account associated with the revision of
   /// the service.
   ///
@@ -10200,6 +10839,7 @@ class GoogleCloudRunV2WorkerPoolRevisionTemplate {
     this.labels,
     this.nodeSelector,
     this.revision,
+    this.sandboxes,
     this.serviceAccount,
     this.serviceMesh,
     this.volumes,
@@ -10237,6 +10877,11 @@ class GoogleCloudRunV2WorkerPoolRevisionTemplate {
               )
             : null,
         revision: json_['revision'] as core.String?,
+        sandboxes: json_.containsKey('sandboxes')
+            ? GoogleCloudRunV2SandboxConfiguration.fromJson(
+                json_['sandboxes'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         serviceAccount: json_['serviceAccount'] as core.String?,
         serviceMesh: json_.containsKey('serviceMesh')
             ? GoogleCloudRunV2ServiceMesh.fromJson(
@@ -10269,6 +10914,7 @@ class GoogleCloudRunV2WorkerPoolRevisionTemplate {
     final labels = this.labels;
     final nodeSelector = this.nodeSelector;
     final revision = this.revision;
+    final sandboxes = this.sandboxes;
     final serviceAccount = this.serviceAccount;
     final serviceMesh = this.serviceMesh;
     final volumes = this.volumes;
@@ -10285,6 +10931,7 @@ class GoogleCloudRunV2WorkerPoolRevisionTemplate {
       'labels': ?labels,
       'nodeSelector': ?nodeSelector,
       'revision': ?revision,
+      'sandboxes': ?sandboxes,
       'serviceAccount': ?serviceAccount,
       'serviceMesh': ?serviceMesh,
       'volumes': ?volumes,
@@ -10308,6 +10955,58 @@ class GoogleCloudRunV2WorkerPoolScaling {
   core.Map<core.String, core.dynamic> toJson() {
     final manualInstanceCount = this.manualInstanceCount;
     return {'manualInstanceCount': ?manualInstanceCount};
+  }
+}
+
+/// Workload identity settings.
+class GoogleCloudRunV2WorkloadIdentityConfig {
+  /// The Revision's SPIFFE workload identity.
+  ///
+  /// Enables provisioning of SPIFFE workload certificates.
+  ///
+  /// Optional.
+  core.String? identity;
+
+  /// Controls whether an instance receives a MWLID certificate.
+  ///
+  /// Corresponds to the intention of the original --\[no-\]identity-certificate
+  /// flag.
+  ///
+  /// Optional.
+  core.bool? identityCertificateEnabled;
+
+  /// The type of identity to use.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "IDENTITY_TYPE_UNSPECIFIED" : Unspecified
+  /// - "IDENTITY_TYPE_SERVICE_ACCOUNT" : Service account identity.
+  /// - "IDENTITY_TYPE_AGENT_IDENTITY" : Agent identity.
+  core.String? identityType;
+
+  GoogleCloudRunV2WorkloadIdentityConfig({
+    this.identity,
+    this.identityCertificateEnabled,
+    this.identityType,
+  });
+
+  GoogleCloudRunV2WorkloadIdentityConfig.fromJson(core.Map json_)
+    : this(
+        identity: json_['identity'] as core.String?,
+        identityCertificateEnabled:
+            json_['identityCertificateEnabled'] as core.bool?,
+        identityType: json_['identityType'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final identity = this.identity;
+    final identityCertificateEnabled = this.identityCertificateEnabled;
+    final identityType = this.identityType;
+    return {
+      'identity': ?identity,
+      'identityCertificateEnabled': ?identityCertificateEnabled,
+      'identityType': ?identityType,
+    };
   }
 }
 
@@ -10637,7 +11336,7 @@ class GoogleIamV1SetIamPolicyRequest {
 typedef GoogleIamV1TestIamPermissionsRequest = $TestIamPermissionsRequest00;
 
 /// Response message for `TestIamPermissions` method.
-typedef GoogleIamV1TestIamPermissionsResponse = $PermissionsResponse;
+typedef GoogleIamV1TestIamPermissionsResponse = $TestIamPermissionsResponse00;
 
 /// The response message for Operations.ListOperations.
 class GoogleLongrunningListOperationsResponse {
@@ -10823,7 +11522,7 @@ typedef GoogleTypeExpr = $Expr;
 /// to proto2. This schema has been open-sourced only to facilitate the
 /// migration of Google products with MessageSet-bearing messages to open-source
 /// environments.
-typedef Proto2BridgeMessageSet = $Shared01;
+typedef Proto2BridgeMessageSet = $Shared03;
 
 /// Wire-format for a Status object
 class UtilStatusProto {

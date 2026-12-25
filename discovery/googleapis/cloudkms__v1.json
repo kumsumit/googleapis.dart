@@ -140,7 +140,7 @@
     "ownerDomain": "google.com",
     "ownerName": "Google",
     "protocol": "rest",
-    "revision": "20260814",
+    "revision": "20260917",
     "rootUrl": "https://cloudkms.googleapis.com/",
     "servicePath": "",
     "title": "Cloud Key Management Service (KMS) API",
@@ -1311,6 +1311,32 @@
                                         "https://www.googleapis.com/auth/cloudkms"
                                     ]
                                 },
+                                "delete": {
+                                    "description": "Permanently deletes the given KeyRing. All child resources of the KeyRing must have been previously deleted using their corresponding Delete operations. The specified key ring will be immediately and permanently deleted upon calling this method. This action cannot be undone.",
+                                    "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}",
+                                    "httpMethod": "DELETE",
+                                    "id": "cloudkms.projects.locations.keyRings.delete",
+                                    "parameterOrder": [
+                                        "name"
+                                    ],
+                                    "parameters": {
+                                        "name": {
+                                            "description": "Required. The name of the KeyRing to delete.",
+                                            "location": "path",
+                                            "pattern": "^projects/[^/]+/locations/[^/]+/keyRings/[^/]+$",
+                                            "required": true,
+                                            "type": "string"
+                                        }
+                                    },
+                                    "path": "v1/{+name}",
+                                    "response": {
+                                        "$ref": "Operation"
+                                    },
+                                    "scopes": [
+                                        "https://www.googleapis.com/auth/cloud-platform",
+                                        "https://www.googleapis.com/auth/cloudkms"
+                                    ]
+                                },
                                 "get": {
                                     "description": "Returns metadata for a given KeyRing.",
                                     "flatPath": "v1/projects/{projectsId}/locations/{locationsId}/keyRings/{keyRingsId}",
@@ -1534,7 +1560,7 @@
                                                 "name": {
                                                     "description": "Required. The resource name of the CryptoKey to use for decryption. The server will choose the appropriate version.",
                                                     "location": "path",
-                                                    "pattern": "^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/[^/]+$",
+                                                    "pattern": "^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/.*$",
                                                     "required": true,
                                                     "type": "string"
                                                 }
@@ -3824,7 +3850,7 @@
                     "type": "string"
                 },
                 "trustedWrappingEnabled": {
-                    "description": "Immutable. Field indicating that the key may be wrapped by a trusted key. This field can be set for all key purposes except ENCRYPT_DECRYPT, and is only valid for keys with protection level HSM_SINGLE_TENANT. This field can only be set at creation or import time via CreateCryptoKeyVersion, or ImportCryptoKeyVersion.",
+                    "description": "Optional. Immutable. Field indicating that the key may be wrapped by a trusted key. This field can be set for all key purposes except ENCRYPT_DECRYPT, and is only valid for keys with protection level HSM_SINGLE_TENANT. This field can only be set at creation or import time via CreateCryptoKeyVersion, or ImportCryptoKeyVersion.",
                     "type": "boolean"
                 }
             },
@@ -5556,7 +5582,7 @@
                     "type": "string"
                 },
                 "name": {
-                    "description": "The name of the CryptoKeyVersion public key. Provided here for verification. NOTE: This field is in Beta.",
+                    "description": "The name of the CryptoKeyVersion public key. Provided here for verification.",
                     "type": "string"
                 },
                 "pem": {
@@ -5564,7 +5590,7 @@
                     "type": "string"
                 },
                 "pemCrc32c": {
-                    "description": "Integrity verification field. A CRC32C checksum of the returned PublicKey.pem. An integrity check of PublicKey.pem can be performed by computing the CRC32C checksum of PublicKey.pem and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed `2^32-1`, and can be safely downconverted to uint32 in languages that support this type. NOTE: This field is in Beta.",
+                    "description": "Integrity verification field. A CRC32C checksum of the returned PublicKey.pem. An integrity check of PublicKey.pem can be performed by computing the CRC32C checksum of PublicKey.pem and comparing your results to this field. Discard the response in case of non-matching checksum values, and perform a limited number of retries. A persistent mismatch may indicate an issue in your computation of the CRC32C checksum. Note: This field is defined as int64 for reasons of compatibility across different languages. However, it is a non-negative integer, which will never exceed `2^32-1`, and can be safely downconverted to uint32 in languages that support this type.",
                     "format": "int64",
                     "type": "string"
                 },

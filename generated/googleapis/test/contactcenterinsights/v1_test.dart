@@ -245,6 +245,7 @@ api.GoogleCloudCesV1mainImage buildGoogleCloudCesV1mainImage() {
   final o = api.GoogleCloudCesV1mainImage();
   buildCounterGoogleCloudCesV1mainImage++;
   if (buildCounterGoogleCloudCesV1mainImage < 3) {
+    o.altText = 'foo';
     o.data = 'foo';
     o.mimeType = 'foo';
   }
@@ -255,6 +256,7 @@ api.GoogleCloudCesV1mainImage buildGoogleCloudCesV1mainImage() {
 void checkGoogleCloudCesV1mainImage(api.GoogleCloudCesV1mainImage o) {
   buildCounterGoogleCloudCesV1mainImage++;
   if (buildCounterGoogleCloudCesV1mainImage < 3) {
+    unittest.expect(o.altText!, unittest.equals('foo'));
     unittest.expect(o.data!, unittest.equals('foo'));
     unittest.expect(o.mimeType!, unittest.equals('foo'));
   }
@@ -399,6 +401,7 @@ api.GoogleCloudCesV1mainToolCall buildGoogleCloudCesV1mainToolCall() {
     o.displayName = 'foo';
     o.id = 'foo';
     o.parentToolCallId = 'foo';
+    o.targetApp = 'foo';
     o.tool = 'foo';
     o.toolsetTool = buildGoogleCloudCesV1mainToolsetTool();
   }
@@ -414,6 +417,7 @@ void checkGoogleCloudCesV1mainToolCall(api.GoogleCloudCesV1mainToolCall o) {
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.id!, unittest.equals('foo'));
     unittest.expect(o.parentToolCallId!, unittest.equals('foo'));
+    unittest.expect(o.targetApp!, unittest.equals('foo'));
     unittest.expect(o.tool!, unittest.equals('foo'));
     checkGoogleCloudCesV1mainToolsetTool(o.toolsetTool!);
   }
@@ -457,6 +461,7 @@ api.GoogleCloudCesV1mainToolResponse buildGoogleCloudCesV1mainToolResponse() {
     o.id = 'foo';
     o.parentToolCallId = 'foo';
     o.response = buildUnnamed8();
+    o.targetApp = 'foo';
     o.tool = 'foo';
     o.toolsetTool = buildGoogleCloudCesV1mainToolsetTool();
   }
@@ -474,6 +479,7 @@ void checkGoogleCloudCesV1mainToolResponse(
     unittest.expect(o.id!, unittest.equals('foo'));
     unittest.expect(o.parentToolCallId!, unittest.equals('foo'));
     checkUnnamed8(o.response!);
+    unittest.expect(o.targetApp!, unittest.equals('foo'));
     unittest.expect(o.tool!, unittest.equals('foo'));
     checkGoogleCloudCesV1mainToolsetTool(o.toolsetTool!);
   }
@@ -515,6 +521,8 @@ buildGoogleCloudContactcenterinsightsV1Analysis() {
     o.createTime = 'foo';
     o.name = 'foo';
     o.requestTime = 'foo';
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
   }
   buildCounterGoogleCloudContactcenterinsightsV1Analysis--;
   return o;
@@ -532,6 +540,8 @@ void checkGoogleCloudContactcenterinsightsV1Analysis(
     unittest.expect(o.createTime!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
     unittest.expect(o.requestTime!, unittest.equals('foo'));
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
   }
   buildCounterGoogleCloudContactcenterinsightsV1Analysis--;
 }
@@ -707,6 +717,8 @@ buildGoogleCloudContactcenterinsightsV1AnalysisRule() {
     o.createTime = 'foo';
     o.displayName = 'foo';
     o.name = 'foo';
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.updateTime = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1AnalysisRule--;
@@ -727,6 +739,8 @@ void checkGoogleCloudContactcenterinsightsV1AnalysisRule(
     unittest.expect(o.createTime!, unittest.equals('foo'));
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1AnalysisRule--;
@@ -1055,6 +1069,8 @@ buildGoogleCloudContactcenterinsightsV1AssessmentRule() {
     o.displayName = 'foo';
     o.name = 'foo';
     o.sampleRule = buildGoogleCloudContactcenterinsightsV1SampleRule();
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.scheduleInfo = buildGoogleCloudContactcenterinsightsV1ScheduleInfo();
     o.updateTime = 'foo';
   }
@@ -1072,120 +1088,12 @@ void checkGoogleCloudContactcenterinsightsV1AssessmentRule(
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
     checkGoogleCloudContactcenterinsightsV1SampleRule(o.sampleRule!);
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     checkGoogleCloudContactcenterinsightsV1ScheduleInfo(o.scheduleInfo!);
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1AssessmentRule--;
-}
-
-core.int buildCounterGoogleCloudContactcenterinsightsV1AssistantChunk = 0;
-api.GoogleCloudContactcenterinsightsV1AssistantChunk
-buildGoogleCloudContactcenterinsightsV1AssistantChunk() {
-  final o = api.GoogleCloudContactcenterinsightsV1AssistantChunk();
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantChunk++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1AssistantChunk < 3) {
-    o.text = 'foo';
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantChunk--;
-  return o;
-}
-
-void checkGoogleCloudContactcenterinsightsV1AssistantChunk(
-  api.GoogleCloudContactcenterinsightsV1AssistantChunk o,
-) {
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantChunk++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1AssistantChunk < 3) {
-    unittest.expect(o.text!, unittest.equals('foo'));
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantChunk--;
-}
-
-core.List<api.GoogleCloudContactcenterinsightsV1AssistantChunk>
-buildUnnamed19() => [
-  buildGoogleCloudContactcenterinsightsV1AssistantChunk(),
-  buildGoogleCloudContactcenterinsightsV1AssistantChunk(),
-];
-
-void checkUnnamed19(
-  core.List<api.GoogleCloudContactcenterinsightsV1AssistantChunk> o,
-) {
-  unittest.expect(o, unittest.hasLength(2));
-  checkGoogleCloudContactcenterinsightsV1AssistantChunk(o[0]);
-  checkGoogleCloudContactcenterinsightsV1AssistantChunk(o[1]);
-}
-
-core.int buildCounterGoogleCloudContactcenterinsightsV1AssistantMessage = 0;
-api.GoogleCloudContactcenterinsightsV1AssistantMessage
-buildGoogleCloudContactcenterinsightsV1AssistantMessage() {
-  final o = api.GoogleCloudContactcenterinsightsV1AssistantMessage();
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantMessage++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1AssistantMessage < 3) {
-    o.chunks = buildUnnamed19();
-    o.eventTime = 'foo';
-    o.role = 'foo';
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantMessage--;
-  return o;
-}
-
-void checkGoogleCloudContactcenterinsightsV1AssistantMessage(
-  api.GoogleCloudContactcenterinsightsV1AssistantMessage o,
-) {
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantMessage++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1AssistantMessage < 3) {
-    checkUnnamed19(o.chunks!);
-    unittest.expect(o.eventTime!, unittest.equals('foo'));
-    unittest.expect(o.role!, unittest.equals('foo'));
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantMessage--;
-}
-
-core.List<api.GoogleCloudContactcenterinsightsV1AssistantMessage>
-buildUnnamed20() => [
-  buildGoogleCloudContactcenterinsightsV1AssistantMessage(),
-  buildGoogleCloudContactcenterinsightsV1AssistantMessage(),
-];
-
-void checkUnnamed20(
-  core.List<api.GoogleCloudContactcenterinsightsV1AssistantMessage> o,
-) {
-  unittest.expect(o, unittest.hasLength(2));
-  checkGoogleCloudContactcenterinsightsV1AssistantMessage(o[0]);
-  checkGoogleCloudContactcenterinsightsV1AssistantMessage(o[1]);
-}
-
-core.int buildCounterGoogleCloudContactcenterinsightsV1AssistantSession = 0;
-api.GoogleCloudContactcenterinsightsV1AssistantSession
-buildGoogleCloudContactcenterinsightsV1AssistantSession() {
-  final o = api.GoogleCloudContactcenterinsightsV1AssistantSession();
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantSession++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1AssistantSession < 3) {
-    o.createTime = 'foo';
-    o.displayName = 'foo';
-    o.messages = buildUnnamed20();
-    o.name = 'foo';
-    o.requester = 'foo';
-    o.state = 'foo';
-    o.updateTime = 'foo';
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantSession--;
-  return o;
-}
-
-void checkGoogleCloudContactcenterinsightsV1AssistantSession(
-  api.GoogleCloudContactcenterinsightsV1AssistantSession o,
-) {
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantSession++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1AssistantSession < 3) {
-    unittest.expect(o.createTime!, unittest.equals('foo'));
-    unittest.expect(o.displayName!, unittest.equals('foo'));
-    checkUnnamed20(o.messages!);
-    unittest.expect(o.name!, unittest.equals('foo'));
-    unittest.expect(o.requester!, unittest.equals('foo'));
-    unittest.expect(o.state!, unittest.equals('foo'));
-    unittest.expect(o.updateTime!, unittest.equals('foo'));
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1AssistantSession--;
 }
 
 core.int buildCounterGoogleCloudContactcenterinsightsV1AuthorizedView = 0;
@@ -1198,6 +1106,8 @@ buildGoogleCloudContactcenterinsightsV1AuthorizedView() {
     o.createTime = 'foo';
     o.displayName = 'foo';
     o.name = 'foo';
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.updateTime = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1AuthorizedView--;
@@ -1213,6 +1123,8 @@ void checkGoogleCloudContactcenterinsightsV1AuthorizedView(
     unittest.expect(o.createTime!, unittest.equals('foo'));
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1AuthorizedView--;
@@ -1227,6 +1139,8 @@ buildGoogleCloudContactcenterinsightsV1AuthorizedViewSet() {
     o.createTime = 'foo';
     o.displayName = 'foo';
     o.name = 'foo';
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.updateTime = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1AuthorizedViewSet--;
@@ -1241,6 +1155,8 @@ void checkGoogleCloudContactcenterinsightsV1AuthorizedViewSet(
     unittest.expect(o.createTime!, unittest.equals('foo'));
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1AuthorizedViewSet--;
@@ -1249,12 +1165,12 @@ void checkGoogleCloudContactcenterinsightsV1AuthorizedViewSet(
 core.List<
   api.GoogleCloudContactcenterinsightsV1AutoLabelingRuleLabelingCondition
 >
-buildUnnamed21() => [
+buildUnnamed19() => [
   buildGoogleCloudContactcenterinsightsV1AutoLabelingRuleLabelingCondition(),
   buildGoogleCloudContactcenterinsightsV1AutoLabelingRuleLabelingCondition(),
 ];
 
-void checkUnnamed21(
+void checkUnnamed19(
   core.List<
     api.GoogleCloudContactcenterinsightsV1AutoLabelingRuleLabelingCondition
   >
@@ -1276,7 +1192,7 @@ buildGoogleCloudContactcenterinsightsV1AutoLabelingRule() {
   buildCounterGoogleCloudContactcenterinsightsV1AutoLabelingRule++;
   if (buildCounterGoogleCloudContactcenterinsightsV1AutoLabelingRule < 3) {
     o.active = true;
-    o.conditions = buildUnnamed21();
+    o.conditions = buildUnnamed19();
     o.createTime = 'foo';
     o.description = 'foo';
     o.displayName = 'foo';
@@ -1295,7 +1211,7 @@ void checkGoogleCloudContactcenterinsightsV1AutoLabelingRule(
   buildCounterGoogleCloudContactcenterinsightsV1AutoLabelingRule++;
   if (buildCounterGoogleCloudContactcenterinsightsV1AutoLabelingRule < 3) {
     unittest.expect(o.active!, unittest.isTrue);
-    checkUnnamed21(o.conditions!);
+    checkUnnamed19(o.conditions!);
     unittest.expect(o.createTime!, unittest.equals('foo'));
     unittest.expect(o.description!, unittest.equals('foo'));
     unittest.expect(o.displayName!, unittest.equals('foo'));
@@ -1436,9 +1352,9 @@ void checkGoogleCloudContactcenterinsightsV1BulkDeleteFeedbackLabelsRequest(
   buildCounterGoogleCloudContactcenterinsightsV1BulkDeleteFeedbackLabelsRequest--;
 }
 
-core.List<core.String> buildUnnamed22() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed20() => ['foo', 'foo'];
 
-void checkUnnamed22(core.List<core.String> o) {
+void checkUnnamed20(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -1463,7 +1379,7 @@ buildGoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequest() {
     o.parent = 'foo';
     o.sheetsDestination =
         buildGoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequestSheetsDestination();
-    o.templateQaScorecardId = buildUnnamed22();
+    o.templateQaScorecardId = buildUnnamed20();
   }
   buildCounterGoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequest--;
   return o;
@@ -1486,7 +1402,7 @@ void checkGoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequest(
     checkGoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequestSheetsDestination(
       o.sheetsDestination!,
     );
-    checkUnnamed22(o.templateQaScorecardId!);
+    checkUnnamed20(o.templateQaScorecardId!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequest--;
 }
@@ -1709,17 +1625,17 @@ void checkGoogleCloudContactcenterinsightsV1CalculateStatsRequest(
   buildCounterGoogleCloudContactcenterinsightsV1CalculateStatsRequest--;
 }
 
-core.Map<core.String, core.int> buildUnnamed23() => {'x': 42, 'y': 42};
+core.Map<core.String, core.int> buildUnnamed21() => {'x': 42, 'y': 42};
 
-void checkUnnamed23(core.Map<core.String, core.int> o) {
+void checkUnnamed21(core.Map<core.String, core.int> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals(42));
   unittest.expect(o['y']!, unittest.equals(42));
 }
 
-core.Map<core.String, core.int> buildUnnamed24() => {'x': 42, 'y': 42};
+core.Map<core.String, core.int> buildUnnamed22() => {'x': 42, 'y': 42};
 
-void checkUnnamed24(core.Map<core.String, core.int> o) {
+void checkUnnamed22(core.Map<core.String, core.int> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals(42));
   unittest.expect(o['y']!, unittest.equals(42));
@@ -1729,12 +1645,12 @@ core.Map<
   core.String,
   api.GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats
 >
-buildUnnamed25() => {
+buildUnnamed23() => {
   'x': buildGoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats(),
   'y': buildGoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats(),
 };
 
-void checkUnnamed25(
+void checkUnnamed23(
   core.Map<
     core.String,
     api.GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats
@@ -1750,9 +1666,9 @@ void checkUnnamed25(
   );
 }
 
-core.Map<core.String, core.int> buildUnnamed26() => {'x': 42, 'y': 42};
+core.Map<core.String, core.int> buildUnnamed24() => {'x': 42, 'y': 42};
 
-void checkUnnamed26(core.Map<core.String, core.int> o) {
+void checkUnnamed24(core.Map<core.String, core.int> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals(42));
   unittest.expect(o['y']!, unittest.equals(42));
@@ -1771,10 +1687,10 @@ buildGoogleCloudContactcenterinsightsV1CalculateStatsResponse() {
     o.conversationCount = 42;
     o.conversationCountTimeSeries =
         buildGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries();
-    o.customHighlighterMatches = buildUnnamed23();
-    o.issueMatches = buildUnnamed24();
-    o.issueMatchesStats = buildUnnamed25();
-    o.smartHighlighterMatches = buildUnnamed26();
+    o.customHighlighterMatches = buildUnnamed21();
+    o.issueMatches = buildUnnamed22();
+    o.issueMatchesStats = buildUnnamed23();
+    o.smartHighlighterMatches = buildUnnamed24();
   }
   buildCounterGoogleCloudContactcenterinsightsV1CalculateStatsResponse--;
   return o;
@@ -1792,10 +1708,10 @@ void checkGoogleCloudContactcenterinsightsV1CalculateStatsResponse(
     checkGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries(
       o.conversationCountTimeSeries!,
     );
-    checkUnnamed23(o.customHighlighterMatches!);
-    checkUnnamed24(o.issueMatches!);
-    checkUnnamed25(o.issueMatchesStats!);
-    checkUnnamed26(o.smartHighlighterMatches!);
+    checkUnnamed21(o.customHighlighterMatches!);
+    checkUnnamed22(o.issueMatches!);
+    checkUnnamed23(o.issueMatchesStats!);
+    checkUnnamed24(o.smartHighlighterMatches!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1CalculateStatsResponse--;
 }
@@ -1803,12 +1719,12 @@ void checkGoogleCloudContactcenterinsightsV1CalculateStatsResponse(
 core.List<
   api.GoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeriesInterval
 >
-buildUnnamed27() => [
+buildUnnamed25() => [
   buildGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeriesInterval(),
   buildGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeriesInterval(),
 ];
 
-void checkUnnamed27(
+void checkUnnamed25(
   core.List<
     api.GoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeriesInterval
   >
@@ -1834,7 +1750,7 @@ buildGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries() {
   if (buildCounterGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries <
       3) {
     o.intervalDuration = 'foo';
-    o.points = buildUnnamed27();
+    o.points = buildUnnamed25();
   }
   buildCounterGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries--;
   return o;
@@ -1847,7 +1763,7 @@ void checkGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries(
   if (buildCounterGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries <
       3) {
     unittest.expect(o.intervalDuration!, unittest.equals('foo'));
-    checkUnnamed27(o.points!);
+    checkUnnamed25(o.points!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1CalculateStatsResponseTimeSeries--;
 }
@@ -1964,12 +1880,12 @@ void checkGoogleCloudContactcenterinsightsV1CesEndSessionAnnotation(
   buildCounterGoogleCloudContactcenterinsightsV1CesEndSessionAnnotation--;
 }
 
-core.List<api.GoogleCloudCesV1mainMessage> buildUnnamed28() => [
+core.List<api.GoogleCloudCesV1mainMessage> buildUnnamed26() => [
   buildGoogleCloudCesV1mainMessage(),
   buildGoogleCloudCesV1mainMessage(),
 ];
 
-void checkUnnamed28(core.List<api.GoogleCloudCesV1mainMessage> o) {
+void checkUnnamed26(core.List<api.GoogleCloudCesV1mainMessage> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleCloudCesV1mainMessage(o[0]);
   checkGoogleCloudCesV1mainMessage(o[1]);
@@ -1981,7 +1897,7 @@ buildGoogleCloudContactcenterinsightsV1CesTurnAnnotation() {
   final o = api.GoogleCloudContactcenterinsightsV1CesTurnAnnotation();
   buildCounterGoogleCloudContactcenterinsightsV1CesTurnAnnotation++;
   if (buildCounterGoogleCloudContactcenterinsightsV1CesTurnAnnotation < 3) {
-    o.messages = buildUnnamed28();
+    o.messages = buildUnnamed26();
     o.rootSpan = buildGoogleCloudCesV1mainSpan();
   }
   buildCounterGoogleCloudContactcenterinsightsV1CesTurnAnnotation--;
@@ -1993,7 +1909,7 @@ void checkGoogleCloudContactcenterinsightsV1CesTurnAnnotation(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1CesTurnAnnotation++;
   if (buildCounterGoogleCloudContactcenterinsightsV1CesTurnAnnotation < 3) {
-    checkUnnamed28(o.messages!);
+    checkUnnamed26(o.messages!);
     checkGoogleCloudCesV1mainSpan(o.rootSpan!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1CesTurnAnnotation--;
@@ -2097,12 +2013,12 @@ void checkGoogleCloudContactcenterinsightsV1ChartDataSource(
   buildCounterGoogleCloudContactcenterinsightsV1ChartDataSource--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Widget> buildUnnamed29() => [
+core.List<api.GoogleCloudContactcenterinsightsV1Widget> buildUnnamed27() => [
   buildGoogleCloudContactcenterinsightsV1Widget(),
   buildGoogleCloudContactcenterinsightsV1Widget(),
 ];
 
-void checkUnnamed29(core.List<api.GoogleCloudContactcenterinsightsV1Widget> o) {
+void checkUnnamed27(core.List<api.GoogleCloudContactcenterinsightsV1Widget> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleCloudContactcenterinsightsV1Widget(o[0]);
   checkGoogleCloudContactcenterinsightsV1Widget(o[1]);
@@ -2121,7 +2037,7 @@ buildGoogleCloudContactcenterinsightsV1Container() {
     o.displayName = 'foo';
     o.filter = 'foo';
     o.height = 42;
-    o.widgets = buildUnnamed29();
+    o.widgets = buildUnnamed27();
     o.width = 42;
   }
   buildCounterGoogleCloudContactcenterinsightsV1Container--;
@@ -2139,19 +2055,19 @@ void checkGoogleCloudContactcenterinsightsV1Container(
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.filter!, unittest.equals('foo'));
     unittest.expect(o.height!, unittest.equals(42));
-    checkUnnamed29(o.widgets!);
+    checkUnnamed27(o.widgets!);
     unittest.expect(o.width!, unittest.equals(42));
   }
   buildCounterGoogleCloudContactcenterinsightsV1Container--;
 }
 
 core.Map<core.String, api.GoogleCloudContactcenterinsightsV1DialogflowIntent>
-buildUnnamed30() => {
+buildUnnamed28() => {
   'x': buildGoogleCloudContactcenterinsightsV1DialogflowIntent(),
   'y': buildGoogleCloudContactcenterinsightsV1DialogflowIntent(),
 };
 
-void checkUnnamed30(
+void checkUnnamed28(
   core.Map<core.String, api.GoogleCloudContactcenterinsightsV1DialogflowIntent>
   o,
 ) {
@@ -2160,21 +2076,21 @@ void checkUnnamed30(
   checkGoogleCloudContactcenterinsightsV1DialogflowIntent(o['y']!);
 }
 
-core.Map<core.String, core.String> buildUnnamed31() => {'x': 'foo', 'y': 'foo'};
+core.Map<core.String, core.String> buildUnnamed29() => {'x': 'foo', 'y': 'foo'};
 
-void checkUnnamed31(core.Map<core.String, core.String> o) {
+void checkUnnamed29(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1RuntimeAnnotation>
-buildUnnamed32() => [
+buildUnnamed30() => [
   buildGoogleCloudContactcenterinsightsV1RuntimeAnnotation(),
   buildGoogleCloudContactcenterinsightsV1RuntimeAnnotation(),
 ];
 
-void checkUnnamed32(
+void checkUnnamed30(
   core.List<api.GoogleCloudContactcenterinsightsV1RuntimeAnnotation> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -2196,10 +2112,10 @@ buildGoogleCloudContactcenterinsightsV1Conversation() {
     o.createTime = 'foo';
     o.dataSource =
         buildGoogleCloudContactcenterinsightsV1ConversationDataSource();
-    o.dialogflowIntents = buildUnnamed30();
+    o.dialogflowIntents = buildUnnamed28();
     o.duration = 'foo';
     o.expireTime = 'foo';
-    o.labels = buildUnnamed31();
+    o.labels = buildUnnamed29();
     o.languageCode = 'foo';
     o.latestAnalysis = buildGoogleCloudContactcenterinsightsV1Analysis();
     o.latestSummary =
@@ -2210,7 +2126,9 @@ buildGoogleCloudContactcenterinsightsV1Conversation() {
     o.obfuscatedUserId = 'foo';
     o.qualityMetadata =
         buildGoogleCloudContactcenterinsightsV1ConversationQualityMetadata();
-    o.runtimeAnnotations = buildUnnamed32();
+    o.runtimeAnnotations = buildUnnamed30();
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.startTime = 'foo';
     o.transcript =
         buildGoogleCloudContactcenterinsightsV1ConversationTranscript();
@@ -2238,10 +2156,10 @@ void checkGoogleCloudContactcenterinsightsV1Conversation(
     checkGoogleCloudContactcenterinsightsV1ConversationDataSource(
       o.dataSource!,
     );
-    checkUnnamed30(o.dialogflowIntents!);
+    checkUnnamed28(o.dialogflowIntents!);
     unittest.expect(o.duration!, unittest.equals('foo'));
     unittest.expect(o.expireTime!, unittest.equals('foo'));
-    checkUnnamed31(o.labels!);
+    checkUnnamed29(o.labels!);
     unittest.expect(o.languageCode!, unittest.equals('foo'));
     checkGoogleCloudContactcenterinsightsV1Analysis(o.latestAnalysis!);
     checkGoogleCloudContactcenterinsightsV1ConversationSummarizationSuggestionData(
@@ -2254,7 +2172,9 @@ void checkGoogleCloudContactcenterinsightsV1Conversation(
     checkGoogleCloudContactcenterinsightsV1ConversationQualityMetadata(
       o.qualityMetadata!,
     );
-    checkUnnamed32(o.runtimeAnnotations!);
+    checkUnnamed30(o.runtimeAnnotations!);
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.startTime!, unittest.equals('foo'));
     checkGoogleCloudContactcenterinsightsV1ConversationTranscript(
       o.transcript!,
@@ -2293,9 +2213,9 @@ void checkGoogleCloudContactcenterinsightsV1ConversationCallMetadata(
   buildCounterGoogleCloudContactcenterinsightsV1ConversationCallMetadata--;
 }
 
-core.List<core.String> buildUnnamed33() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed31() => ['foo', 'foo'];
 
-void checkUnnamed33(core.List<core.String> o) {
+void checkUnnamed31(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -2309,7 +2229,7 @@ buildGoogleCloudContactcenterinsightsV1ConversationCorrelationInfo() {
   buildCounterGoogleCloudContactcenterinsightsV1ConversationCorrelationInfo++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ConversationCorrelationInfo <
       3) {
-    o.correlationTypes = buildUnnamed33();
+    o.correlationTypes = buildUnnamed31();
     o.fullConversationCorrelationId = 'foo';
     o.mergedFullConversationCorrelationId = 'foo';
   }
@@ -2323,7 +2243,7 @@ void checkGoogleCloudContactcenterinsightsV1ConversationCorrelationInfo(
   buildCounterGoogleCloudContactcenterinsightsV1ConversationCorrelationInfo++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ConversationCorrelationInfo <
       3) {
-    checkUnnamed33(o.correlationTypes!);
+    checkUnnamed31(o.correlationTypes!);
     unittest.expect(o.fullConversationCorrelationId!, unittest.equals('foo'));
     unittest.expect(
       o.mergedFullConversationCorrelationId!,
@@ -2361,12 +2281,12 @@ void checkGoogleCloudContactcenterinsightsV1ConversationDataOptions(
 core.List<
   api.GoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio
 >
-buildUnnamed34() => [
+buildUnnamed32() => [
   buildGoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio(),
   buildGoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio(),
 ];
 
-void checkUnnamed34(
+void checkUnnamed32(
   core.List<
     api.GoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio
   >
@@ -2393,7 +2313,7 @@ buildGoogleCloudContactcenterinsightsV1ConversationDataSource() {
         buildGoogleCloudContactcenterinsightsV1DialogflowSource();
     o.gcsSource = buildGoogleCloudContactcenterinsightsV1GcsSource();
     o.metadataUri = 'foo';
-    o.turnLevelAudios = buildUnnamed34();
+    o.turnLevelAudios = buildUnnamed32();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationDataSource--;
   return o;
@@ -2410,7 +2330,7 @@ void checkGoogleCloudContactcenterinsightsV1ConversationDataSource(
     );
     checkGoogleCloudContactcenterinsightsV1GcsSource(o.gcsSource!);
     unittest.expect(o.metadataUri!, unittest.equals('foo'));
-    checkUnnamed34(o.turnLevelAudios!);
+    checkUnnamed32(o.turnLevelAudios!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationDataSource--;
 }
@@ -2535,12 +2455,12 @@ void checkGoogleCloudContactcenterinsightsV1ConversationParticipant(
 core.List<
   api.GoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo
 >
-buildUnnamed35() => [
+buildUnnamed33() => [
   buildGoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo(),
   buildGoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo(),
 ];
 
-void checkUnnamed35(
+void checkUnnamed33(
   core.List<
     api.GoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo
   >
@@ -2556,12 +2476,12 @@ void checkUnnamed35(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1FeedbackLabel>
-buildUnnamed36() => [
+buildUnnamed34() => [
   buildGoogleCloudContactcenterinsightsV1FeedbackLabel(),
   buildGoogleCloudContactcenterinsightsV1FeedbackLabel(),
 ];
 
-void checkUnnamed36(
+void checkUnnamed34(
   core.List<api.GoogleCloudContactcenterinsightsV1FeedbackLabel> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -2577,9 +2497,9 @@ buildGoogleCloudContactcenterinsightsV1ConversationQualityMetadata() {
   buildCounterGoogleCloudContactcenterinsightsV1ConversationQualityMetadata++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ConversationQualityMetadata <
       3) {
-    o.agentInfo = buildUnnamed35();
+    o.agentInfo = buildUnnamed33();
     o.customerSatisfactionRating = 42;
-    o.feedbackLabels = buildUnnamed36();
+    o.feedbackLabels = buildUnnamed34();
     o.menuPath = 'foo';
     o.waitDuration = 'foo';
   }
@@ -2593,18 +2513,18 @@ void checkGoogleCloudContactcenterinsightsV1ConversationQualityMetadata(
   buildCounterGoogleCloudContactcenterinsightsV1ConversationQualityMetadata++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ConversationQualityMetadata <
       3) {
-    checkUnnamed35(o.agentInfo!);
+    checkUnnamed33(o.agentInfo!);
     unittest.expect(o.customerSatisfactionRating!, unittest.equals(42));
-    checkUnnamed36(o.feedbackLabels!);
+    checkUnnamed34(o.feedbackLabels!);
     unittest.expect(o.menuPath!, unittest.equals('foo'));
     unittest.expect(o.waitDuration!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationQualityMetadata--;
 }
 
-core.List<core.String> buildUnnamed37() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed35() => ['foo', 'foo'];
 
-void checkUnnamed37(core.List<core.String> o) {
+void checkUnnamed35(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -2629,8 +2549,10 @@ buildGoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo() {
     o.entrySubagentDisplayName = 'foo';
     o.entrySubagentId = 'foo';
     o.location = 'foo';
+    o.studyArmId = 'foo';
+    o.studyId = 'foo';
     o.team = 'foo';
-    o.teams = buildUnnamed37();
+    o.teams = buildUnnamed35();
     o.versionDisplayName = 'foo';
     o.versionId = 'foo';
   }
@@ -2654,25 +2576,27 @@ checkGoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo(
     unittest.expect(o.entrySubagentDisplayName!, unittest.equals('foo'));
     unittest.expect(o.entrySubagentId!, unittest.equals('foo'));
     unittest.expect(o.location!, unittest.equals('foo'));
+    unittest.expect(o.studyArmId!, unittest.equals('foo'));
+    unittest.expect(o.studyId!, unittest.equals('foo'));
     unittest.expect(o.team!, unittest.equals('foo'));
-    checkUnnamed37(o.teams!);
+    checkUnnamed35(o.teams!);
     unittest.expect(o.versionDisplayName!, unittest.equals('foo'));
     unittest.expect(o.versionId!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationQualityMetadataAgentInfo--;
 }
 
-core.Map<core.String, core.String> buildUnnamed38() => {'x': 'foo', 'y': 'foo'};
+core.Map<core.String, core.String> buildUnnamed36() => {'x': 'foo', 'y': 'foo'};
 
-void checkUnnamed38(core.Map<core.String, core.String> o) {
+void checkUnnamed36(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
 }
 
-core.Map<core.String, core.String> buildUnnamed39() => {'x': 'foo', 'y': 'foo'};
+core.Map<core.String, core.String> buildUnnamed37() => {'x': 'foo', 'y': 'foo'};
 
-void checkUnnamed39(core.Map<core.String, core.String> o) {
+void checkUnnamed37(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
@@ -2692,9 +2616,9 @@ buildGoogleCloudContactcenterinsightsV1ConversationSummarizationSuggestionData()
     o.confidence = 42.0;
     o.conversationModel = 'foo';
     o.generatorId = 'foo';
-    o.metadata = buildUnnamed38();
+    o.metadata = buildUnnamed36();
     o.text = 'foo';
-    o.textSections = buildUnnamed39();
+    o.textSections = buildUnnamed37();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationSummarizationSuggestionData--;
   return o;
@@ -2712,9 +2636,9 @@ checkGoogleCloudContactcenterinsightsV1ConversationSummarizationSuggestionData(
     unittest.expect(o.confidence!, unittest.equals(42.0));
     unittest.expect(o.conversationModel!, unittest.equals('foo'));
     unittest.expect(o.generatorId!, unittest.equals('foo'));
-    checkUnnamed38(o.metadata!);
+    checkUnnamed36(o.metadata!);
     unittest.expect(o.text!, unittest.equals('foo'));
-    checkUnnamed39(o.textSections!);
+    checkUnnamed37(o.textSections!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationSummarizationSuggestionData--;
 }
@@ -2722,12 +2646,12 @@ checkGoogleCloudContactcenterinsightsV1ConversationSummarizationSuggestionData(
 core.List<
   api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment
 >
-buildUnnamed40() => [
+buildUnnamed38() => [
   buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment(),
   buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment(),
 ];
 
-void checkUnnamed40(
+void checkUnnamed38(
   core.List<
     api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment
   >
@@ -2750,7 +2674,7 @@ buildGoogleCloudContactcenterinsightsV1ConversationTranscript() {
   buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscript++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscript <
       3) {
-    o.transcriptSegments = buildUnnamed40();
+    o.transcriptSegments = buildUnnamed38();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscript--;
   return o;
@@ -2762,20 +2686,43 @@ void checkGoogleCloudContactcenterinsightsV1ConversationTranscript(
   buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscript++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscript <
       3) {
-    checkUnnamed40(o.transcriptSegments!);
+    checkUnnamed38(o.transcriptSegments!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscript--;
 }
 
 core.List<
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart
+>
+buildUnnamed39() => [
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart(),
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart(),
+];
+
+void checkUnnamed39(
+  core.List<
+    api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart
+  >
+  o,
+) {
+  unittest.expect(o, unittest.hasLength(2));
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart(
+    o[0],
+  );
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart(
+    o[1],
+  );
+}
+
+core.List<
   api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentWordInfo
 >
-buildUnnamed41() => [
+buildUnnamed40() => [
   buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentWordInfo(),
   buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentWordInfo(),
 ];
 
-void checkUnnamed41(
+void checkUnnamed40(
   core.List<
     api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentWordInfo
   >
@@ -2806,13 +2753,14 @@ buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment()
         buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentDialogflowSegmentMetadata();
     o.languageCode = 'foo';
     o.messageTime = 'foo';
+    o.parts = buildUnnamed39();
     o.segmentParticipant =
         buildGoogleCloudContactcenterinsightsV1ConversationParticipant();
     o.sentiment = buildGoogleCloudContactcenterinsightsV1SentimentData();
     o.text = 'foo';
     o.turnLevelAudio =
         buildGoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio();
-    o.words = buildUnnamed41();
+    o.words = buildUnnamed40();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment--;
   return o;
@@ -2833,6 +2781,7 @@ checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment(
     );
     unittest.expect(o.languageCode!, unittest.equals('foo'));
     unittest.expect(o.messageTime!, unittest.equals('foo'));
+    checkUnnamed39(o.parts!);
     checkGoogleCloudContactcenterinsightsV1ConversationParticipant(
       o.segmentParticipant!,
     );
@@ -2841,7 +2790,7 @@ checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment(
     checkGoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio(
       o.turnLevelAudio!,
     );
-    checkUnnamed41(o.words!);
+    checkUnnamed40(o.words!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegment--;
 }
@@ -2873,6 +2822,690 @@ checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentDi
     unittest.expect(o.smartReplyAllowlistCovered!, unittest.isTrue);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentDialogflowSegmentMetadata--;
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart <
+      3) {
+    o.citation =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart();
+    o.customPayload =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart();
+    o.image =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart();
+    o.link =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart();
+    o.list =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart();
+    o.productCollection =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart();
+    o.suggestionChips =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart();
+    o.table =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart();
+    o.text =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart();
+    o.thought =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart();
+    o.video =
+        buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart();
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart <
+      3) {
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart(
+      o.citation!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart(
+      o.customPayload!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart(
+      o.image!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart(
+      o.link!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart(
+      o.list!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart(
+      o.productCollection!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart(
+      o.suggestionChips!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart(
+      o.table!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart(
+      o.text!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart(
+      o.thought!,
+    );
+    checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart(
+      o.video!,
+    );
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart--;
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip <
+      3) {
+    o.actionUri = 'foo';
+    o.text = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip <
+      3) {
+    unittest.expect(o.actionUri!, unittest.equals('foo'));
+    unittest.expect(o.text!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip--;
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart <
+      3) {
+    o.snippet = 'foo';
+    o.sourceTitle = 'foo';
+    o.sourceUri = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart <
+      3) {
+    unittest.expect(o.snippet!, unittest.equals('foo'));
+    unittest.expect(o.sourceTitle!, unittest.equals('foo'));
+    unittest.expect(o.sourceUri!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart--;
+}
+
+core.Map<core.String, core.Object?> buildUnnamed41() => {
+  'x': {
+    'list': [1, 2, 3],
+    'bool': true,
+    'string': 'foo',
+  },
+  'y': {
+    'list': [1, 2, 3],
+    'bool': true,
+    'string': 'foo',
+  },
+};
+
+void checkUnnamed41(core.Map<core.String, core.Object?> o) {
+  unittest.expect(o, unittest.hasLength(2));
+  var casted15 = (o['x']!) as core.Map;
+  unittest.expect(casted15, unittest.hasLength(3));
+  unittest.expect(casted15['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted15['bool'], unittest.equals(true));
+  unittest.expect(casted15['string'], unittest.equals('foo'));
+  var casted16 = (o['y']!) as core.Map;
+  unittest.expect(casted16, unittest.hasLength(3));
+  unittest.expect(casted16['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted16['bool'], unittest.equals(true));
+  unittest.expect(casted16['string'], unittest.equals('foo'));
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart <
+      3) {
+    o.payload = buildUnnamed41();
+    o.payloadType = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart <
+      3) {
+    checkUnnamed41(o.payload!);
+    unittest.expect(o.payloadType!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart--;
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart <
+      3) {
+    o.text = 'foo';
+    o.uri = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart <
+      3) {
+    unittest.expect(o.text!, unittest.equals('foo'));
+    unittest.expect(o.uri!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart--;
+}
+
+core.List<
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem
+>
+buildUnnamed42() => [
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(),
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(),
+];
+
+void checkUnnamed42(
+  core.List<
+    api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem
+  >
+  o,
+) {
+  unittest.expect(o, unittest.hasLength(2));
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(
+    o[0],
+  );
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(
+    o[1],
+  );
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem <
+      3) {
+    o.subItems = buildUnnamed42();
+    o.text = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem <
+      3) {
+    checkUnnamed42(o.subItems!);
+    unittest.expect(o.text!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem--;
+}
+
+core.List<
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem
+>
+buildUnnamed43() => [
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(),
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(),
+];
+
+void checkUnnamed43(
+  core.List<
+    api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem
+  >
+  o,
+) {
+  unittest.expect(o, unittest.hasLength(2));
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(
+    o[0],
+  );
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(
+    o[1],
+  );
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart <
+      3) {
+    o.items = buildUnnamed43();
+    o.listType = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart <
+      3) {
+    checkUnnamed43(o.items!);
+    unittest.expect(o.listType!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart--;
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart <
+      3) {
+    o.alternativeText = 'foo';
+    o.uri = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart <
+      3) {
+    unittest.expect(o.alternativeText!, unittest.equals('foo'));
+    unittest.expect(o.uri!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart--;
+}
+
+core.List<core.String> buildUnnamed44() => ['foo', 'foo'];
+
+void checkUnnamed44(core.List<core.String> o) {
+  unittest.expect(o, unittest.hasLength(2));
+  unittest.expect(o[0], unittest.equals('foo'));
+  unittest.expect(o[1], unittest.equals('foo'));
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct <
+      3) {
+    o.description = 'foo';
+    o.displayName = 'foo';
+    o.id = 'foo';
+    o.imageUris = buildUnnamed44();
+    o.price = buildGoogleTypeMoney();
+    o.uri = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct <
+      3) {
+    unittest.expect(o.description!, unittest.equals('foo'));
+    unittest.expect(o.displayName!, unittest.equals('foo'));
+    unittest.expect(o.id!, unittest.equals('foo'));
+    checkUnnamed44(o.imageUris!);
+    checkGoogleTypeMoney(o.price!);
+    unittest.expect(o.uri!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct--;
+}
+
+core.List<
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct
+>
+buildUnnamed45() => [
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct(),
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct(),
+];
+
+void checkUnnamed45(
+  core.List<
+    api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct
+  >
+  o,
+) {
+  unittest.expect(o, unittest.hasLength(2));
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct(
+    o[0],
+  );
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct(
+    o[1],
+  );
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart <
+      3) {
+    o.products = buildUnnamed45();
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart <
+      3) {
+    checkUnnamed45(o.products!);
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart--;
+}
+
+core.List<
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip
+>
+buildUnnamed46() => [
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip(),
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip(),
+];
+
+void checkUnnamed46(
+  core.List<
+    api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip
+  >
+  o,
+) {
+  unittest.expect(o, unittest.hasLength(2));
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip(
+    o[0],
+  );
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip(
+    o[1],
+  );
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart <
+      3) {
+    o.chips = buildUnnamed46();
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart <
+      3) {
+    checkUnnamed46(o.chips!);
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart--;
+}
+
+core.List<core.String> buildUnnamed47() => ['foo', 'foo'];
+
+void checkUnnamed47(core.List<core.String> o) {
+  unittest.expect(o, unittest.hasLength(2));
+  unittest.expect(o[0], unittest.equals('foo'));
+  unittest.expect(o[1], unittest.equals('foo'));
+}
+
+core.List<
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow
+>
+buildUnnamed48() => [
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow(),
+  buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow(),
+];
+
+void checkUnnamed48(
+  core.List<
+    api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow
+  >
+  o,
+) {
+  unittest.expect(o, unittest.hasLength(2));
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow(
+    o[0],
+  );
+  checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow(
+    o[1],
+  );
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart <
+      3) {
+    o.headers = buildUnnamed47();
+    o.rows = buildUnnamed48();
+    o.title = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart <
+      3) {
+    checkUnnamed47(o.headers!);
+    checkUnnamed48(o.rows!);
+    unittest.expect(o.title!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart--;
+}
+
+core.List<core.String> buildUnnamed49() => ['foo', 'foo'];
+
+void checkUnnamed49(core.List<core.String> o) {
+  unittest.expect(o, unittest.hasLength(2));
+  unittest.expect(o[0], unittest.equals('foo'));
+  unittest.expect(o[1], unittest.equals('foo'));
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow <
+      3) {
+    o.cells = buildUnnamed49();
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow <
+      3) {
+    checkUnnamed49(o.cells!);
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow--;
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart <
+      3) {
+    o.text = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart <
+      3) {
+    unittest.expect(o.text!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart--;
+}
+
+core.int
+buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart =
+    0;
+api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart
+buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart() {
+  final o =
+      api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart();
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart <
+      3) {
+    o.text = 'foo';
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart--;
+  return o;
+}
+
+void
+checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart(
+  api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart
+  o,
+) {
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart++;
+  if (buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart <
+      3) {
+    unittest.expect(o.text!, unittest.equals('foo'));
+  }
+  buildCounterGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart--;
 }
 
 core.int
@@ -2970,12 +3603,12 @@ void checkGoogleCloudContactcenterinsightsV1CorrelationRule(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1CorrelationRule>
-buildUnnamed42() => [
+buildUnnamed50() => [
   buildGoogleCloudContactcenterinsightsV1CorrelationRule(),
   buildGoogleCloudContactcenterinsightsV1CorrelationRule(),
 ];
 
-void checkUnnamed42(
+void checkUnnamed50(
   core.List<api.GoogleCloudContactcenterinsightsV1CorrelationRule> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -2990,7 +3623,7 @@ buildGoogleCloudContactcenterinsightsV1CorrelationTypeConfig() {
   final o = api.GoogleCloudContactcenterinsightsV1CorrelationTypeConfig();
   buildCounterGoogleCloudContactcenterinsightsV1CorrelationTypeConfig++;
   if (buildCounterGoogleCloudContactcenterinsightsV1CorrelationTypeConfig < 3) {
-    o.correlationRules = buildUnnamed42();
+    o.correlationRules = buildUnnamed50();
   }
   buildCounterGoogleCloudContactcenterinsightsV1CorrelationTypeConfig--;
   return o;
@@ -3001,7 +3634,7 @@ void checkGoogleCloudContactcenterinsightsV1CorrelationTypeConfig(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1CorrelationTypeConfig++;
   if (buildCounterGoogleCloudContactcenterinsightsV1CorrelationTypeConfig < 3) {
-    checkUnnamed42(o.correlationRules!);
+    checkUnnamed50(o.correlationRules!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1CorrelationTypeConfig--;
 }
@@ -3055,6 +3688,8 @@ buildGoogleCloudContactcenterinsightsV1Dataset() {
     o.description = 'foo';
     o.displayName = 'foo';
     o.name = 'foo';
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.ttl = 'foo';
     o.type = 'foo';
     o.updateTime = 'foo';
@@ -3072,6 +3707,8 @@ void checkGoogleCloudContactcenterinsightsV1Dataset(
     unittest.expect(o.description!, unittest.equals('foo'));
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.ttl!, unittest.equals('foo'));
     unittest.expect(o.type!, unittest.equals('foo'));
     unittest.expect(o.updateTime!, unittest.equals('foo'));
@@ -3683,6 +4320,8 @@ buildGoogleCloudContactcenterinsightsV1EncryptionSpec() {
   if (buildCounterGoogleCloudContactcenterinsightsV1EncryptionSpec < 3) {
     o.kmsKey = 'foo';
     o.name = 'foo';
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
   }
   buildCounterGoogleCloudContactcenterinsightsV1EncryptionSpec--;
   return o;
@@ -3695,13 +4334,15 @@ void checkGoogleCloudContactcenterinsightsV1EncryptionSpec(
   if (buildCounterGoogleCloudContactcenterinsightsV1EncryptionSpec < 3) {
     unittest.expect(o.kmsKey!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
   }
   buildCounterGoogleCloudContactcenterinsightsV1EncryptionSpec--;
 }
 
-core.Map<core.String, core.String> buildUnnamed43() => {'x': 'foo', 'y': 'foo'};
+core.Map<core.String, core.String> buildUnnamed51() => {'x': 'foo', 'y': 'foo'};
 
-void checkUnnamed43(core.Map<core.String, core.String> o) {
+void checkUnnamed51(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
@@ -3714,7 +4355,7 @@ buildGoogleCloudContactcenterinsightsV1Entity() {
   buildCounterGoogleCloudContactcenterinsightsV1Entity++;
   if (buildCounterGoogleCloudContactcenterinsightsV1Entity < 3) {
     o.displayName = 'foo';
-    o.metadata = buildUnnamed43();
+    o.metadata = buildUnnamed51();
     o.salience = 42.0;
     o.sentiment = buildGoogleCloudContactcenterinsightsV1SentimentData();
     o.type = 'foo';
@@ -3729,7 +4370,7 @@ void checkGoogleCloudContactcenterinsightsV1Entity(
   buildCounterGoogleCloudContactcenterinsightsV1Entity++;
   if (buildCounterGoogleCloudContactcenterinsightsV1Entity < 3) {
     unittest.expect(o.displayName!, unittest.equals('foo'));
-    checkUnnamed43(o.metadata!);
+    checkUnnamed51(o.metadata!);
     unittest.expect(o.salience!, unittest.equals(42.0));
     checkGoogleCloudContactcenterinsightsV1SentimentData(o.sentiment!);
     unittest.expect(o.type!, unittest.equals('foo'));
@@ -3914,9 +4555,9 @@ checkGoogleCloudContactcenterinsightsV1ExportIssueModelRequestGcsDestination(
   buildCounterGoogleCloudContactcenterinsightsV1ExportIssueModelRequestGcsDestination--;
 }
 
-core.Map<core.String, core.String> buildUnnamed44() => {'x': 'foo', 'y': 'foo'};
+core.Map<core.String, core.String> buildUnnamed52() => {'x': 'foo', 'y': 'foo'};
 
-void checkUnnamed44(core.Map<core.String, core.String> o) {
+void checkUnnamed52(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
@@ -3930,7 +4571,7 @@ buildGoogleCloudContactcenterinsightsV1FaqAnswerData() {
   if (buildCounterGoogleCloudContactcenterinsightsV1FaqAnswerData < 3) {
     o.answer = 'foo';
     o.confidenceScore = 42.0;
-    o.metadata = buildUnnamed44();
+    o.metadata = buildUnnamed52();
     o.queryRecord = 'foo';
     o.question = 'foo';
     o.source = 'foo';
@@ -3946,7 +4587,7 @@ void checkGoogleCloudContactcenterinsightsV1FaqAnswerData(
   if (buildCounterGoogleCloudContactcenterinsightsV1FaqAnswerData < 3) {
     unittest.expect(o.answer!, unittest.equals('foo'));
     unittest.expect(o.confidenceScore!, unittest.equals(42.0));
-    checkUnnamed44(o.metadata!);
+    checkUnnamed52(o.metadata!);
     unittest.expect(o.queryRecord!, unittest.equals('foo'));
     unittest.expect(o.question!, unittest.equals('foo'));
     unittest.expect(o.source!, unittest.equals('foo'));
@@ -3966,6 +4607,8 @@ buildGoogleCloudContactcenterinsightsV1FeedbackLabel() {
     o.name = 'foo';
     o.qaAnswerLabel =
         buildGoogleCloudContactcenterinsightsV1QaAnswerAnswerValue();
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.updateTime = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1FeedbackLabel--;
@@ -3984,6 +4627,8 @@ void checkGoogleCloudContactcenterinsightsV1FeedbackLabel(
     checkGoogleCloudContactcenterinsightsV1QaAnswerAnswerValue(
       o.qaAnswerLabel!,
     );
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1FeedbackLabel--;
@@ -4010,9 +4655,9 @@ void checkGoogleCloudContactcenterinsightsV1FinalizeAssessmentRequest(
   buildCounterGoogleCloudContactcenterinsightsV1FinalizeAssessmentRequest--;
 }
 
-core.List<core.String> buildUnnamed45() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed53() => ['foo', 'foo'];
 
-void checkUnnamed45(core.List<core.String> o) {
+void checkUnnamed53(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -4025,7 +4670,7 @@ buildGoogleCloudContactcenterinsightsV1GcsSource() {
   buildCounterGoogleCloudContactcenterinsightsV1GcsSource++;
   if (buildCounterGoogleCloudContactcenterinsightsV1GcsSource < 3) {
     o.audioUri = 'foo';
-    o.audioUris = buildUnnamed45();
+    o.audioUris = buildUnnamed53();
     o.transcriptUri = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1GcsSource--;
@@ -4038,7 +4683,7 @@ void checkGoogleCloudContactcenterinsightsV1GcsSource(
   buildCounterGoogleCloudContactcenterinsightsV1GcsSource++;
   if (buildCounterGoogleCloudContactcenterinsightsV1GcsSource < 3) {
     unittest.expect(o.audioUri!, unittest.equals('foo'));
-    checkUnnamed45(o.audioUris!);
+    checkUnnamed53(o.audioUris!);
     unittest.expect(o.transcriptUri!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1GcsSource--;
@@ -4077,12 +4722,12 @@ checkGoogleCloudContactcenterinsightsV1GenerateConversationSignedAudioResponse(
 core.List<
   api.GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation
 >
-buildUnnamed46() => [
+buildUnnamed54() => [
   buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation(),
   buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation(),
 ];
 
-void checkUnnamed46(
+void checkUnnamed54(
   core.List<
     api.GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation
   >
@@ -4097,7 +4742,7 @@ void checkUnnamed46(
   );
 }
 
-core.Map<core.String, core.Object?> buildUnnamed47() => {
+core.Map<core.String, core.Object?> buildUnnamed55() => {
   'x': {
     'list': [1, 2, 3],
     'bool': true,
@@ -4110,34 +4755,7 @@ core.Map<core.String, core.Object?> buildUnnamed47() => {
   },
 };
 
-void checkUnnamed47(core.Map<core.String, core.Object?> o) {
-  unittest.expect(o, unittest.hasLength(2));
-  var casted15 = (o['x']!) as core.Map;
-  unittest.expect(casted15, unittest.hasLength(3));
-  unittest.expect(casted15['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted15['bool'], unittest.equals(true));
-  unittest.expect(casted15['string'], unittest.equals('foo'));
-  var casted16 = (o['y']!) as core.Map;
-  unittest.expect(casted16, unittest.hasLength(3));
-  unittest.expect(casted16['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted16['bool'], unittest.equals(true));
-  unittest.expect(casted16['string'], unittest.equals('foo'));
-}
-
-core.Map<core.String, core.Object?> buildUnnamed48() => {
-  'x': {
-    'list': [1, 2, 3],
-    'bool': true,
-    'string': 'foo',
-  },
-  'y': {
-    'list': [1, 2, 3],
-    'bool': true,
-    'string': 'foo',
-  },
-};
-
-void checkUnnamed48(core.Map<core.String, core.Object?> o) {
+void checkUnnamed55(core.Map<core.String, core.Object?> o) {
   unittest.expect(o, unittest.hasLength(2));
   var casted17 = (o['x']!) as core.Map;
   unittest.expect(casted17, unittest.hasLength(3));
@@ -4151,6 +4769,33 @@ void checkUnnamed48(core.Map<core.String, core.Object?> o) {
   unittest.expect(casted18['string'], unittest.equals('foo'));
 }
 
+core.Map<core.String, core.Object?> buildUnnamed56() => {
+  'x': {
+    'list': [1, 2, 3],
+    'bool': true,
+    'string': 'foo',
+  },
+  'y': {
+    'list': [1, 2, 3],
+    'bool': true,
+    'string': 'foo',
+  },
+};
+
+void checkUnnamed56(core.Map<core.String, core.Object?> o) {
+  unittest.expect(o, unittest.hasLength(2));
+  var casted19 = (o['x']!) as core.Map;
+  unittest.expect(casted19, unittest.hasLength(3));
+  unittest.expect(casted19['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted19['bool'], unittest.equals(true));
+  unittest.expect(casted19['string'], unittest.equals('foo'));
+  var casted20 = (o['y']!) as core.Map;
+  unittest.expect(casted20, unittest.hasLength(3));
+  unittest.expect(casted20['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted20['bool'], unittest.equals(true));
+  unittest.expect(casted20['string'], unittest.equals('foo'));
+}
+
 core.int buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsights = 0;
 api.GoogleCloudContactcenterinsightsV1GenerativeInsights
 buildGoogleCloudContactcenterinsightsV1GenerativeInsights() {
@@ -4159,9 +4804,9 @@ buildGoogleCloudContactcenterinsightsV1GenerativeInsights() {
   if (buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsights < 3) {
     o.chartCheckpoint =
         buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartCheckpoint();
-    o.chartConversations = buildUnnamed46();
-    o.chartSpec = buildUnnamed47();
-    o.request = buildUnnamed48();
+    o.chartConversations = buildUnnamed54();
+    o.chartSpec = buildUnnamed55();
+    o.request = buildUnnamed56();
     o.sqlComparisonKey = 'foo';
     o.sqlQuery = 'foo';
   }
@@ -4177,9 +4822,9 @@ void checkGoogleCloudContactcenterinsightsV1GenerativeInsights(
     checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartCheckpoint(
       o.chartCheckpoint!,
     );
-    checkUnnamed46(o.chartConversations!);
-    checkUnnamed47(o.chartSpec!);
-    checkUnnamed48(o.request!);
+    checkUnnamed54(o.chartConversations!);
+    checkUnnamed55(o.chartSpec!);
+    checkUnnamed56(o.request!);
     unittest.expect(o.sqlComparisonKey!, unittest.equals('foo'));
     unittest.expect(o.sqlQuery!, unittest.equals('foo'));
   }
@@ -4218,12 +4863,12 @@ void checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartCheckpoint(
 core.List<
   api.GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessage
 >
-buildUnnamed49() => [
+buildUnnamed57() => [
   buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessage(),
   buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessage(),
 ];
 
-void checkUnnamed49(
+void checkUnnamed57(
   core.List<
     api.GoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessage
   >
@@ -4250,7 +4895,7 @@ buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation() {
       3) {
     o.conversationId = 'foo';
     o.createTime = 'foo';
-    o.messages = buildUnnamed49();
+    o.messages = buildUnnamed57();
     o.updateTime = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation--;
@@ -4265,7 +4910,7 @@ void checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation(
       3) {
     unittest.expect(o.conversationId!, unittest.equals('foo'));
     unittest.expect(o.createTime!, unittest.equals('foo'));
-    checkUnnamed49(o.messages!);
+    checkUnnamed57(o.messages!);
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversation--;
@@ -4312,7 +4957,7 @@ checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessag
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessage--;
 }
 
-core.Map<core.String, core.Object?> buildUnnamed50() => {
+core.Map<core.String, core.Object?> buildUnnamed58() => {
   'x': {
     'list': [1, 2, 3],
     'bool': true,
@@ -4325,18 +4970,18 @@ core.Map<core.String, core.Object?> buildUnnamed50() => {
   },
 };
 
-void checkUnnamed50(core.Map<core.String, core.Object?> o) {
+void checkUnnamed58(core.Map<core.String, core.Object?> o) {
   unittest.expect(o, unittest.hasLength(2));
-  var casted19 = (o['x']!) as core.Map;
-  unittest.expect(casted19, unittest.hasLength(3));
-  unittest.expect(casted19['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted19['bool'], unittest.equals(true));
-  unittest.expect(casted19['string'], unittest.equals('foo'));
-  var casted20 = (o['y']!) as core.Map;
-  unittest.expect(casted20, unittest.hasLength(3));
-  unittest.expect(casted20['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted20['bool'], unittest.equals(true));
-  unittest.expect(casted20['string'], unittest.equals('foo'));
+  var casted21 = (o['x']!) as core.Map;
+  unittest.expect(casted21, unittest.hasLength(3));
+  unittest.expect(casted21['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted21['bool'], unittest.equals(true));
+  unittest.expect(casted21['string'], unittest.equals('foo'));
+  var casted22 = (o['y']!) as core.Map;
+  unittest.expect(casted22, unittest.hasLength(3));
+  unittest.expect(casted22['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted22['bool'], unittest.equals(true));
+  unittest.expect(casted22['string'], unittest.equals('foo'));
 }
 
 core.int
@@ -4349,7 +4994,7 @@ buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessag
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessage++;
   if (buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessage <
       3) {
-    o.chartSpec = buildUnnamed50();
+    o.chartSpec = buildUnnamed58();
     o.generatedSqlQuery = 'foo';
     o.textOutput =
         buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput();
@@ -4366,7 +5011,7 @@ checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessag
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessage++;
   if (buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessage <
       3) {
-    checkUnnamed50(o.chartSpec!);
+    checkUnnamed58(o.chartSpec!);
     unittest.expect(o.generatedSqlQuery!, unittest.equals('foo'));
     checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput(
       o.textOutput!,
@@ -4375,9 +5020,9 @@ checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessag
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessage--;
 }
 
-core.List<core.String> buildUnnamed51() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed59() => ['foo', 'foo'];
 
-void checkUnnamed51(core.List<core.String> o) {
+void checkUnnamed59(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -4393,7 +5038,7 @@ buildGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessag
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput++;
   if (buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput <
       3) {
-    o.texts = buildUnnamed51();
+    o.texts = buildUnnamed59();
     o.type = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput--;
@@ -4408,7 +5053,7 @@ checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessag
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput++;
   if (buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput <
       3) {
-    checkUnnamed51(o.texts!);
+    checkUnnamed59(o.texts!);
     unittest.expect(o.type!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageSystemMessageTextOutput--;
@@ -4443,7 +5088,7 @@ checkGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessag
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsChartConversationMessageUserMessage--;
 }
 
-core.Map<core.String, core.Object?> buildUnnamed52() => {
+core.Map<core.String, core.Object?> buildUnnamed60() => {
   'x': {
     'list': [1, 2, 3],
     'bool': true,
@@ -4456,18 +5101,18 @@ core.Map<core.String, core.Object?> buildUnnamed52() => {
   },
 };
 
-void checkUnnamed52(core.Map<core.String, core.Object?> o) {
+void checkUnnamed60(core.Map<core.String, core.Object?> o) {
   unittest.expect(o, unittest.hasLength(2));
-  var casted21 = (o['x']!) as core.Map;
-  unittest.expect(casted21, unittest.hasLength(3));
-  unittest.expect(casted21['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted21['bool'], unittest.equals(true));
-  unittest.expect(casted21['string'], unittest.equals('foo'));
-  var casted22 = (o['y']!) as core.Map;
-  unittest.expect(casted22, unittest.hasLength(3));
-  unittest.expect(casted22['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted22['bool'], unittest.equals(true));
-  unittest.expect(casted22['string'], unittest.equals('foo'));
+  var casted23 = (o['x']!) as core.Map;
+  unittest.expect(casted23, unittest.hasLength(3));
+  unittest.expect(casted23['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted23['bool'], unittest.equals(true));
+  unittest.expect(casted23['string'], unittest.equals('foo'));
+  var casted24 = (o['y']!) as core.Map;
+  unittest.expect(casted24, unittest.hasLength(3));
+  unittest.expect(casted24['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted24['bool'], unittest.equals(true));
+  unittest.expect(casted24['string'], unittest.equals('foo'));
 }
 
 core.int
@@ -4486,7 +5131,8 @@ buildGoogleCloudContactcenterinsightsV1GenerativeInsightsRequest() {
     o.sessionId = 'foo';
     o.sqlComparisonKey = 'foo';
     o.sqlQuery = 'foo';
-    o.userProvidedChartSpec = buildUnnamed52();
+    o.timeZone = 'foo';
+    o.userProvidedChartSpec = buildUnnamed60();
   }
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsRequest--;
   return o;
@@ -4506,7 +5152,8 @@ void checkGoogleCloudContactcenterinsightsV1GenerativeInsightsRequest(
     unittest.expect(o.sessionId!, unittest.equals('foo'));
     unittest.expect(o.sqlComparisonKey!, unittest.equals('foo'));
     unittest.expect(o.sqlQuery!, unittest.equals('foo'));
-    checkUnnamed52(o.userProvidedChartSpec!);
+    unittest.expect(o.timeZone!, unittest.equals('foo'));
+    checkUnnamed60(o.userProvidedChartSpec!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1GenerativeInsightsRequest--;
 }
@@ -4668,9 +5315,9 @@ checkGoogleCloudContactcenterinsightsV1IngestConversationsRequestConversationCon
   buildCounterGoogleCloudContactcenterinsightsV1IngestConversationsRequestConversationConfig--;
 }
 
-core.List<core.String> buildUnnamed53() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed61() => ['foo', 'foo'];
 
-void checkUnnamed53(core.List<core.String> o) {
+void checkUnnamed61(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -4689,7 +5336,7 @@ buildGoogleCloudContactcenterinsightsV1IngestConversationsRequestGcsSource() {
     o.audioBucketUri = 'foo';
     o.bucketObjectType = 'foo';
     o.bucketUri = 'foo';
-    o.customMetadataKeys = buildUnnamed53();
+    o.customMetadataKeys = buildUnnamed61();
     o.metadataBucketUri = 'foo';
     o.transcriptBucketUri = 'foo';
   }
@@ -4706,7 +5353,7 @@ void checkGoogleCloudContactcenterinsightsV1IngestConversationsRequestGcsSource(
     unittest.expect(o.audioBucketUri!, unittest.equals('foo'));
     unittest.expect(o.bucketObjectType!, unittest.equals('foo'));
     unittest.expect(o.bucketUri!, unittest.equals('foo'));
-    checkUnnamed53(o.customMetadataKeys!);
+    checkUnnamed61(o.customMetadataKeys!);
     unittest.expect(o.metadataBucketUri!, unittest.equals('foo'));
     unittest.expect(o.transcriptBucketUri!, unittest.equals('foo'));
   }
@@ -4833,9 +5480,9 @@ void checkGoogleCloudContactcenterinsightsV1InterruptionData(
   buildCounterGoogleCloudContactcenterinsightsV1InterruptionData--;
 }
 
-core.List<core.String> buildUnnamed54() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed62() => ['foo', 'foo'];
 
-void checkUnnamed54(core.List<core.String> o) {
+void checkUnnamed62(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -4851,7 +5498,7 @@ buildGoogleCloudContactcenterinsightsV1Issue() {
     o.displayDescription = 'foo';
     o.displayName = 'foo';
     o.name = 'foo';
-    o.sampleUtterances = buildUnnamed54();
+    o.sampleUtterances = buildUnnamed62();
     o.updateTime = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1Issue--;
@@ -4867,7 +5514,7 @@ void checkGoogleCloudContactcenterinsightsV1Issue(
     unittest.expect(o.displayDescription!, unittest.equals('foo'));
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
-    checkUnnamed54(o.sampleUtterances!);
+    checkUnnamed62(o.sampleUtterances!);
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1Issue--;
@@ -5001,12 +5648,12 @@ core.Map<
   core.String,
   api.GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats
 >
-buildUnnamed55() => {
+buildUnnamed63() => {
   'x': buildGoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats(),
   'y': buildGoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats(),
 };
 
-void checkUnnamed55(
+void checkUnnamed63(
   core.Map<
     core.String,
     api.GoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats
@@ -5029,7 +5676,7 @@ buildGoogleCloudContactcenterinsightsV1IssueModelLabelStats() {
   buildCounterGoogleCloudContactcenterinsightsV1IssueModelLabelStats++;
   if (buildCounterGoogleCloudContactcenterinsightsV1IssueModelLabelStats < 3) {
     o.analyzedConversationsCount = 'foo';
-    o.issueStats = buildUnnamed55();
+    o.issueStats = buildUnnamed63();
     o.unclassifiedConversationsCount = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1IssueModelLabelStats--;
@@ -5042,7 +5689,7 @@ void checkGoogleCloudContactcenterinsightsV1IssueModelLabelStats(
   buildCounterGoogleCloudContactcenterinsightsV1IssueModelLabelStats++;
   if (buildCounterGoogleCloudContactcenterinsightsV1IssueModelLabelStats < 3) {
     unittest.expect(o.analyzedConversationsCount!, unittest.equals('foo'));
-    checkUnnamed55(o.issueStats!);
+    checkUnnamed63(o.issueStats!);
     unittest.expect(o.unclassifiedConversationsCount!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1IssueModelLabelStats--;
@@ -5080,12 +5727,12 @@ void checkGoogleCloudContactcenterinsightsV1IssueModelLabelStatsIssueStats(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1IssueAssignment>
-buildUnnamed56() => [
+buildUnnamed64() => [
   buildGoogleCloudContactcenterinsightsV1IssueAssignment(),
   buildGoogleCloudContactcenterinsightsV1IssueAssignment(),
 ];
 
-void checkUnnamed56(
+void checkUnnamed64(
   core.List<api.GoogleCloudContactcenterinsightsV1IssueAssignment> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5100,7 +5747,7 @@ buildGoogleCloudContactcenterinsightsV1IssueModelResult() {
   buildCounterGoogleCloudContactcenterinsightsV1IssueModelResult++;
   if (buildCounterGoogleCloudContactcenterinsightsV1IssueModelResult < 3) {
     o.issueModel = 'foo';
-    o.issues = buildUnnamed56();
+    o.issues = buildUnnamed64();
   }
   buildCounterGoogleCloudContactcenterinsightsV1IssueModelResult--;
   return o;
@@ -5112,18 +5759,18 @@ void checkGoogleCloudContactcenterinsightsV1IssueModelResult(
   buildCounterGoogleCloudContactcenterinsightsV1IssueModelResult++;
   if (buildCounterGoogleCloudContactcenterinsightsV1IssueModelResult < 3) {
     unittest.expect(o.issueModel!, unittest.equals('foo'));
-    checkUnnamed56(o.issues!);
+    checkUnnamed64(o.issues!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1IssueModelResult--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1FeedbackLabel>
-buildUnnamed57() => [
+buildUnnamed65() => [
   buildGoogleCloudContactcenterinsightsV1FeedbackLabel(),
   buildGoogleCloudContactcenterinsightsV1FeedbackLabel(),
 ];
 
-void checkUnnamed57(
+void checkUnnamed65(
   core.List<api.GoogleCloudContactcenterinsightsV1FeedbackLabel> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5140,7 +5787,7 @@ buildGoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse <
       3) {
-    o.feedbackLabels = buildUnnamed57();
+    o.feedbackLabels = buildUnnamed65();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse--;
@@ -5153,18 +5800,18 @@ void checkGoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse <
       3) {
-    checkUnnamed57(o.feedbackLabels!);
+    checkUnnamed65(o.feedbackLabels!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Analysis> buildUnnamed58() => [
+core.List<api.GoogleCloudContactcenterinsightsV1Analysis> buildUnnamed66() => [
   buildGoogleCloudContactcenterinsightsV1Analysis(),
   buildGoogleCloudContactcenterinsightsV1Analysis(),
 ];
 
-void checkUnnamed58(
+void checkUnnamed66(
   core.List<api.GoogleCloudContactcenterinsightsV1Analysis> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5178,7 +5825,7 @@ buildGoogleCloudContactcenterinsightsV1ListAnalysesResponse() {
   final o = api.GoogleCloudContactcenterinsightsV1ListAnalysesResponse();
   buildCounterGoogleCloudContactcenterinsightsV1ListAnalysesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAnalysesResponse < 3) {
-    o.analyses = buildUnnamed58();
+    o.analyses = buildUnnamed66();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAnalysesResponse--;
@@ -5190,19 +5837,19 @@ void checkGoogleCloudContactcenterinsightsV1ListAnalysesResponse(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1ListAnalysesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAnalysesResponse < 3) {
-    checkUnnamed58(o.analyses!);
+    checkUnnamed66(o.analyses!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAnalysesResponse--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1AnalysisRule>
-buildUnnamed59() => [
+buildUnnamed67() => [
   buildGoogleCloudContactcenterinsightsV1AnalysisRule(),
   buildGoogleCloudContactcenterinsightsV1AnalysisRule(),
 ];
 
-void checkUnnamed59(
+void checkUnnamed67(
   core.List<api.GoogleCloudContactcenterinsightsV1AnalysisRule> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5218,7 +5865,7 @@ buildGoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse <
       3) {
-    o.analysisRules = buildUnnamed59();
+    o.analysisRules = buildUnnamed67();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse--;
@@ -5231,19 +5878,19 @@ void checkGoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse <
       3) {
-    checkUnnamed59(o.analysisRules!);
+    checkUnnamed67(o.analysisRules!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAnalysisRulesResponse--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1AssessmentRule>
-buildUnnamed60() => [
+buildUnnamed68() => [
   buildGoogleCloudContactcenterinsightsV1AssessmentRule(),
   buildGoogleCloudContactcenterinsightsV1AssessmentRule(),
 ];
 
-void checkUnnamed60(
+void checkUnnamed68(
   core.List<api.GoogleCloudContactcenterinsightsV1AssessmentRule> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5259,7 +5906,7 @@ buildGoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse <
       3) {
-    o.assessmentRules = buildUnnamed60();
+    o.assessmentRules = buildUnnamed68();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse--;
@@ -5272,19 +5919,19 @@ void checkGoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse <
       3) {
-    checkUnnamed60(o.assessmentRules!);
+    checkUnnamed68(o.assessmentRules!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentRulesResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Assessment> buildUnnamed61() =>
+core.List<api.GoogleCloudContactcenterinsightsV1Assessment> buildUnnamed69() =>
     [
       buildGoogleCloudContactcenterinsightsV1Assessment(),
       buildGoogleCloudContactcenterinsightsV1Assessment(),
     ];
 
-void checkUnnamed61(
+void checkUnnamed69(
   core.List<api.GoogleCloudContactcenterinsightsV1Assessment> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5300,7 +5947,7 @@ buildGoogleCloudContactcenterinsightsV1ListAssessmentsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentsResponse <
       3) {
-    o.assessments = buildUnnamed61();
+    o.assessments = buildUnnamed69();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentsResponse--;
@@ -5313,61 +5960,19 @@ void checkGoogleCloudContactcenterinsightsV1ListAssessmentsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentsResponse <
       3) {
-    checkUnnamed61(o.assessments!);
+    checkUnnamed69(o.assessments!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAssessmentsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1AssistantSession>
-buildUnnamed62() => [
-  buildGoogleCloudContactcenterinsightsV1AssistantSession(),
-  buildGoogleCloudContactcenterinsightsV1AssistantSession(),
-];
-
-void checkUnnamed62(
-  core.List<api.GoogleCloudContactcenterinsightsV1AssistantSession> o,
-) {
-  unittest.expect(o, unittest.hasLength(2));
-  checkGoogleCloudContactcenterinsightsV1AssistantSession(o[0]);
-  checkGoogleCloudContactcenterinsightsV1AssistantSession(o[1]);
-}
-
-core.int
-buildCounterGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse = 0;
-api.GoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse
-buildGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse() {
-  final o =
-      api.GoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse();
-  buildCounterGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse <
-      3) {
-    o.assistantSessions = buildUnnamed62();
-    o.nextPageToken = 'foo';
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse--;
-  return o;
-}
-
-void checkGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse(
-  api.GoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse o,
-) {
-  buildCounterGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse <
-      3) {
-    checkUnnamed62(o.assistantSessions!);
-    unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse--;
-}
-
 core.List<api.GoogleCloudContactcenterinsightsV1AuthorizedViewSet>
-buildUnnamed63() => [
+buildUnnamed70() => [
   buildGoogleCloudContactcenterinsightsV1AuthorizedViewSet(),
   buildGoogleCloudContactcenterinsightsV1AuthorizedViewSet(),
 ];
 
-void checkUnnamed63(
+void checkUnnamed70(
   core.List<api.GoogleCloudContactcenterinsightsV1AuthorizedViewSet> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5385,7 +5990,7 @@ buildGoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse <
       3) {
-    o.authorizedViewSets = buildUnnamed63();
+    o.authorizedViewSets = buildUnnamed70();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse--;
@@ -5398,19 +6003,19 @@ void checkGoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse <
       3) {
-    checkUnnamed63(o.authorizedViewSets!);
+    checkUnnamed70(o.authorizedViewSets!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1AuthorizedView>
-buildUnnamed64() => [
+buildUnnamed71() => [
   buildGoogleCloudContactcenterinsightsV1AuthorizedView(),
   buildGoogleCloudContactcenterinsightsV1AuthorizedView(),
 ];
 
-void checkUnnamed64(
+void checkUnnamed71(
   core.List<api.GoogleCloudContactcenterinsightsV1AuthorizedView> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5426,7 +6031,7 @@ buildGoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse <
       3) {
-    o.authorizedViews = buildUnnamed64();
+    o.authorizedViews = buildUnnamed71();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse--;
@@ -5439,19 +6044,19 @@ void checkGoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse <
       3) {
-    checkUnnamed64(o.authorizedViews!);
+    checkUnnamed71(o.authorizedViews!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1AutoLabelingRule>
-buildUnnamed65() => [
+buildUnnamed72() => [
   buildGoogleCloudContactcenterinsightsV1AutoLabelingRule(),
   buildGoogleCloudContactcenterinsightsV1AutoLabelingRule(),
 ];
 
-void checkUnnamed65(
+void checkUnnamed72(
   core.List<api.GoogleCloudContactcenterinsightsV1AutoLabelingRule> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5468,7 +6073,7 @@ buildGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse <
       3) {
-    o.autoLabelingRules = buildUnnamed65();
+    o.autoLabelingRules = buildUnnamed72();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse--;
@@ -5481,54 +6086,19 @@ void checkGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse <
       3) {
-    checkUnnamed65(o.autoLabelingRules!);
+    checkUnnamed72(o.autoLabelingRules!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Chart> buildUnnamed66() => [
-  buildGoogleCloudContactcenterinsightsV1Chart(),
-  buildGoogleCloudContactcenterinsightsV1Chart(),
-];
-
-void checkUnnamed66(core.List<api.GoogleCloudContactcenterinsightsV1Chart> o) {
-  unittest.expect(o, unittest.hasLength(2));
-  checkGoogleCloudContactcenterinsightsV1Chart(o[0]);
-  checkGoogleCloudContactcenterinsightsV1Chart(o[1]);
-}
-
-core.int buildCounterGoogleCloudContactcenterinsightsV1ListChartsResponse = 0;
-api.GoogleCloudContactcenterinsightsV1ListChartsResponse
-buildGoogleCloudContactcenterinsightsV1ListChartsResponse() {
-  final o = api.GoogleCloudContactcenterinsightsV1ListChartsResponse();
-  buildCounterGoogleCloudContactcenterinsightsV1ListChartsResponse++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1ListChartsResponse < 3) {
-    o.charts = buildUnnamed66();
-    o.nextPageToken = 'foo';
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1ListChartsResponse--;
-  return o;
-}
-
-void checkGoogleCloudContactcenterinsightsV1ListChartsResponse(
-  api.GoogleCloudContactcenterinsightsV1ListChartsResponse o,
-) {
-  buildCounterGoogleCloudContactcenterinsightsV1ListChartsResponse++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1ListChartsResponse < 3) {
-    checkUnnamed66(o.charts!);
-    unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1ListChartsResponse--;
-}
-
 core.List<api.GoogleCloudContactcenterinsightsV1Conversation>
-buildUnnamed67() => [
+buildUnnamed73() => [
   buildGoogleCloudContactcenterinsightsV1Conversation(),
   buildGoogleCloudContactcenterinsightsV1Conversation(),
 ];
 
-void checkUnnamed67(
+void checkUnnamed73(
   core.List<api.GoogleCloudContactcenterinsightsV1Conversation> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5544,7 +6114,7 @@ buildGoogleCloudContactcenterinsightsV1ListConversationsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListConversationsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListConversationsResponse <
       3) {
-    o.conversations = buildUnnamed67();
+    o.conversations = buildUnnamed73();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListConversationsResponse--;
@@ -5557,18 +6127,18 @@ void checkGoogleCloudContactcenterinsightsV1ListConversationsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListConversationsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListConversationsResponse <
       3) {
-    checkUnnamed67(o.conversations!);
+    checkUnnamed73(o.conversations!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListConversationsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Dashboard> buildUnnamed68() => [
+core.List<api.GoogleCloudContactcenterinsightsV1Dashboard> buildUnnamed74() => [
   buildGoogleCloudContactcenterinsightsV1Dashboard(),
   buildGoogleCloudContactcenterinsightsV1Dashboard(),
 ];
 
-void checkUnnamed68(
+void checkUnnamed74(
   core.List<api.GoogleCloudContactcenterinsightsV1Dashboard> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5584,7 +6154,7 @@ buildGoogleCloudContactcenterinsightsV1ListDashboardsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListDashboardsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListDashboardsResponse <
       3) {
-    o.dashboards = buildUnnamed68();
+    o.dashboards = buildUnnamed74();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListDashboardsResponse--;
@@ -5597,18 +6167,18 @@ void checkGoogleCloudContactcenterinsightsV1ListDashboardsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListDashboardsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListDashboardsResponse <
       3) {
-    checkUnnamed68(o.dashboards!);
+    checkUnnamed74(o.dashboards!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListDashboardsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Dataset> buildUnnamed69() => [
+core.List<api.GoogleCloudContactcenterinsightsV1Dataset> buildUnnamed75() => [
   buildGoogleCloudContactcenterinsightsV1Dataset(),
   buildGoogleCloudContactcenterinsightsV1Dataset(),
 ];
 
-void checkUnnamed69(
+void checkUnnamed75(
   core.List<api.GoogleCloudContactcenterinsightsV1Dataset> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5622,7 +6192,7 @@ buildGoogleCloudContactcenterinsightsV1ListDatasetsResponse() {
   final o = api.GoogleCloudContactcenterinsightsV1ListDatasetsResponse();
   buildCounterGoogleCloudContactcenterinsightsV1ListDatasetsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListDatasetsResponse < 3) {
-    o.datasets = buildUnnamed69();
+    o.datasets = buildUnnamed75();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListDatasetsResponse--;
@@ -5634,19 +6204,19 @@ void checkGoogleCloudContactcenterinsightsV1ListDatasetsResponse(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1ListDatasetsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListDatasetsResponse < 3) {
-    checkUnnamed69(o.datasets!);
+    checkUnnamed75(o.datasets!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListDatasetsResponse--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1FeedbackLabel>
-buildUnnamed70() => [
+buildUnnamed76() => [
   buildGoogleCloudContactcenterinsightsV1FeedbackLabel(),
   buildGoogleCloudContactcenterinsightsV1FeedbackLabel(),
 ];
 
-void checkUnnamed70(
+void checkUnnamed76(
   core.List<api.GoogleCloudContactcenterinsightsV1FeedbackLabel> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5662,7 +6232,7 @@ buildGoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse <
       3) {
-    o.feedbackLabels = buildUnnamed70();
+    o.feedbackLabels = buildUnnamed76();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse--;
@@ -5675,19 +6245,19 @@ void checkGoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse <
       3) {
-    checkUnnamed70(o.feedbackLabels!);
+    checkUnnamed76(o.feedbackLabels!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListFeedbackLabelsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1IssueModel> buildUnnamed71() =>
+core.List<api.GoogleCloudContactcenterinsightsV1IssueModel> buildUnnamed77() =>
     [
       buildGoogleCloudContactcenterinsightsV1IssueModel(),
       buildGoogleCloudContactcenterinsightsV1IssueModel(),
     ];
 
-void checkUnnamed71(
+void checkUnnamed77(
   core.List<api.GoogleCloudContactcenterinsightsV1IssueModel> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5703,7 +6273,7 @@ buildGoogleCloudContactcenterinsightsV1ListIssueModelsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListIssueModelsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListIssueModelsResponse <
       3) {
-    o.issueModels = buildUnnamed71();
+    o.issueModels = buildUnnamed77();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListIssueModelsResponse--;
   return o;
@@ -5715,17 +6285,17 @@ void checkGoogleCloudContactcenterinsightsV1ListIssueModelsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListIssueModelsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListIssueModelsResponse <
       3) {
-    checkUnnamed71(o.issueModels!);
+    checkUnnamed77(o.issueModels!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListIssueModelsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Issue> buildUnnamed72() => [
+core.List<api.GoogleCloudContactcenterinsightsV1Issue> buildUnnamed78() => [
   buildGoogleCloudContactcenterinsightsV1Issue(),
   buildGoogleCloudContactcenterinsightsV1Issue(),
 ];
 
-void checkUnnamed72(core.List<api.GoogleCloudContactcenterinsightsV1Issue> o) {
+void checkUnnamed78(core.List<api.GoogleCloudContactcenterinsightsV1Issue> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleCloudContactcenterinsightsV1Issue(o[0]);
   checkGoogleCloudContactcenterinsightsV1Issue(o[1]);
@@ -5737,7 +6307,7 @@ buildGoogleCloudContactcenterinsightsV1ListIssuesResponse() {
   final o = api.GoogleCloudContactcenterinsightsV1ListIssuesResponse();
   buildCounterGoogleCloudContactcenterinsightsV1ListIssuesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListIssuesResponse < 3) {
-    o.issues = buildUnnamed72();
+    o.issues = buildUnnamed78();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListIssuesResponse--;
   return o;
@@ -5748,17 +6318,17 @@ void checkGoogleCloudContactcenterinsightsV1ListIssuesResponse(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1ListIssuesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListIssuesResponse < 3) {
-    checkUnnamed72(o.issues!);
+    checkUnnamed78(o.issues!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListIssuesResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Note> buildUnnamed73() => [
+core.List<api.GoogleCloudContactcenterinsightsV1Note> buildUnnamed79() => [
   buildGoogleCloudContactcenterinsightsV1Note(),
   buildGoogleCloudContactcenterinsightsV1Note(),
 ];
 
-void checkUnnamed73(core.List<api.GoogleCloudContactcenterinsightsV1Note> o) {
+void checkUnnamed79(core.List<api.GoogleCloudContactcenterinsightsV1Note> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleCloudContactcenterinsightsV1Note(o[0]);
   checkGoogleCloudContactcenterinsightsV1Note(o[1]);
@@ -5771,7 +6341,7 @@ buildGoogleCloudContactcenterinsightsV1ListNotesResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListNotesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListNotesResponse < 3) {
     o.nextPageToken = 'foo';
-    o.notes = buildUnnamed73();
+    o.notes = buildUnnamed79();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListNotesResponse--;
   return o;
@@ -5783,18 +6353,18 @@ void checkGoogleCloudContactcenterinsightsV1ListNotesResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListNotesResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListNotesResponse < 3) {
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-    checkUnnamed73(o.notes!);
+    checkUnnamed79(o.notes!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListNotesResponse--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1PhraseMatcher>
-buildUnnamed74() => [
+buildUnnamed80() => [
   buildGoogleCloudContactcenterinsightsV1PhraseMatcher(),
   buildGoogleCloudContactcenterinsightsV1PhraseMatcher(),
 ];
 
-void checkUnnamed74(
+void checkUnnamed80(
   core.List<api.GoogleCloudContactcenterinsightsV1PhraseMatcher> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5811,7 +6381,7 @@ buildGoogleCloudContactcenterinsightsV1ListPhraseMatchersResponse() {
   if (buildCounterGoogleCloudContactcenterinsightsV1ListPhraseMatchersResponse <
       3) {
     o.nextPageToken = 'foo';
-    o.phraseMatchers = buildUnnamed74();
+    o.phraseMatchers = buildUnnamed80();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListPhraseMatchersResponse--;
   return o;
@@ -5824,18 +6394,18 @@ void checkGoogleCloudContactcenterinsightsV1ListPhraseMatchersResponse(
   if (buildCounterGoogleCloudContactcenterinsightsV1ListPhraseMatchersResponse <
       3) {
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-    checkUnnamed74(o.phraseMatchers!);
+    checkUnnamed80(o.phraseMatchers!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListPhraseMatchersResponse--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1QaQuestionTag>
-buildUnnamed75() => [
+buildUnnamed81() => [
   buildGoogleCloudContactcenterinsightsV1QaQuestionTag(),
   buildGoogleCloudContactcenterinsightsV1QaQuestionTag(),
 ];
 
-void checkUnnamed75(
+void checkUnnamed81(
   core.List<api.GoogleCloudContactcenterinsightsV1QaQuestionTag> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5852,7 +6422,7 @@ buildGoogleCloudContactcenterinsightsV1ListQaQuestionTagsResponse() {
   if (buildCounterGoogleCloudContactcenterinsightsV1ListQaQuestionTagsResponse <
       3) {
     o.nextPageToken = 'foo';
-    o.qaQuestionTags = buildUnnamed75();
+    o.qaQuestionTags = buildUnnamed81();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListQaQuestionTagsResponse--;
   return o;
@@ -5865,18 +6435,18 @@ void checkGoogleCloudContactcenterinsightsV1ListQaQuestionTagsResponse(
   if (buildCounterGoogleCloudContactcenterinsightsV1ListQaQuestionTagsResponse <
       3) {
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-    checkUnnamed75(o.qaQuestionTags!);
+    checkUnnamed81(o.qaQuestionTags!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListQaQuestionTagsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1QaQuestion> buildUnnamed76() =>
+core.List<api.GoogleCloudContactcenterinsightsV1QaQuestion> buildUnnamed82() =>
     [
       buildGoogleCloudContactcenterinsightsV1QaQuestion(),
       buildGoogleCloudContactcenterinsightsV1QaQuestion(),
     ];
 
-void checkUnnamed76(
+void checkUnnamed82(
   core.List<api.GoogleCloudContactcenterinsightsV1QaQuestion> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5893,7 +6463,7 @@ buildGoogleCloudContactcenterinsightsV1ListQaQuestionsResponse() {
   if (buildCounterGoogleCloudContactcenterinsightsV1ListQaQuestionsResponse <
       3) {
     o.nextPageToken = 'foo';
-    o.qaQuestions = buildUnnamed76();
+    o.qaQuestions = buildUnnamed82();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListQaQuestionsResponse--;
   return o;
@@ -5906,18 +6476,18 @@ void checkGoogleCloudContactcenterinsightsV1ListQaQuestionsResponse(
   if (buildCounterGoogleCloudContactcenterinsightsV1ListQaQuestionsResponse <
       3) {
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-    checkUnnamed76(o.qaQuestions!);
+    checkUnnamed82(o.qaQuestions!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListQaQuestionsResponse--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1QaScorecardRevision>
-buildUnnamed77() => [
+buildUnnamed83() => [
   buildGoogleCloudContactcenterinsightsV1QaScorecardRevision(),
   buildGoogleCloudContactcenterinsightsV1QaScorecardRevision(),
 ];
 
-void checkUnnamed77(
+void checkUnnamed83(
   core.List<api.GoogleCloudContactcenterinsightsV1QaScorecardRevision> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5936,7 +6506,7 @@ buildGoogleCloudContactcenterinsightsV1ListQaScorecardRevisionsResponse() {
   if (buildCounterGoogleCloudContactcenterinsightsV1ListQaScorecardRevisionsResponse <
       3) {
     o.nextPageToken = 'foo';
-    o.qaScorecardRevisions = buildUnnamed77();
+    o.qaScorecardRevisions = buildUnnamed83();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListQaScorecardRevisionsResponse--;
   return o;
@@ -5949,18 +6519,18 @@ void checkGoogleCloudContactcenterinsightsV1ListQaScorecardRevisionsResponse(
   if (buildCounterGoogleCloudContactcenterinsightsV1ListQaScorecardRevisionsResponse <
       3) {
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-    checkUnnamed77(o.qaScorecardRevisions!);
+    checkUnnamed83(o.qaScorecardRevisions!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListQaScorecardRevisionsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1QaScorecard> buildUnnamed78() =>
+core.List<api.GoogleCloudContactcenterinsightsV1QaScorecard> buildUnnamed84() =>
     [
       buildGoogleCloudContactcenterinsightsV1QaScorecard(),
       buildGoogleCloudContactcenterinsightsV1QaScorecard(),
     ];
 
-void checkUnnamed78(
+void checkUnnamed84(
   core.List<api.GoogleCloudContactcenterinsightsV1QaScorecard> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -5977,7 +6547,7 @@ buildGoogleCloudContactcenterinsightsV1ListQaScorecardsResponse() {
   if (buildCounterGoogleCloudContactcenterinsightsV1ListQaScorecardsResponse <
       3) {
     o.nextPageToken = 'foo';
-    o.qaScorecards = buildUnnamed78();
+    o.qaScorecards = buildUnnamed84();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListQaScorecardsResponse--;
   return o;
@@ -5990,17 +6560,17 @@ void checkGoogleCloudContactcenterinsightsV1ListQaScorecardsResponse(
   if (buildCounterGoogleCloudContactcenterinsightsV1ListQaScorecardsResponse <
       3) {
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-    checkUnnamed78(o.qaScorecards!);
+    checkUnnamed84(o.qaScorecards!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListQaScorecardsResponse--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1View> buildUnnamed79() => [
+core.List<api.GoogleCloudContactcenterinsightsV1View> buildUnnamed85() => [
   buildGoogleCloudContactcenterinsightsV1View(),
   buildGoogleCloudContactcenterinsightsV1View(),
 ];
 
-void checkUnnamed79(core.List<api.GoogleCloudContactcenterinsightsV1View> o) {
+void checkUnnamed85(core.List<api.GoogleCloudContactcenterinsightsV1View> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleCloudContactcenterinsightsV1View(o[0]);
   checkGoogleCloudContactcenterinsightsV1View(o[1]);
@@ -6013,7 +6583,7 @@ buildGoogleCloudContactcenterinsightsV1ListViewsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1ListViewsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListViewsResponse < 3) {
     o.nextPageToken = 'foo';
-    o.views = buildUnnamed79();
+    o.views = buildUnnamed85();
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListViewsResponse--;
   return o;
@@ -6025,7 +6595,7 @@ void checkGoogleCloudContactcenterinsightsV1ListViewsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1ListViewsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1ListViewsResponse < 3) {
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-    checkUnnamed79(o.views!);
+    checkUnnamed85(o.views!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1ListViewsResponse--;
 }
@@ -6246,12 +6816,12 @@ void checkGoogleCloudContactcenterinsightsV1PhraseMatchRuleConfig(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1PhraseMatchRule>
-buildUnnamed80() => [
+buildUnnamed86() => [
   buildGoogleCloudContactcenterinsightsV1PhraseMatchRule(),
   buildGoogleCloudContactcenterinsightsV1PhraseMatchRule(),
 ];
 
-void checkUnnamed80(
+void checkUnnamed86(
   core.List<api.GoogleCloudContactcenterinsightsV1PhraseMatchRule> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -6265,7 +6835,7 @@ buildGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup() {
   final o = api.GoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup();
   buildCounterGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup++;
   if (buildCounterGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup < 3) {
-    o.phraseMatchRules = buildUnnamed80();
+    o.phraseMatchRules = buildUnnamed86();
     o.type = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup--;
@@ -6277,19 +6847,19 @@ void checkGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup++;
   if (buildCounterGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup < 3) {
-    checkUnnamed80(o.phraseMatchRules!);
+    checkUnnamed86(o.phraseMatchRules!);
     unittest.expect(o.type!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup--;
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup>
-buildUnnamed81() => [
+buildUnnamed87() => [
   buildGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup(),
   buildGoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup(),
 ];
 
-void checkUnnamed81(
+void checkUnnamed87(
   core.List<api.GoogleCloudContactcenterinsightsV1PhraseMatchRuleGroup> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -6307,7 +6877,7 @@ buildGoogleCloudContactcenterinsightsV1PhraseMatcher() {
     o.active = true;
     o.displayName = 'foo';
     o.name = 'foo';
-    o.phraseMatchRuleGroups = buildUnnamed81();
+    o.phraseMatchRuleGroups = buildUnnamed87();
     o.revisionCreateTime = 'foo';
     o.revisionId = 'foo';
     o.roleMatch = 'foo';
@@ -6328,7 +6898,7 @@ void checkGoogleCloudContactcenterinsightsV1PhraseMatcher(
     unittest.expect(o.active!, unittest.isTrue);
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
-    checkUnnamed81(o.phraseMatchRuleGroups!);
+    checkUnnamed87(o.phraseMatchRuleGroups!);
     unittest.expect(o.revisionCreateTime!, unittest.equals('foo'));
     unittest.expect(o.revisionId!, unittest.equals('foo'));
     unittest.expect(o.roleMatch!, unittest.equals('foo'));
@@ -6361,12 +6931,12 @@ void checkGoogleCloudContactcenterinsightsV1PublishAssessmentRequest(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1QaAnswerAnswerSource>
-buildUnnamed82() => [
+buildUnnamed88() => [
   buildGoogleCloudContactcenterinsightsV1QaAnswerAnswerSource(),
   buildGoogleCloudContactcenterinsightsV1QaAnswerAnswerSource(),
 ];
 
-void checkUnnamed82(
+void checkUnnamed88(
   core.List<api.GoogleCloudContactcenterinsightsV1QaAnswerAnswerSource> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -6374,9 +6944,9 @@ void checkUnnamed82(
   checkGoogleCloudContactcenterinsightsV1QaAnswerAnswerSource(o[1]);
 }
 
-core.List<core.String> buildUnnamed83() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed89() => ['foo', 'foo'];
 
-void checkUnnamed83(core.List<core.String> o) {
+void checkUnnamed89(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -6388,13 +6958,13 @@ buildGoogleCloudContactcenterinsightsV1QaAnswer() {
   final o = api.GoogleCloudContactcenterinsightsV1QaAnswer();
   buildCounterGoogleCloudContactcenterinsightsV1QaAnswer++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QaAnswer < 3) {
-    o.answerSources = buildUnnamed82();
+    o.answerSources = buildUnnamed88();
     o.answerValue =
         buildGoogleCloudContactcenterinsightsV1QaAnswerAnswerValue();
     o.conversation = 'foo';
     o.qaQuestion = 'foo';
     o.questionBody = 'foo';
-    o.tags = buildUnnamed83();
+    o.tags = buildUnnamed89();
   }
   buildCounterGoogleCloudContactcenterinsightsV1QaAnswer--;
   return o;
@@ -6405,12 +6975,12 @@ void checkGoogleCloudContactcenterinsightsV1QaAnswer(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1QaAnswer++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QaAnswer < 3) {
-    checkUnnamed82(o.answerSources!);
+    checkUnnamed88(o.answerSources!);
     checkGoogleCloudContactcenterinsightsV1QaAnswerAnswerValue(o.answerValue!);
     unittest.expect(o.conversation!, unittest.equals('foo'));
     unittest.expect(o.qaQuestion!, unittest.equals('foo'));
     unittest.expect(o.questionBody!, unittest.equals('foo'));
-    checkUnnamed83(o.tags!);
+    checkUnnamed89(o.tags!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1QaAnswer--;
 }
@@ -6479,12 +7049,12 @@ void checkGoogleCloudContactcenterinsightsV1QaAnswerAnswerValue(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1QaQuestionAnswerChoice>
-buildUnnamed84() => [
+buildUnnamed90() => [
   buildGoogleCloudContactcenterinsightsV1QaQuestionAnswerChoice(),
   buildGoogleCloudContactcenterinsightsV1QaQuestionAnswerChoice(),
 ];
 
-void checkUnnamed84(
+void checkUnnamed90(
   core.List<api.GoogleCloudContactcenterinsightsV1QaQuestionAnswerChoice> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -6492,9 +7062,9 @@ void checkUnnamed84(
   checkGoogleCloudContactcenterinsightsV1QaQuestionAnswerChoice(o[1]);
 }
 
-core.List<core.String> buildUnnamed85() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed91() => ['foo', 'foo'];
 
-void checkUnnamed85(core.List<core.String> o) {
+void checkUnnamed91(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -6507,7 +7077,7 @@ buildGoogleCloudContactcenterinsightsV1QaQuestion() {
   buildCounterGoogleCloudContactcenterinsightsV1QaQuestion++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QaQuestion < 3) {
     o.abbreviation = 'foo';
-    o.answerChoices = buildUnnamed84();
+    o.answerChoices = buildUnnamed90();
     o.answerInstructions = 'foo';
     o.createTime = 'foo';
     o.metrics = buildGoogleCloudContactcenterinsightsV1QaQuestionMetrics();
@@ -6519,7 +7089,9 @@ buildGoogleCloudContactcenterinsightsV1QaQuestion() {
         buildGoogleCloudContactcenterinsightsV1QaQuestionQaQuestionDataOptions();
     o.questionBody = 'foo';
     o.questionType = 'foo';
-    o.tags = buildUnnamed85();
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
+    o.tags = buildUnnamed91();
     o.tuningMetadata =
         buildGoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata();
     o.updateTime = 'foo';
@@ -6534,7 +7106,7 @@ void checkGoogleCloudContactcenterinsightsV1QaQuestion(
   buildCounterGoogleCloudContactcenterinsightsV1QaQuestion++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QaQuestion < 3) {
     unittest.expect(o.abbreviation!, unittest.equals('foo'));
-    checkUnnamed84(o.answerChoices!);
+    checkUnnamed90(o.answerChoices!);
     unittest.expect(o.answerInstructions!, unittest.equals('foo'));
     unittest.expect(o.createTime!, unittest.equals('foo'));
     checkGoogleCloudContactcenterinsightsV1QaQuestionMetrics(o.metrics!);
@@ -6548,7 +7120,9 @@ void checkGoogleCloudContactcenterinsightsV1QaQuestion(
     );
     unittest.expect(o.questionBody!, unittest.equals('foo'));
     unittest.expect(o.questionType!, unittest.equals('foo'));
-    checkUnnamed85(o.tags!);
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
+    checkUnnamed91(o.tags!);
     checkGoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata(
       o.tuningMetadata!,
     );
@@ -6671,9 +7245,9 @@ void checkGoogleCloudContactcenterinsightsV1QaQuestionQaQuestionDataOptions(
   buildCounterGoogleCloudContactcenterinsightsV1QaQuestionQaQuestionDataOptions--;
 }
 
-core.List<core.String> buildUnnamed86() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed92() => ['foo', 'foo'];
 
-void checkUnnamed86(core.List<core.String> o) {
+void checkUnnamed92(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -6688,7 +7262,9 @@ buildGoogleCloudContactcenterinsightsV1QaQuestionTag() {
     o.createTime = 'foo';
     o.displayName = 'foo';
     o.name = 'foo';
-    o.qaQuestionIds = buildUnnamed86();
+    o.qaQuestionIds = buildUnnamed92();
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.updateTime = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1QaQuestionTag--;
@@ -6703,15 +7279,17 @@ void checkGoogleCloudContactcenterinsightsV1QaQuestionTag(
     unittest.expect(o.createTime!, unittest.equals('foo'));
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
-    checkUnnamed86(o.qaQuestionIds!);
+    checkUnnamed92(o.qaQuestionIds!);
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1QaQuestionTag--;
 }
 
-core.List<core.String> buildUnnamed87() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed93() => ['foo', 'foo'];
 
-void checkUnnamed87(core.List<core.String> o) {
+void checkUnnamed93(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -6725,7 +7303,7 @@ buildGoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata() {
   buildCounterGoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata <
       3) {
-    o.datasetValidationWarnings = buildUnnamed87();
+    o.datasetValidationWarnings = buildUnnamed93();
     o.totalValidLabelCount = 'foo';
     o.tuningError = 'foo';
   }
@@ -6739,7 +7317,7 @@ void checkGoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata(
   buildCounterGoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QaQuestionTuningMetadata <
       3) {
-    checkUnnamed87(o.datasetValidationWarnings!);
+    checkUnnamed93(o.datasetValidationWarnings!);
     unittest.expect(o.totalValidLabelCount!, unittest.equals('foo'));
     unittest.expect(o.tuningError!, unittest.equals('foo'));
   }
@@ -6757,6 +7335,8 @@ buildGoogleCloudContactcenterinsightsV1QaScorecard() {
     o.displayName = 'foo';
     o.isDefault = true;
     o.name = 'foo';
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.source = 'foo';
     o.updateTime = 'foo';
   }
@@ -6774,18 +7354,20 @@ void checkGoogleCloudContactcenterinsightsV1QaScorecard(
     unittest.expect(o.displayName!, unittest.equals('foo'));
     unittest.expect(o.isDefault!, unittest.isTrue);
     unittest.expect(o.name!, unittest.equals('foo'));
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.source!, unittest.equals('foo'));
     unittest.expect(o.updateTime!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1QaScorecard--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1QaAnswer> buildUnnamed88() => [
+core.List<api.GoogleCloudContactcenterinsightsV1QaAnswer> buildUnnamed94() => [
   buildGoogleCloudContactcenterinsightsV1QaAnswer(),
   buildGoogleCloudContactcenterinsightsV1QaAnswer(),
 ];
 
-void checkUnnamed88(
+void checkUnnamed94(
   core.List<api.GoogleCloudContactcenterinsightsV1QaAnswer> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -6794,12 +7376,12 @@ void checkUnnamed88(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult>
-buildUnnamed89() => [
+buildUnnamed95() => [
   buildGoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult(),
   buildGoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult(),
 ];
 
-void checkUnnamed89(
+void checkUnnamed95(
   core.List<api.GoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult>
   o,
 ) {
@@ -6809,12 +7391,12 @@ void checkUnnamed89(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1QaScorecardResultScoreSource>
-buildUnnamed90() => [
+buildUnnamed96() => [
   buildGoogleCloudContactcenterinsightsV1QaScorecardResultScoreSource(),
   buildGoogleCloudContactcenterinsightsV1QaScorecardResultScoreSource(),
 ];
 
-void checkUnnamed90(
+void checkUnnamed96(
   core.List<api.GoogleCloudContactcenterinsightsV1QaScorecardResultScoreSource>
   o,
 ) {
@@ -6835,11 +7417,11 @@ buildGoogleCloudContactcenterinsightsV1QaScorecardResult() {
     o.name = 'foo';
     o.normalizedScore = 42.0;
     o.potentialScore = 42.0;
-    o.qaAnswers = buildUnnamed88();
+    o.qaAnswers = buildUnnamed94();
     o.qaScorecardRevision = 'foo';
-    o.qaTagResults = buildUnnamed89();
+    o.qaTagResults = buildUnnamed95();
     o.score = 42.0;
-    o.scoreSources = buildUnnamed90();
+    o.scoreSources = buildUnnamed96();
   }
   buildCounterGoogleCloudContactcenterinsightsV1QaScorecardResult--;
   return o;
@@ -6856,11 +7438,11 @@ void checkGoogleCloudContactcenterinsightsV1QaScorecardResult(
     unittest.expect(o.name!, unittest.equals('foo'));
     unittest.expect(o.normalizedScore!, unittest.equals(42.0));
     unittest.expect(o.potentialScore!, unittest.equals(42.0));
-    checkUnnamed88(o.qaAnswers!);
+    checkUnnamed94(o.qaAnswers!);
     unittest.expect(o.qaScorecardRevision!, unittest.equals('foo'));
-    checkUnnamed89(o.qaTagResults!);
+    checkUnnamed95(o.qaTagResults!);
     unittest.expect(o.score!, unittest.equals(42.0));
-    checkUnnamed90(o.scoreSources!);
+    checkUnnamed96(o.scoreSources!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1QaScorecardResult--;
 }
@@ -6898,12 +7480,12 @@ void checkGoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult>
-buildUnnamed91() => [
+buildUnnamed97() => [
   buildGoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult(),
   buildGoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult(),
 ];
 
-void checkUnnamed91(
+void checkUnnamed97(
   core.List<api.GoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult>
   o,
 ) {
@@ -6923,7 +7505,7 @@ buildGoogleCloudContactcenterinsightsV1QaScorecardResultScoreSource() {
       3) {
     o.normalizedScore = 42.0;
     o.potentialScore = 42.0;
-    o.qaTagResults = buildUnnamed91();
+    o.qaTagResults = buildUnnamed97();
     o.score = 42.0;
     o.sourceType = 'foo';
   }
@@ -6939,16 +7521,16 @@ void checkGoogleCloudContactcenterinsightsV1QaScorecardResultScoreSource(
       3) {
     unittest.expect(o.normalizedScore!, unittest.equals(42.0));
     unittest.expect(o.potentialScore!, unittest.equals(42.0));
-    checkUnnamed91(o.qaTagResults!);
+    checkUnnamed97(o.qaTagResults!);
     unittest.expect(o.score!, unittest.equals(42.0));
     unittest.expect(o.sourceType!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1QaScorecardResultScoreSource--;
 }
 
-core.List<core.String> buildUnnamed92() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed98() => ['foo', 'foo'];
 
-void checkUnnamed92(core.List<core.String> o) {
+void checkUnnamed98(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -6960,9 +7542,11 @@ buildGoogleCloudContactcenterinsightsV1QaScorecardRevision() {
   final o = api.GoogleCloudContactcenterinsightsV1QaScorecardRevision();
   buildCounterGoogleCloudContactcenterinsightsV1QaScorecardRevision++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QaScorecardRevision < 3) {
-    o.alternateIds = buildUnnamed92();
+    o.alternateIds = buildUnnamed98();
     o.createTime = 'foo';
     o.name = 'foo';
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.snapshot = buildGoogleCloudContactcenterinsightsV1QaScorecard();
     o.state = 'foo';
   }
@@ -6975,9 +7559,11 @@ void checkGoogleCloudContactcenterinsightsV1QaScorecardRevision(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1QaScorecardRevision++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QaScorecardRevision < 3) {
-    checkUnnamed92(o.alternateIds!);
+    checkUnnamed98(o.alternateIds!);
     unittest.expect(o.createTime!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     checkGoogleCloudContactcenterinsightsV1QaScorecard(o.snapshot!);
     unittest.expect(o.state!, unittest.equals('foo'));
   }
@@ -7008,7 +7594,7 @@ void checkGoogleCloudContactcenterinsightsV1QueryInterval(
   buildCounterGoogleCloudContactcenterinsightsV1QueryInterval--;
 }
 
-core.Map<core.String, core.Object?> buildUnnamed93() => {
+core.Map<core.String, core.Object?> buildUnnamed99() => {
   'x': {
     'list': [1, 2, 3],
     'bool': true,
@@ -7021,18 +7607,18 @@ core.Map<core.String, core.Object?> buildUnnamed93() => {
   },
 };
 
-void checkUnnamed93(core.Map<core.String, core.Object?> o) {
+void checkUnnamed99(core.Map<core.String, core.Object?> o) {
   unittest.expect(o, unittest.hasLength(2));
-  var casted23 = (o['x']!) as core.Map;
-  unittest.expect(casted23, unittest.hasLength(3));
-  unittest.expect(casted23['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted23['bool'], unittest.equals(true));
-  unittest.expect(casted23['string'], unittest.equals('foo'));
-  var casted24 = (o['y']!) as core.Map;
-  unittest.expect(casted24, unittest.hasLength(3));
-  unittest.expect(casted24['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted24['bool'], unittest.equals(true));
-  unittest.expect(casted24['string'], unittest.equals('foo'));
+  var casted25 = (o['x']!) as core.Map;
+  unittest.expect(casted25, unittest.hasLength(3));
+  unittest.expect(casted25['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted25['bool'], unittest.equals(true));
+  unittest.expect(casted25['string'], unittest.equals('foo'));
+  var casted26 = (o['y']!) as core.Map;
+  unittest.expect(casted26, unittest.hasLength(3));
+  unittest.expect(casted26['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted26['bool'], unittest.equals(true));
+  unittest.expect(casted26['string'], unittest.equals('foo'));
 }
 
 core.int buildCounterGoogleCloudContactcenterinsightsV1QueryMetrics = 0;
@@ -7041,7 +7627,7 @@ buildGoogleCloudContactcenterinsightsV1QueryMetrics() {
   final o = api.GoogleCloudContactcenterinsightsV1QueryMetrics();
   buildCounterGoogleCloudContactcenterinsightsV1QueryMetrics++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QueryMetrics < 3) {
-    o.request = buildUnnamed93();
+    o.request = buildUnnamed99();
   }
   buildCounterGoogleCloudContactcenterinsightsV1QueryMetrics--;
   return o;
@@ -7052,17 +7638,18 @@ void checkGoogleCloudContactcenterinsightsV1QueryMetrics(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1QueryMetrics++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QueryMetrics < 3) {
-    checkUnnamed93(o.request!);
+    checkUnnamed99(o.request!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1QueryMetrics--;
 }
 
-core.List<api.GoogleCloudContactcenterinsightsV1Dimension> buildUnnamed94() => [
-  buildGoogleCloudContactcenterinsightsV1Dimension(),
-  buildGoogleCloudContactcenterinsightsV1Dimension(),
-];
+core.List<api.GoogleCloudContactcenterinsightsV1Dimension> buildUnnamed100() =>
+    [
+      buildGoogleCloudContactcenterinsightsV1Dimension(),
+      buildGoogleCloudContactcenterinsightsV1Dimension(),
+    ];
 
-void checkUnnamed94(
+void checkUnnamed100(
   core.List<api.GoogleCloudContactcenterinsightsV1Dimension> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -7076,7 +7663,7 @@ buildGoogleCloudContactcenterinsightsV1QueryMetricsRequest() {
   final o = api.GoogleCloudContactcenterinsightsV1QueryMetricsRequest();
   buildCounterGoogleCloudContactcenterinsightsV1QueryMetricsRequest++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QueryMetricsRequest < 3) {
-    o.dimensions = buildUnnamed94();
+    o.dimensions = buildUnnamed100();
     o.filter = 'foo';
     o.measureMask = 'foo';
     o.timeGranularity = 'foo';
@@ -7090,7 +7677,7 @@ void checkGoogleCloudContactcenterinsightsV1QueryMetricsRequest(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1QueryMetricsRequest++;
   if (buildCounterGoogleCloudContactcenterinsightsV1QueryMetricsRequest < 3) {
-    checkUnnamed94(o.dimensions!);
+    checkUnnamed100(o.dimensions!);
     unittest.expect(o.filter!, unittest.equals('foo'));
     unittest.expect(o.measureMask!, unittest.equals('foo'));
     unittest.expect(o.timeGranularity!, unittest.equals('foo'));
@@ -7190,9 +7777,12 @@ void checkGoogleCloudContactcenterinsightsV1RedactionConfig(
   buildCounterGoogleCloudContactcenterinsightsV1RedactionConfig--;
 }
 
-core.Map<core.String, core.String> buildUnnamed95() => {'x': 'foo', 'y': 'foo'};
+core.Map<core.String, core.String> buildUnnamed101() => {
+  'x': 'foo',
+  'y': 'foo',
+};
 
-void checkUnnamed95(core.Map<core.String, core.String> o) {
+void checkUnnamed101(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
@@ -7204,7 +7794,7 @@ buildGoogleCloudContactcenterinsightsV1RedirectAction() {
   final o = api.GoogleCloudContactcenterinsightsV1RedirectAction();
   buildCounterGoogleCloudContactcenterinsightsV1RedirectAction++;
   if (buildCounterGoogleCloudContactcenterinsightsV1RedirectAction < 3) {
-    o.queryParams = buildUnnamed95();
+    o.queryParams = buildUnnamed101();
     o.relativePath = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1RedirectAction--;
@@ -7216,7 +7806,7 @@ void checkGoogleCloudContactcenterinsightsV1RedirectAction(
 ) {
   buildCounterGoogleCloudContactcenterinsightsV1RedirectAction++;
   if (buildCounterGoogleCloudContactcenterinsightsV1RedirectAction < 3) {
-    checkUnnamed95(o.queryParams!);
+    checkUnnamed101(o.queryParams!);
     unittest.expect(o.relativePath!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1RedirectAction--;
@@ -7425,12 +8015,12 @@ void checkGoogleCloudContactcenterinsightsV1ScheduleInfo(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1AuthorizedView>
-buildUnnamed96() => [
+buildUnnamed102() => [
   buildGoogleCloudContactcenterinsightsV1AuthorizedView(),
   buildGoogleCloudContactcenterinsightsV1AuthorizedView(),
 ];
 
-void checkUnnamed96(
+void checkUnnamed102(
   core.List<api.GoogleCloudContactcenterinsightsV1AuthorizedView> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -7447,7 +8037,7 @@ buildGoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse() {
   buildCounterGoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse <
       3) {
-    o.authorizedViews = buildUnnamed96();
+    o.authorizedViews = buildUnnamed102();
     o.nextPageToken = 'foo';
   }
   buildCounterGoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse--;
@@ -7460,7 +8050,7 @@ void checkGoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse(
   buildCounterGoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse++;
   if (buildCounterGoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse <
       3) {
-    checkUnnamed96(o.authorizedViews!);
+    checkUnnamed102(o.authorizedViews!);
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse--;
@@ -7490,9 +8080,12 @@ void checkGoogleCloudContactcenterinsightsV1SentimentData(
   buildCounterGoogleCloudContactcenterinsightsV1SentimentData--;
 }
 
-core.Map<core.String, core.String> buildUnnamed97() => {'x': 'foo', 'y': 'foo'};
+core.Map<core.String, core.String> buildUnnamed103() => {
+  'x': 'foo',
+  'y': 'foo',
+};
 
-void checkUnnamed97(core.Map<core.String, core.String> o) {
+void checkUnnamed103(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
@@ -7512,9 +8105,11 @@ buildGoogleCloudContactcenterinsightsV1Settings() {
         buildGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig();
     o.languageCode = 'foo';
     o.name = 'foo';
-    o.pubsubNotificationSettings = buildUnnamed97();
+    o.pubsubNotificationSettings = buildUnnamed103();
     o.redactionConfig =
         buildGoogleCloudContactcenterinsightsV1RedactionConfig();
+    o.satisfiesPzi = true;
+    o.satisfiesPzs = true;
     o.screenRecordingBucketUri = 'foo';
     o.speechConfig = buildGoogleCloudContactcenterinsightsV1SpeechConfig();
     o.timeZone = 'foo';
@@ -7539,8 +8134,10 @@ void checkGoogleCloudContactcenterinsightsV1Settings(
     );
     unittest.expect(o.languageCode!, unittest.equals('foo'));
     unittest.expect(o.name!, unittest.equals('foo'));
-    checkUnnamed97(o.pubsubNotificationSettings!);
+    checkUnnamed103(o.pubsubNotificationSettings!);
     checkGoogleCloudContactcenterinsightsV1RedactionConfig(o.redactionConfig!);
+    unittest.expect(o.satisfiesPzi!, unittest.isTrue);
+    unittest.expect(o.satisfiesPzs!, unittest.isTrue);
     unittest.expect(o.screenRecordingBucketUri!, unittest.equals('foo'));
     checkGoogleCloudContactcenterinsightsV1SpeechConfig(o.speechConfig!);
     unittest.expect(o.timeZone!, unittest.equals('foo'));
@@ -7588,12 +8185,12 @@ void checkGoogleCloudContactcenterinsightsV1SettingsAnalysisConfig(
 }
 
 core.Map<core.String, api.GoogleCloudContactcenterinsightsV1MetricDefinition>
-buildUnnamed98() => {
+buildUnnamed104() => {
   'x': buildGoogleCloudContactcenterinsightsV1MetricDefinition(),
   'y': buildGoogleCloudContactcenterinsightsV1MetricDefinition(),
 };
 
-void checkUnnamed98(
+void checkUnnamed104(
   core.Map<core.String, api.GoogleCloudContactcenterinsightsV1MetricDefinition>
   o,
 ) {
@@ -7612,7 +8209,7 @@ buildGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig() {
   buildCounterGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig++;
   if (buildCounterGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig <
       3) {
-    o.metrics = buildUnnamed98();
+    o.metrics = buildUnnamed104();
   }
   buildCounterGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig--;
   return o;
@@ -7624,14 +8221,14 @@ void checkGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig(
   buildCounterGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig++;
   if (buildCounterGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig <
       3) {
-    checkUnnamed98(o.metrics!);
+    checkUnnamed104(o.metrics!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1SettingsDiagnosticMetricConfig--;
 }
 
-core.List<core.String> buildUnnamed99() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed105() => ['foo', 'foo'];
 
-void checkUnnamed99(core.List<core.String> o) {
+void checkUnnamed105(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -7640,12 +8237,12 @@ void checkUnnamed99(core.List<core.String> o) {
 core.List<
   api.GoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio
 >
-buildUnnamed100() => [
+buildUnnamed106() => [
   buildGoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio(),
   buildGoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio(),
 ];
 
-void checkUnnamed100(
+void checkUnnamed106(
   core.List<
     api.GoogleCloudContactcenterinsightsV1ConversationDataSourceTurnLevelAudio
   >
@@ -7668,8 +8265,8 @@ buildGoogleCloudContactcenterinsightsV1SignedAudioUris() {
   if (buildCounterGoogleCloudContactcenterinsightsV1SignedAudioUris < 3) {
     o.signedDialogflowAudioUri = 'foo';
     o.signedGcsAudioUri = 'foo';
-    o.signedGcsAudioUris = buildUnnamed99();
-    o.signedTurnLevelAudios = buildUnnamed100();
+    o.signedGcsAudioUris = buildUnnamed105();
+    o.signedTurnLevelAudios = buildUnnamed106();
   }
   buildCounterGoogleCloudContactcenterinsightsV1SignedAudioUris--;
   return o;
@@ -7682,8 +8279,8 @@ void checkGoogleCloudContactcenterinsightsV1SignedAudioUris(
   if (buildCounterGoogleCloudContactcenterinsightsV1SignedAudioUris < 3) {
     unittest.expect(o.signedDialogflowAudioUri!, unittest.equals('foo'));
     unittest.expect(o.signedGcsAudioUri!, unittest.equals('foo'));
-    checkUnnamed99(o.signedGcsAudioUris!);
-    checkUnnamed100(o.signedTurnLevelAudios!);
+    checkUnnamed105(o.signedGcsAudioUris!);
+    checkUnnamed106(o.signedTurnLevelAudios!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1SignedAudioUris--;
 }
@@ -7706,12 +8303,12 @@ void checkGoogleCloudContactcenterinsightsV1SilenceData(
   buildCounterGoogleCloudContactcenterinsightsV1SilenceData--;
 }
 
-core.Map<core.String, core.String> buildUnnamed101() => {
+core.Map<core.String, core.String> buildUnnamed107() => {
   'x': 'foo',
   'y': 'foo',
 };
 
-void checkUnnamed101(core.Map<core.String, core.String> o) {
+void checkUnnamed107(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
@@ -7726,7 +8323,7 @@ buildGoogleCloudContactcenterinsightsV1SmartComposeSuggestionData() {
   if (buildCounterGoogleCloudContactcenterinsightsV1SmartComposeSuggestionData <
       3) {
     o.confidenceScore = 42.0;
-    o.metadata = buildUnnamed101();
+    o.metadata = buildUnnamed107();
     o.queryRecord = 'foo';
     o.suggestion = 'foo';
   }
@@ -7741,19 +8338,19 @@ void checkGoogleCloudContactcenterinsightsV1SmartComposeSuggestionData(
   if (buildCounterGoogleCloudContactcenterinsightsV1SmartComposeSuggestionData <
       3) {
     unittest.expect(o.confidenceScore!, unittest.equals(42.0));
-    checkUnnamed101(o.metadata!);
+    checkUnnamed107(o.metadata!);
     unittest.expect(o.queryRecord!, unittest.equals('foo'));
     unittest.expect(o.suggestion!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1SmartComposeSuggestionData--;
 }
 
-core.Map<core.String, core.String> buildUnnamed102() => {
+core.Map<core.String, core.String> buildUnnamed108() => {
   'x': 'foo',
   'y': 'foo',
 };
 
-void checkUnnamed102(core.Map<core.String, core.String> o) {
+void checkUnnamed108(core.Map<core.String, core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o['x']!, unittest.equals('foo'));
   unittest.expect(o['y']!, unittest.equals('foo'));
@@ -7766,7 +8363,7 @@ buildGoogleCloudContactcenterinsightsV1SmartReplyData() {
   buildCounterGoogleCloudContactcenterinsightsV1SmartReplyData++;
   if (buildCounterGoogleCloudContactcenterinsightsV1SmartReplyData < 3) {
     o.confidenceScore = 42.0;
-    o.metadata = buildUnnamed102();
+    o.metadata = buildUnnamed108();
     o.queryRecord = 'foo';
     o.reply = 'foo';
   }
@@ -7780,7 +8377,7 @@ void checkGoogleCloudContactcenterinsightsV1SmartReplyData(
   buildCounterGoogleCloudContactcenterinsightsV1SmartReplyData++;
   if (buildCounterGoogleCloudContactcenterinsightsV1SmartReplyData < 3) {
     unittest.expect(o.confidenceScore!, unittest.equals(42.0));
-    checkUnnamed102(o.metadata!);
+    checkUnnamed108(o.metadata!);
     unittest.expect(o.queryRecord!, unittest.equals('foo'));
     unittest.expect(o.reply!, unittest.equals('foo'));
   }
@@ -7809,56 +8406,6 @@ void checkGoogleCloudContactcenterinsightsV1SpeechConfig(
     unittest.expect(o.speechRecognizer!, unittest.equals('foo'));
   }
   buildCounterGoogleCloudContactcenterinsightsV1SpeechConfig--;
-}
-
-core.int buildCounterGoogleCloudContactcenterinsightsV1StreamChatRequest = 0;
-api.GoogleCloudContactcenterinsightsV1StreamChatRequest
-buildGoogleCloudContactcenterinsightsV1StreamChatRequest() {
-  final o = api.GoogleCloudContactcenterinsightsV1StreamChatRequest();
-  buildCounterGoogleCloudContactcenterinsightsV1StreamChatRequest++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1StreamChatRequest < 3) {
-    o.message = 'foo';
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1StreamChatRequest--;
-  return o;
-}
-
-void checkGoogleCloudContactcenterinsightsV1StreamChatRequest(
-  api.GoogleCloudContactcenterinsightsV1StreamChatRequest o,
-) {
-  buildCounterGoogleCloudContactcenterinsightsV1StreamChatRequest++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1StreamChatRequest < 3) {
-    unittest.expect(o.message!, unittest.equals('foo'));
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1StreamChatRequest--;
-}
-
-core.int buildCounterGoogleCloudContactcenterinsightsV1StreamChatResponse = 0;
-api.GoogleCloudContactcenterinsightsV1StreamChatResponse
-buildGoogleCloudContactcenterinsightsV1StreamChatResponse() {
-  final o = api.GoogleCloudContactcenterinsightsV1StreamChatResponse();
-  buildCounterGoogleCloudContactcenterinsightsV1StreamChatResponse++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1StreamChatResponse < 3) {
-    o.chunk = buildGoogleCloudContactcenterinsightsV1AssistantChunk();
-    o.eventId = 'foo';
-    o.eventTime = 'foo';
-    o.statusMessage = 'foo';
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1StreamChatResponse--;
-  return o;
-}
-
-void checkGoogleCloudContactcenterinsightsV1StreamChatResponse(
-  api.GoogleCloudContactcenterinsightsV1StreamChatResponse o,
-) {
-  buildCounterGoogleCloudContactcenterinsightsV1StreamChatResponse++;
-  if (buildCounterGoogleCloudContactcenterinsightsV1StreamChatResponse < 3) {
-    checkGoogleCloudContactcenterinsightsV1AssistantChunk(o.chunk!);
-    unittest.expect(o.eventId!, unittest.equals('foo'));
-    unittest.expect(o.eventTime!, unittest.equals('foo'));
-    unittest.expect(o.statusMessage!, unittest.equals('foo'));
-  }
-  buildCounterGoogleCloudContactcenterinsightsV1StreamChatResponse--;
 }
 
 core.int
@@ -7956,12 +8503,12 @@ void checkGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequest(
 }
 
 core.List<api.GoogleCloudContactcenterinsightsV1Conversation>
-buildUnnamed103() => [
+buildUnnamed109() => [
   buildGoogleCloudContactcenterinsightsV1Conversation(),
   buildGoogleCloudContactcenterinsightsV1Conversation(),
 ];
 
-void checkUnnamed103(
+void checkUnnamed109(
   core.List<api.GoogleCloudContactcenterinsightsV1Conversation> o,
 ) {
   unittest.expect(o, unittest.hasLength(2));
@@ -7979,7 +8526,7 @@ buildGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations
   buildCounterGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations++;
   if (buildCounterGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations <
       3) {
-    o.conversations = buildUnnamed103();
+    o.conversations = buildUnnamed109();
   }
   buildCounterGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations--;
   return o;
@@ -7993,7 +8540,7 @@ checkGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations
   buildCounterGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations++;
   if (buildCounterGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations <
       3) {
-    checkUnnamed103(o.conversations!);
+    checkUnnamed109(o.conversations!);
   }
   buildCounterGoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations--;
 }
@@ -8189,12 +8736,12 @@ void checkGoogleCloudContactcenterinsightsV1Widget(
   buildCounterGoogleCloudContactcenterinsightsV1Widget--;
 }
 
-core.List<api.GoogleIamV1AuditLogConfig> buildUnnamed104() => [
+core.List<api.GoogleIamV1AuditLogConfig> buildUnnamed110() => [
   buildGoogleIamV1AuditLogConfig(),
   buildGoogleIamV1AuditLogConfig(),
 ];
 
-void checkUnnamed104(core.List<api.GoogleIamV1AuditLogConfig> o) {
+void checkUnnamed110(core.List<api.GoogleIamV1AuditLogConfig> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleIamV1AuditLogConfig(o[0]);
   checkGoogleIamV1AuditLogConfig(o[1]);
@@ -8205,7 +8752,7 @@ api.GoogleIamV1AuditConfig buildGoogleIamV1AuditConfig() {
   final o = api.GoogleIamV1AuditConfig();
   buildCounterGoogleIamV1AuditConfig++;
   if (buildCounterGoogleIamV1AuditConfig < 3) {
-    o.auditLogConfigs = buildUnnamed104();
+    o.auditLogConfigs = buildUnnamed110();
     o.service = 'foo';
   }
   buildCounterGoogleIamV1AuditConfig--;
@@ -8215,15 +8762,15 @@ api.GoogleIamV1AuditConfig buildGoogleIamV1AuditConfig() {
 void checkGoogleIamV1AuditConfig(api.GoogleIamV1AuditConfig o) {
   buildCounterGoogleIamV1AuditConfig++;
   if (buildCounterGoogleIamV1AuditConfig < 3) {
-    checkUnnamed104(o.auditLogConfigs!);
+    checkUnnamed110(o.auditLogConfigs!);
     unittest.expect(o.service!, unittest.equals('foo'));
   }
   buildCounterGoogleIamV1AuditConfig--;
 }
 
-core.List<core.String> buildUnnamed105() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed111() => ['foo', 'foo'];
 
-void checkUnnamed105(core.List<core.String> o) {
+void checkUnnamed111(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -8234,7 +8781,7 @@ api.GoogleIamV1AuditLogConfig buildGoogleIamV1AuditLogConfig() {
   final o = api.GoogleIamV1AuditLogConfig();
   buildCounterGoogleIamV1AuditLogConfig++;
   if (buildCounterGoogleIamV1AuditLogConfig < 3) {
-    o.exemptedMembers = buildUnnamed105();
+    o.exemptedMembers = buildUnnamed111();
     o.logType = 'foo';
   }
   buildCounterGoogleIamV1AuditLogConfig--;
@@ -8244,15 +8791,15 @@ api.GoogleIamV1AuditLogConfig buildGoogleIamV1AuditLogConfig() {
 void checkGoogleIamV1AuditLogConfig(api.GoogleIamV1AuditLogConfig o) {
   buildCounterGoogleIamV1AuditLogConfig++;
   if (buildCounterGoogleIamV1AuditLogConfig < 3) {
-    checkUnnamed105(o.exemptedMembers!);
+    checkUnnamed111(o.exemptedMembers!);
     unittest.expect(o.logType!, unittest.equals('foo'));
   }
   buildCounterGoogleIamV1AuditLogConfig--;
 }
 
-core.List<core.String> buildUnnamed106() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed112() => ['foo', 'foo'];
 
-void checkUnnamed106(core.List<core.String> o) {
+void checkUnnamed112(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -8264,7 +8811,7 @@ api.GoogleIamV1Binding buildGoogleIamV1Binding() {
   buildCounterGoogleIamV1Binding++;
   if (buildCounterGoogleIamV1Binding < 3) {
     o.condition = buildGoogleTypeExpr();
-    o.members = buildUnnamed106();
+    o.members = buildUnnamed112();
     o.role = 'foo';
   }
   buildCounterGoogleIamV1Binding--;
@@ -8275,29 +8822,29 @@ void checkGoogleIamV1Binding(api.GoogleIamV1Binding o) {
   buildCounterGoogleIamV1Binding++;
   if (buildCounterGoogleIamV1Binding < 3) {
     checkGoogleTypeExpr(o.condition!);
-    checkUnnamed106(o.members!);
+    checkUnnamed112(o.members!);
     unittest.expect(o.role!, unittest.equals('foo'));
   }
   buildCounterGoogleIamV1Binding--;
 }
 
-core.List<api.GoogleIamV1AuditConfig> buildUnnamed107() => [
+core.List<api.GoogleIamV1AuditConfig> buildUnnamed113() => [
   buildGoogleIamV1AuditConfig(),
   buildGoogleIamV1AuditConfig(),
 ];
 
-void checkUnnamed107(core.List<api.GoogleIamV1AuditConfig> o) {
+void checkUnnamed113(core.List<api.GoogleIamV1AuditConfig> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleIamV1AuditConfig(o[0]);
   checkGoogleIamV1AuditConfig(o[1]);
 }
 
-core.List<api.GoogleIamV1Binding> buildUnnamed108() => [
+core.List<api.GoogleIamV1Binding> buildUnnamed114() => [
   buildGoogleIamV1Binding(),
   buildGoogleIamV1Binding(),
 ];
 
-void checkUnnamed108(core.List<api.GoogleIamV1Binding> o) {
+void checkUnnamed114(core.List<api.GoogleIamV1Binding> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleIamV1Binding(o[0]);
   checkGoogleIamV1Binding(o[1]);
@@ -8308,8 +8855,8 @@ api.GoogleIamV1Policy buildGoogleIamV1Policy() {
   final o = api.GoogleIamV1Policy();
   buildCounterGoogleIamV1Policy++;
   if (buildCounterGoogleIamV1Policy < 3) {
-    o.auditConfigs = buildUnnamed107();
-    o.bindings = buildUnnamed108();
+    o.auditConfigs = buildUnnamed113();
+    o.bindings = buildUnnamed114();
     o.etag = 'foo';
     o.version = 42;
   }
@@ -8320,8 +8867,8 @@ api.GoogleIamV1Policy buildGoogleIamV1Policy() {
 void checkGoogleIamV1Policy(api.GoogleIamV1Policy o) {
   buildCounterGoogleIamV1Policy++;
   if (buildCounterGoogleIamV1Policy < 3) {
-    checkUnnamed107(o.auditConfigs!);
-    checkUnnamed108(o.bindings!);
+    checkUnnamed113(o.auditConfigs!);
+    checkUnnamed114(o.bindings!);
     unittest.expect(o.etag!, unittest.equals('foo'));
     unittest.expect(o.version!, unittest.equals(42));
   }
@@ -8349,9 +8896,9 @@ void checkGoogleIamV1SetIamPolicyRequest(api.GoogleIamV1SetIamPolicyRequest o) {
   buildCounterGoogleIamV1SetIamPolicyRequest--;
 }
 
-core.List<core.String> buildUnnamed109() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed115() => ['foo', 'foo'];
 
-void checkUnnamed109(core.List<core.String> o) {
+void checkUnnamed115(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -8363,7 +8910,7 @@ buildGoogleIamV1TestIamPermissionsRequest() {
   final o = api.GoogleIamV1TestIamPermissionsRequest();
   buildCounterGoogleIamV1TestIamPermissionsRequest++;
   if (buildCounterGoogleIamV1TestIamPermissionsRequest < 3) {
-    o.permissions = buildUnnamed109();
+    o.permissions = buildUnnamed115();
   }
   buildCounterGoogleIamV1TestIamPermissionsRequest--;
   return o;
@@ -8374,14 +8921,14 @@ void checkGoogleIamV1TestIamPermissionsRequest(
 ) {
   buildCounterGoogleIamV1TestIamPermissionsRequest++;
   if (buildCounterGoogleIamV1TestIamPermissionsRequest < 3) {
-    checkUnnamed109(o.permissions!);
+    checkUnnamed115(o.permissions!);
   }
   buildCounterGoogleIamV1TestIamPermissionsRequest--;
 }
 
-core.List<core.String> buildUnnamed110() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed116() => ['foo', 'foo'];
 
-void checkUnnamed110(core.List<core.String> o) {
+void checkUnnamed116(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -8393,7 +8940,7 @@ buildGoogleIamV1TestIamPermissionsResponse() {
   final o = api.GoogleIamV1TestIamPermissionsResponse();
   buildCounterGoogleIamV1TestIamPermissionsResponse++;
   if (buildCounterGoogleIamV1TestIamPermissionsResponse < 3) {
-    o.permissions = buildUnnamed110();
+    o.permissions = buildUnnamed116();
   }
   buildCounterGoogleIamV1TestIamPermissionsResponse--;
   return o;
@@ -8404,25 +8951,25 @@ void checkGoogleIamV1TestIamPermissionsResponse(
 ) {
   buildCounterGoogleIamV1TestIamPermissionsResponse++;
   if (buildCounterGoogleIamV1TestIamPermissionsResponse < 3) {
-    checkUnnamed110(o.permissions!);
+    checkUnnamed116(o.permissions!);
   }
   buildCounterGoogleIamV1TestIamPermissionsResponse--;
 }
 
-core.List<api.GoogleLongrunningOperation> buildUnnamed111() => [
+core.List<api.GoogleLongrunningOperation> buildUnnamed117() => [
   buildGoogleLongrunningOperation(),
   buildGoogleLongrunningOperation(),
 ];
 
-void checkUnnamed111(core.List<api.GoogleLongrunningOperation> o) {
+void checkUnnamed117(core.List<api.GoogleLongrunningOperation> o) {
   unittest.expect(o, unittest.hasLength(2));
   checkGoogleLongrunningOperation(o[0]);
   checkGoogleLongrunningOperation(o[1]);
 }
 
-core.List<core.String> buildUnnamed112() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed118() => ['foo', 'foo'];
 
-void checkUnnamed112(core.List<core.String> o) {
+void checkUnnamed118(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -8435,8 +8982,8 @@ buildGoogleLongrunningListOperationsResponse() {
   buildCounterGoogleLongrunningListOperationsResponse++;
   if (buildCounterGoogleLongrunningListOperationsResponse < 3) {
     o.nextPageToken = 'foo';
-    o.operations = buildUnnamed111();
-    o.unreachable = buildUnnamed112();
+    o.operations = buildUnnamed117();
+    o.unreachable = buildUnnamed118();
   }
   buildCounterGoogleLongrunningListOperationsResponse--;
   return o;
@@ -8448,13 +8995,13 @@ void checkGoogleLongrunningListOperationsResponse(
   buildCounterGoogleLongrunningListOperationsResponse++;
   if (buildCounterGoogleLongrunningListOperationsResponse < 3) {
     unittest.expect(o.nextPageToken!, unittest.equals('foo'));
-    checkUnnamed111(o.operations!);
-    checkUnnamed112(o.unreachable!);
+    checkUnnamed117(o.operations!);
+    checkUnnamed118(o.unreachable!);
   }
   buildCounterGoogleLongrunningListOperationsResponse--;
 }
 
-core.Map<core.String, core.Object?> buildUnnamed113() => {
+core.Map<core.String, core.Object?> buildUnnamed119() => {
   'x': {
     'list': [1, 2, 3],
     'bool': true,
@@ -8467,34 +9014,7 @@ core.Map<core.String, core.Object?> buildUnnamed113() => {
   },
 };
 
-void checkUnnamed113(core.Map<core.String, core.Object?> o) {
-  unittest.expect(o, unittest.hasLength(2));
-  var casted25 = (o['x']!) as core.Map;
-  unittest.expect(casted25, unittest.hasLength(3));
-  unittest.expect(casted25['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted25['bool'], unittest.equals(true));
-  unittest.expect(casted25['string'], unittest.equals('foo'));
-  var casted26 = (o['y']!) as core.Map;
-  unittest.expect(casted26, unittest.hasLength(3));
-  unittest.expect(casted26['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted26['bool'], unittest.equals(true));
-  unittest.expect(casted26['string'], unittest.equals('foo'));
-}
-
-core.Map<core.String, core.Object?> buildUnnamed114() => {
-  'x': {
-    'list': [1, 2, 3],
-    'bool': true,
-    'string': 'foo',
-  },
-  'y': {
-    'list': [1, 2, 3],
-    'bool': true,
-    'string': 'foo',
-  },
-};
-
-void checkUnnamed114(core.Map<core.String, core.Object?> o) {
+void checkUnnamed119(core.Map<core.String, core.Object?> o) {
   unittest.expect(o, unittest.hasLength(2));
   var casted27 = (o['x']!) as core.Map;
   unittest.expect(casted27, unittest.hasLength(3));
@@ -8508,6 +9028,33 @@ void checkUnnamed114(core.Map<core.String, core.Object?> o) {
   unittest.expect(casted28['string'], unittest.equals('foo'));
 }
 
+core.Map<core.String, core.Object?> buildUnnamed120() => {
+  'x': {
+    'list': [1, 2, 3],
+    'bool': true,
+    'string': 'foo',
+  },
+  'y': {
+    'list': [1, 2, 3],
+    'bool': true,
+    'string': 'foo',
+  },
+};
+
+void checkUnnamed120(core.Map<core.String, core.Object?> o) {
+  unittest.expect(o, unittest.hasLength(2));
+  var casted29 = (o['x']!) as core.Map;
+  unittest.expect(casted29, unittest.hasLength(3));
+  unittest.expect(casted29['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted29['bool'], unittest.equals(true));
+  unittest.expect(casted29['string'], unittest.equals('foo'));
+  var casted30 = (o['y']!) as core.Map;
+  unittest.expect(casted30, unittest.hasLength(3));
+  unittest.expect(casted30['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted30['bool'], unittest.equals(true));
+  unittest.expect(casted30['string'], unittest.equals('foo'));
+}
+
 core.int buildCounterGoogleLongrunningOperation = 0;
 api.GoogleLongrunningOperation buildGoogleLongrunningOperation() {
   final o = api.GoogleLongrunningOperation();
@@ -8515,9 +9062,9 @@ api.GoogleLongrunningOperation buildGoogleLongrunningOperation() {
   if (buildCounterGoogleLongrunningOperation < 3) {
     o.done = true;
     o.error = buildGoogleRpcStatus();
-    o.metadata = buildUnnamed113();
+    o.metadata = buildUnnamed119();
     o.name = 'foo';
-    o.response = buildUnnamed114();
+    o.response = buildUnnamed120();
   }
   buildCounterGoogleLongrunningOperation--;
   return o;
@@ -8528,9 +9075,9 @@ void checkGoogleLongrunningOperation(api.GoogleLongrunningOperation o) {
   if (buildCounterGoogleLongrunningOperation < 3) {
     unittest.expect(o.done!, unittest.isTrue);
     checkGoogleRpcStatus(o.error!);
-    checkUnnamed113(o.metadata!);
+    checkUnnamed119(o.metadata!);
     unittest.expect(o.name!, unittest.equals('foo'));
-    checkUnnamed114(o.response!);
+    checkUnnamed120(o.response!);
   }
   buildCounterGoogleLongrunningOperation--;
 }
@@ -8550,7 +9097,7 @@ void checkGoogleProtobufEmpty(api.GoogleProtobufEmpty o) {
   buildCounterGoogleProtobufEmpty--;
 }
 
-core.Map<core.String, core.Object?> buildUnnamed115() => {
+core.Map<core.String, core.Object?> buildUnnamed121() => {
   'x': {
     'list': [1, 2, 3],
     'bool': true,
@@ -8563,29 +9110,29 @@ core.Map<core.String, core.Object?> buildUnnamed115() => {
   },
 };
 
-void checkUnnamed115(core.Map<core.String, core.Object?> o) {
+void checkUnnamed121(core.Map<core.String, core.Object?> o) {
   unittest.expect(o, unittest.hasLength(2));
-  var casted29 = (o['x']!) as core.Map;
-  unittest.expect(casted29, unittest.hasLength(3));
-  unittest.expect(casted29['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted29['bool'], unittest.equals(true));
-  unittest.expect(casted29['string'], unittest.equals('foo'));
-  var casted30 = (o['y']!) as core.Map;
-  unittest.expect(casted30, unittest.hasLength(3));
-  unittest.expect(casted30['list'], unittest.equals([1, 2, 3]));
-  unittest.expect(casted30['bool'], unittest.equals(true));
-  unittest.expect(casted30['string'], unittest.equals('foo'));
+  var casted31 = (o['x']!) as core.Map;
+  unittest.expect(casted31, unittest.hasLength(3));
+  unittest.expect(casted31['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted31['bool'], unittest.equals(true));
+  unittest.expect(casted31['string'], unittest.equals('foo'));
+  var casted32 = (o['y']!) as core.Map;
+  unittest.expect(casted32, unittest.hasLength(3));
+  unittest.expect(casted32['list'], unittest.equals([1, 2, 3]));
+  unittest.expect(casted32['bool'], unittest.equals(true));
+  unittest.expect(casted32['string'], unittest.equals('foo'));
 }
 
-core.List<core.Map<core.String, core.Object?>> buildUnnamed116() => [
-  buildUnnamed115(),
-  buildUnnamed115(),
+core.List<core.Map<core.String, core.Object?>> buildUnnamed122() => [
+  buildUnnamed121(),
+  buildUnnamed121(),
 ];
 
-void checkUnnamed116(core.List<core.Map<core.String, core.Object?>> o) {
+void checkUnnamed122(core.List<core.Map<core.String, core.Object?>> o) {
   unittest.expect(o, unittest.hasLength(2));
-  checkUnnamed115(o[0]);
-  checkUnnamed115(o[1]);
+  checkUnnamed121(o[0]);
+  checkUnnamed121(o[1]);
 }
 
 core.int buildCounterGoogleRpcStatus = 0;
@@ -8594,7 +9141,7 @@ api.GoogleRpcStatus buildGoogleRpcStatus() {
   buildCounterGoogleRpcStatus++;
   if (buildCounterGoogleRpcStatus < 3) {
     o.code = 42;
-    o.details = buildUnnamed116();
+    o.details = buildUnnamed122();
     o.message = 'foo';
   }
   buildCounterGoogleRpcStatus--;
@@ -8605,7 +9152,7 @@ void checkGoogleRpcStatus(api.GoogleRpcStatus o) {
   buildCounterGoogleRpcStatus++;
   if (buildCounterGoogleRpcStatus < 3) {
     unittest.expect(o.code!, unittest.equals(42));
-    checkUnnamed116(o.details!);
+    checkUnnamed122(o.details!);
     unittest.expect(o.message!, unittest.equals('foo'));
   }
   buildCounterGoogleRpcStatus--;
@@ -8636,17 +9183,40 @@ void checkGoogleTypeExpr(api.GoogleTypeExpr o) {
   buildCounterGoogleTypeExpr--;
 }
 
-core.List<core.String> buildUnnamed117() => ['foo', 'foo'];
+core.int buildCounterGoogleTypeMoney = 0;
+api.GoogleTypeMoney buildGoogleTypeMoney() {
+  final o = api.GoogleTypeMoney();
+  buildCounterGoogleTypeMoney++;
+  if (buildCounterGoogleTypeMoney < 3) {
+    o.currencyCode = 'foo';
+    o.nanos = 42;
+    o.units = 'foo';
+  }
+  buildCounterGoogleTypeMoney--;
+  return o;
+}
 
-void checkUnnamed117(core.List<core.String> o) {
+void checkGoogleTypeMoney(api.GoogleTypeMoney o) {
+  buildCounterGoogleTypeMoney++;
+  if (buildCounterGoogleTypeMoney < 3) {
+    unittest.expect(o.currencyCode!, unittest.equals('foo'));
+    unittest.expect(o.nanos!, unittest.equals(42));
+    unittest.expect(o.units!, unittest.equals('foo'));
+  }
+  buildCounterGoogleTypeMoney--;
+}
+
+core.List<core.String> buildUnnamed123() => ['foo', 'foo'];
+
+void checkUnnamed123(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
 }
 
-core.List<core.String> buildUnnamed118() => ['foo', 'foo'];
+core.List<core.String> buildUnnamed124() => ['foo', 'foo'];
 
-void checkUnnamed118(core.List<core.String> o) {
+void checkUnnamed124(core.List<core.String> o) {
   unittest.expect(o, unittest.hasLength(2));
   unittest.expect(o[0], unittest.equals('foo'));
   unittest.expect(o[1], unittest.equals('foo'));
@@ -8972,51 +9542,6 @@ void main() {
               oJson as core.Map<core.String, core.dynamic>,
             );
         checkGoogleCloudContactcenterinsightsV1AssessmentRule(od);
-      });
-    },
-  );
-
-  unittest.group(
-    'obj-schema-GoogleCloudContactcenterinsightsV1AssistantChunk',
-    () {
-      unittest.test('to-json--from-json', () async {
-        final o = buildGoogleCloudContactcenterinsightsV1AssistantChunk();
-        final oJson = convert.jsonDecode(convert.jsonEncode(o));
-        final od =
-            api.GoogleCloudContactcenterinsightsV1AssistantChunk.fromJson(
-              oJson as core.Map<core.String, core.dynamic>,
-            );
-        checkGoogleCloudContactcenterinsightsV1AssistantChunk(od);
-      });
-    },
-  );
-
-  unittest.group(
-    'obj-schema-GoogleCloudContactcenterinsightsV1AssistantMessage',
-    () {
-      unittest.test('to-json--from-json', () async {
-        final o = buildGoogleCloudContactcenterinsightsV1AssistantMessage();
-        final oJson = convert.jsonDecode(convert.jsonEncode(o));
-        final od =
-            api.GoogleCloudContactcenterinsightsV1AssistantMessage.fromJson(
-              oJson as core.Map<core.String, core.dynamic>,
-            );
-        checkGoogleCloudContactcenterinsightsV1AssistantMessage(od);
-      });
-    },
-  );
-
-  unittest.group(
-    'obj-schema-GoogleCloudContactcenterinsightsV1AssistantSession',
-    () {
-      unittest.test('to-json--from-json', () async {
-        final o = buildGoogleCloudContactcenterinsightsV1AssistantSession();
-        final oJson = convert.jsonDecode(convert.jsonEncode(o));
-        final od =
-            api.GoogleCloudContactcenterinsightsV1AssistantSession.fromJson(
-              oJson as core.Map<core.String, core.dynamic>,
-            );
-        checkGoogleCloudContactcenterinsightsV1AssistantSession(od);
       });
     },
   );
@@ -9671,6 +10196,276 @@ void main() {
               oJson as core.Map<core.String, core.dynamic>,
             );
         checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentDialogflowSegmentMetadata(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartChip(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCitationPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartCustomPayloadPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartLinkPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListItem(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartListPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartMediaPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProduct(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartProductCollectionPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartSuggestionChipsPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTablePart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTableRow(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartTextPart(
+          od,
+        );
+      });
+    },
+  );
+
+  unittest.group(
+    'obj-schema-GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart',
+    () {
+      unittest.test('to-json--from-json', () async {
+        final o =
+            buildGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart();
+        final oJson = convert.jsonDecode(convert.jsonEncode(o));
+        final od =
+            api.GoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart.fromJson(
+              oJson as core.Map<core.String, core.dynamic>,
+            );
+        checkGoogleCloudContactcenterinsightsV1ConversationTranscriptTranscriptSegmentTranscriptPartThoughtPart(
           od,
         );
       });
@@ -10793,24 +11588,6 @@ void main() {
   );
 
   unittest.group(
-    'obj-schema-GoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse',
-    () {
-      unittest.test('to-json--from-json', () async {
-        final o =
-            buildGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse();
-        final oJson = convert.jsonDecode(convert.jsonEncode(o));
-        final od =
-            api.GoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse.fromJson(
-              oJson as core.Map<core.String, core.dynamic>,
-            );
-        checkGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse(
-          od,
-        );
-      });
-    },
-  );
-
-  unittest.group(
     'obj-schema-GoogleCloudContactcenterinsightsV1ListAuthorizedViewSetsResponse',
     () {
       unittest.test('to-json--from-json', () async {
@@ -10858,21 +11635,6 @@ void main() {
         checkGoogleCloudContactcenterinsightsV1ListAutoLabelingRulesResponse(
           od,
         );
-      });
-    },
-  );
-
-  unittest.group(
-    'obj-schema-GoogleCloudContactcenterinsightsV1ListChartsResponse',
-    () {
-      unittest.test('to-json--from-json', () async {
-        final o = buildGoogleCloudContactcenterinsightsV1ListChartsResponse();
-        final oJson = convert.jsonDecode(convert.jsonEncode(o));
-        final od =
-            api.GoogleCloudContactcenterinsightsV1ListChartsResponse.fromJson(
-              oJson as core.Map<core.String, core.dynamic>,
-            );
-        checkGoogleCloudContactcenterinsightsV1ListChartsResponse(od);
       });
     },
   );
@@ -11819,36 +12581,6 @@ void main() {
   );
 
   unittest.group(
-    'obj-schema-GoogleCloudContactcenterinsightsV1StreamChatRequest',
-    () {
-      unittest.test('to-json--from-json', () async {
-        final o = buildGoogleCloudContactcenterinsightsV1StreamChatRequest();
-        final oJson = convert.jsonDecode(convert.jsonEncode(o));
-        final od =
-            api.GoogleCloudContactcenterinsightsV1StreamChatRequest.fromJson(
-              oJson as core.Map<core.String, core.dynamic>,
-            );
-        checkGoogleCloudContactcenterinsightsV1StreamChatRequest(od);
-      });
-    },
-  );
-
-  unittest.group(
-    'obj-schema-GoogleCloudContactcenterinsightsV1StreamChatResponse',
-    () {
-      unittest.test('to-json--from-json', () async {
-        final o = buildGoogleCloudContactcenterinsightsV1StreamChatResponse();
-        final oJson = convert.jsonDecode(convert.jsonEncode(o));
-        final od =
-            api.GoogleCloudContactcenterinsightsV1StreamChatResponse.fromJson(
-              oJson as core.Map<core.String, core.dynamic>,
-            );
-        checkGoogleCloudContactcenterinsightsV1StreamChatResponse(od);
-      });
-    },
-  );
-
-  unittest.group(
     'obj-schema-GoogleCloudContactcenterinsightsV1TestAutoLabelingRuleRequest',
     () {
       unittest.test('to-json--from-json', () async {
@@ -12144,6 +12876,17 @@ void main() {
         oJson as core.Map<core.String, core.dynamic>,
       );
       checkGoogleTypeExpr(od);
+    });
+  });
+
+  unittest.group('obj-schema-GoogleTypeMoney', () {
+    unittest.test('to-json--from-json', () async {
+      final o = buildGoogleTypeMoney();
+      final oJson = convert.jsonDecode(convert.jsonEncode(o));
+      final od = api.GoogleTypeMoney.fromJson(
+        oJson as core.Map<core.String, core.dynamic>,
+      );
+      checkGoogleTypeMoney(od);
     });
   });
 
@@ -13710,296 +14453,6 @@ void main() {
       );
       checkGoogleCloudContactcenterinsightsV1AssessmentRule(
         response as api.GoogleCloudContactcenterinsightsV1AssessmentRule,
-      );
-    });
-  });
-
-  unittest.group('resource-ProjectsLocationsAssistantSessionsResource', () {
-    unittest.test('method--create', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.assistantSessions;
-      final arg_request =
-          buildGoogleCloudContactcenterinsightsV1AssistantSession();
-      final arg_parent = 'foo';
-      final arg_assistantSessionId = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final obj =
-              api.GoogleCloudContactcenterinsightsV1AssistantSession.fromJson(
-                json as core.Map<core.String, core.dynamic>,
-              );
-          checkGoogleCloudContactcenterinsightsV1AssistantSession(obj);
-
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['assistantSessionId']!.first,
-            unittest.equals(arg_assistantSessionId),
-          );
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(
-            buildGoogleCloudContactcenterinsightsV1AssistantSession(),
-          );
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.create(
-        arg_request,
-        arg_parent,
-        assistantSessionId: arg_assistantSessionId,
-        $fields: arg_$fields,
-      );
-      checkGoogleCloudContactcenterinsightsV1AssistantSession(
-        response as api.GoogleCloudContactcenterinsightsV1AssistantSession,
-      );
-    });
-
-    unittest.test('method--get', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.assistantSessions;
-      final arg_name = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(
-            buildGoogleCloudContactcenterinsightsV1AssistantSession(),
-          );
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.get(arg_name, $fields: arg_$fields);
-      checkGoogleCloudContactcenterinsightsV1AssistantSession(
-        response as api.GoogleCloudContactcenterinsightsV1AssistantSession,
-      );
-    });
-
-    unittest.test('method--list', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.assistantSessions;
-      final arg_parent = 'foo';
-      final arg_filter = 'foo';
-      final arg_pageSize = 42;
-      final arg_pageToken = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['filter']!.first,
-            unittest.equals(arg_filter),
-          );
-          unittest.expect(
-            core.int.parse(queryMap['pageSize']!.first),
-            unittest.equals(arg_pageSize),
-          );
-          unittest.expect(
-            queryMap['pageToken']!.first,
-            unittest.equals(arg_pageToken),
-          );
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(
-            buildGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse(),
-          );
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.list(
-        arg_parent,
-        filter: arg_filter,
-        pageSize: arg_pageSize,
-        pageToken: arg_pageToken,
-        $fields: arg_$fields,
-      );
-      checkGoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse(
-        response
-            as api.GoogleCloudContactcenterinsightsV1ListAssistantSessionsResponse,
-      );
-    });
-
-    unittest.test('method--streamChat', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.assistantSessions;
-      final arg_request =
-          buildGoogleCloudContactcenterinsightsV1StreamChatRequest();
-      final arg_name = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final obj =
-              api.GoogleCloudContactcenterinsightsV1StreamChatRequest.fromJson(
-                json as core.Map<core.String, core.dynamic>,
-              );
-          checkGoogleCloudContactcenterinsightsV1StreamChatRequest(obj);
-
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(
-            buildGoogleCloudContactcenterinsightsV1StreamChatResponse(),
-          );
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.streamChat(
-        arg_request,
-        arg_name,
-        $fields: arg_$fields,
-      );
-      checkGoogleCloudContactcenterinsightsV1StreamChatResponse(
-        response as api.GoogleCloudContactcenterinsightsV1StreamChatResponse,
       );
     });
   });
@@ -20070,331 +20523,6 @@ void main() {
     });
   });
 
-  unittest.group('resource-ProjectsLocationsDashboardsChartsResource', () {
-    unittest.test('method--create', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.dashboards.charts;
-      final arg_request = buildGoogleCloudContactcenterinsightsV1Chart();
-      final arg_parent = 'foo';
-      final arg_chartId = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final obj = api.GoogleCloudContactcenterinsightsV1Chart.fromJson(
-            json as core.Map<core.String, core.dynamic>,
-          );
-          checkGoogleCloudContactcenterinsightsV1Chart(obj);
-
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['chartId']!.first,
-            unittest.equals(arg_chartId),
-          );
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(
-            buildGoogleCloudContactcenterinsightsV1Chart(),
-          );
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.create(
-        arg_request,
-        arg_parent,
-        chartId: arg_chartId,
-        $fields: arg_$fields,
-      );
-      checkGoogleCloudContactcenterinsightsV1Chart(
-        response as api.GoogleCloudContactcenterinsightsV1Chart,
-      );
-    });
-
-    unittest.test('method--delete', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.dashboards.charts;
-      final arg_name = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(buildGoogleProtobufEmpty());
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.delete(arg_name, $fields: arg_$fields);
-      checkGoogleProtobufEmpty(response as api.GoogleProtobufEmpty);
-    });
-
-    unittest.test('method--get', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.dashboards.charts;
-      final arg_name = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(
-            buildGoogleCloudContactcenterinsightsV1Chart(),
-          );
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.get(arg_name, $fields: arg_$fields);
-      checkGoogleCloudContactcenterinsightsV1Chart(
-        response as api.GoogleCloudContactcenterinsightsV1Chart,
-      );
-    });
-
-    unittest.test('method--list', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.dashboards.charts;
-      final arg_parent = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(
-            buildGoogleCloudContactcenterinsightsV1ListChartsResponse(),
-          );
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.list(arg_parent, $fields: arg_$fields);
-      checkGoogleCloudContactcenterinsightsV1ListChartsResponse(
-        response as api.GoogleCloudContactcenterinsightsV1ListChartsResponse,
-      );
-    });
-
-    unittest.test('method--patch', () async {
-      final mock = HttpServerMock();
-      final res = api.ContactcenterinsightsApi(
-        mock,
-      ).projects.locations.dashboards.charts;
-      final arg_request = buildGoogleCloudContactcenterinsightsV1Chart();
-      final arg_name = 'foo';
-      final arg_updateMask = 'foo';
-      final arg_$fields = 'foo';
-      mock.register(
-        unittest.expectAsync2((http.BaseRequest req, json) {
-          final obj = api.GoogleCloudContactcenterinsightsV1Chart.fromJson(
-            json as core.Map<core.String, core.dynamic>,
-          );
-          checkGoogleCloudContactcenterinsightsV1Chart(obj);
-
-          final path = req.url.path;
-          var pathOffset = 0;
-          core.int index;
-          core.String subPart;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 1),
-            unittest.equals('/'),
-          );
-          pathOffset += 1;
-          unittest.expect(
-            path.substring(pathOffset, pathOffset + 3),
-            unittest.equals('v1/'),
-          );
-          pathOffset += 3;
-          // NOTE: We cannot test reserved expansions due to the inability to reverse the operation;
-
-          final query = req.url.query;
-          var queryOffset = 0;
-          final queryMap = <core.String, core.List<core.String>>{};
-          void addQueryParam(core.String n, core.String v) =>
-              queryMap.putIfAbsent(n, () => []).add(v);
-
-          if (query.isNotEmpty) {
-            for (var part in query.split('&')) {
-              final keyValue = part.split('=');
-              addQueryParam(
-                core.Uri.decodeQueryComponent(keyValue[0]),
-                core.Uri.decodeQueryComponent(keyValue[1]),
-              );
-            }
-          }
-          unittest.expect(
-            queryMap['updateMask']!.first,
-            unittest.equals(arg_updateMask),
-          );
-          unittest.expect(
-            queryMap['fields']!.first,
-            unittest.equals(arg_$fields),
-          );
-
-          final h = {'content-type': 'application/json; charset=utf-8'};
-          final resp = convert.json.encode(
-            buildGoogleCloudContactcenterinsightsV1Chart(),
-          );
-          return async.Future.value(stringResponse(200, h, resp));
-        }),
-        true,
-      );
-      final response = await res.patch(
-        arg_request,
-        arg_name,
-        updateMask: arg_updateMask,
-        $fields: arg_$fields,
-      );
-      checkGoogleCloudContactcenterinsightsV1Chart(
-        response as api.GoogleCloudContactcenterinsightsV1Chart,
-      );
-    });
-  });
-
   unittest.group('resource-ProjectsLocationsDatasetsResource', () {
     unittest.test('method--bulkDeleteFeedbackLabels', () async {
       final mock = HttpServerMock();
@@ -24240,7 +24368,7 @@ void main() {
       final arg_parent = 'foo';
       final arg_pageSize = 42;
       final arg_pageToken = 'foo';
-      final arg_qaScorecardSources = buildUnnamed117();
+      final arg_qaScorecardSources = buildUnnamed123();
       final arg_$fields = 'foo';
       mock.register(
         unittest.expectAsync2((http.BaseRequest req, json) {
@@ -24673,7 +24801,7 @@ void main() {
       final arg_filter = 'foo';
       final arg_pageSize = 42;
       final arg_pageToken = 'foo';
-      final arg_qaScorecardSources = buildUnnamed118();
+      final arg_qaScorecardSources = buildUnnamed124();
       final arg_$fields = 'foo';
       mock.register(
         unittest.expectAsync2((http.BaseRequest req, json) {

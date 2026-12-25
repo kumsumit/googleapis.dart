@@ -310,9 +310,11 @@ api.CloudRunRevisionInfo buildCloudRunRevisionInfo() {
   buildCounterCloudRunRevisionInfo++;
   if (buildCounterCloudRunRevisionInfo < 3) {
     o.displayName = 'foo';
+    o.ipAddress = 'foo';
     o.location = 'foo';
     o.serviceUri = 'foo';
     o.uri = 'foo';
+    o.workerPoolUri = 'foo';
   }
   buildCounterCloudRunRevisionInfo--;
   return o;
@@ -322,9 +324,11 @@ void checkCloudRunRevisionInfo(api.CloudRunRevisionInfo o) {
   buildCounterCloudRunRevisionInfo++;
   if (buildCounterCloudRunRevisionInfo < 3) {
     unittest.expect(o.displayName!, unittest.equals('foo'));
+    unittest.expect(o.ipAddress!, unittest.equals('foo'));
     unittest.expect(o.location!, unittest.equals('foo'));
     unittest.expect(o.serviceUri!, unittest.equals('foo'));
     unittest.expect(o.uri!, unittest.equals('foo'));
+    unittest.expect(o.workerPoolUri!, unittest.equals('foo'));
   }
   buildCounterCloudRunRevisionInfo--;
 }
@@ -541,6 +545,7 @@ api.EffectiveVpcFlowLogsConfig buildEffectiveVpcFlowLogsConfig() {
   buildCounterEffectiveVpcFlowLogsConfig++;
   if (buildCounterEffectiveVpcFlowLogsConfig < 3) {
     o.aggregationInterval = 'foo';
+    o.connectionLogging = 'foo';
     o.crossProjectMetadata = 'foo';
     o.filterExpr = 'foo';
     o.flowSampling = 42.0;
@@ -562,6 +567,7 @@ void checkEffectiveVpcFlowLogsConfig(api.EffectiveVpcFlowLogsConfig o) {
   buildCounterEffectiveVpcFlowLogsConfig++;
   if (buildCounterEffectiveVpcFlowLogsConfig < 3) {
     unittest.expect(o.aggregationInterval!, unittest.equals('foo'));
+    unittest.expect(o.connectionLogging!, unittest.equals('foo'));
     unittest.expect(o.crossProjectMetadata!, unittest.equals('foo'));
     unittest.expect(o.filterExpr!, unittest.equals('foo'));
     unittest.expect(o.flowSampling!, unittest.equals(42.0));
@@ -603,6 +609,7 @@ api.Endpoint buildEndpoint() {
     o.cloudRunJob = 'foo';
     o.cloudRunRevision = buildCloudRunRevisionEndpoint();
     o.cloudSqlInstance = 'foo';
+    o.datastreamPrivateConnection = 'foo';
     o.dmsPrivateConnection = 'foo';
     o.forwardingRule = 'foo';
     o.forwardingRuleTarget = 'foo';
@@ -632,6 +639,7 @@ void checkEndpoint(api.Endpoint o) {
     unittest.expect(o.cloudRunJob!, unittest.equals('foo'));
     checkCloudRunRevisionEndpoint(o.cloudRunRevision!);
     unittest.expect(o.cloudSqlInstance!, unittest.equals('foo'));
+    unittest.expect(o.datastreamPrivateConnection!, unittest.equals('foo'));
     unittest.expect(o.dmsPrivateConnection!, unittest.equals('foo'));
     unittest.expect(o.forwardingRule!, unittest.equals('foo'));
     unittest.expect(o.forwardingRuleTarget!, unittest.equals('foo'));
@@ -3068,6 +3076,7 @@ api.VpcFlowLogsConfig buildVpcFlowLogsConfig() {
   buildCounterVpcFlowLogsConfig++;
   if (buildCounterVpcFlowLogsConfig < 3) {
     o.aggregationInterval = 'foo';
+    o.connectionLogging = 'foo';
     o.createTime = 'foo';
     o.crossProjectMetadata = 'foo';
     o.description = 'foo';
@@ -3093,6 +3102,7 @@ void checkVpcFlowLogsConfig(api.VpcFlowLogsConfig o) {
   buildCounterVpcFlowLogsConfig++;
   if (buildCounterVpcFlowLogsConfig < 3) {
     unittest.expect(o.aggregationInterval!, unittest.equals('foo'));
+    unittest.expect(o.connectionLogging!, unittest.equals('foo'));
     unittest.expect(o.createTime!, unittest.equals('foo'));
     unittest.expect(o.crossProjectMetadata!, unittest.equals('foo'));
     unittest.expect(o.description!, unittest.equals('foo'));
@@ -6385,6 +6395,7 @@ void main() {
         ).projects.locations.networkMonitoringProviders.monitoringPoints;
         final arg_parent = 'foo';
         final arg_P_password = 'foo';
+        final arg_cloudDeploymentType = 'foo';
         final arg_hostname = 'foo';
         final arg_monitoringPointType = 'foo';
         final arg_ntpServerAddress = 'foo';
@@ -6436,6 +6447,10 @@ void main() {
             unittest.expect(
               queryMap['_password']!.first,
               unittest.equals(arg_P_password),
+            );
+            unittest.expect(
+              queryMap['cloudDeploymentType']!.first,
+              unittest.equals(arg_cloudDeploymentType),
             );
             unittest.expect(
               queryMap['hostname']!.first,
@@ -6507,6 +6522,7 @@ void main() {
         final response = await res.downloadInstallScript(
           arg_parent,
           P_password: arg_P_password,
+          cloudDeploymentType: arg_cloudDeploymentType,
           hostname: arg_hostname,
           monitoringPointType: arg_monitoringPointType,
           ntpServerAddress: arg_ntpServerAddress,

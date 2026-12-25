@@ -1,5 +1,13 @@
 ## 1.1.0-wip
 
+- Harden Discovery document handling by validating API `name`/`version` path
+  segments, normalizing doc-comment line terminators, and escaping generated
+  string literals and identifiers.
+- Fix `ClientObjectType.toJson` property key quoting in generated client stubs.
+- Support inline `type: "object"` schemas with `additionalProperties` on
+  `RestMethod.request` and `RestMethod.response` when `$ref` is omitted.
+- Warn and skip non-primitive `location: "query"` parameters instead of throwing
+  during code generation.
 - Allow latest `package:http`.
 - Generate `@Deprecated` annotations for associated members.
 - Support `deprecationMap` to emit `@Deprecated` annotations and markdown
@@ -11,6 +19,7 @@
 - Remove extra parenthesis from date encoding.
 - Generate much smaller code for trivial types: `String`, `bool`, `int`, `double`.
 - Require `sdk: ^3.9.0`
+- Require `_discoveryapis_commons: ^1.0.8`.
 
 ## 1.0.0
 

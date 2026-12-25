@@ -961,6 +961,8 @@ class $DimensionValue {
 /// - cloudsupport:v2beta : ExpungeSupportEventSubscriptionRequest
 /// - cloudsupport:v2beta : UndeleteSupportEventSubscriptionRequest
 /// - dataflow:v1b3 : DeleteSnapshotResponse
+/// - dataflow:v1b3 : Empty
+/// - dataflow:v1b3 : ResolveConfigStoreSettingRequest
 /// - dataflow:v1b3 : ResourceUtilizationReportResponse
 /// - dataflow:v1b3 : SendDebugCaptureResponse
 /// - dataflow:v1b3 : WorkerShutdownNoticeResponse
@@ -993,8 +995,6 @@ class $DimensionValue {
 /// - sasportal:v1alpha1 : SasPortalEmpty
 /// - sasportal:v1alpha1 : SasPortalGenerateSecretRequest
 /// - sasportal:v1alpha1 : SasPortalValidateInstallerResponse
-/// - sqladmin:v1beta4 : Empty
-/// - sqladmin:v1beta4 : SqlInstancesResetReplicaSizeRequest
 /// - toolresults:v1beta3 : AndroidTestLoop
 /// - toolresults:v1beta3 : IosRoboTest
 /// - toolresults:v1beta3 : MatrixDimensionDefinition
@@ -2697,7 +2697,6 @@ class $Shared {
 /// - prod_tt_sasportal:v1alpha1 : SasPortalStatus
 /// - recommendationengine:v1beta1 : GoogleRpcStatus
 /// - sasportal:v1alpha1 : SasPortalStatus
-/// - sqladmin:v1beta4 : Status
 /// - toolresults:v1beta3 : Status
 class $Status {
   /// The status code, which should be an enum value of google.rpc.Code.

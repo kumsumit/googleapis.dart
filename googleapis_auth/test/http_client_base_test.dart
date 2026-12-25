@@ -90,6 +90,7 @@ void main() {
     test('no-query-string adds key', () {
       final mock = mockClient((Request request) {
         expect('${request.url}', 'http://localhost/abc?$keyEncoded');
+        expectXGoogApiClientHeader(request);
         return responseF();
       });
 
@@ -106,6 +107,24 @@ void main() {
 
       final client = ApiKeyClient(mock, key);
       expect(client.send(request('http://localhost/abc?x')), completes);
+      client.close();
+    });
+
+    test('keeps the content length and connection settings', () async {
+      final recording = RecordingClient();
+      final client = ApiKeyClient(recording, key);
+
+      final request = Request('POST', Uri.parse('http://localhost/abc'))
+        ..body = 'abc'
+        ..persistentConnection = false
+        ..followRedirects = false
+        ..maxRedirects = 2;
+      await client.send(request);
+      expect('${recording.request.url}', 'http://localhost/abc?$keyEncoded');
+      expect(recording.request.contentLength, 3);
+      expect(recording.request.persistentConnection, false);
+      expect(recording.request.followRedirects, false);
+      expect(recording.request.maxRedirects, 2);
       client.close();
     });
 

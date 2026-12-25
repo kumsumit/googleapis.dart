@@ -2000,6 +2000,19 @@ class Environment {
   /// Optional.
   core.Map<core.String, core.String>? labels;
 
+  /// Selects the environment mode that determines what settings are
+  /// customizable and what features are available in the environment.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "MODE_UNSPECIFIED" : Represents the default mode, which allows full
+  /// customization of the environment. It should be used for all production and
+  /// customized test environments.
+  /// - "DEVELOPMENT" : Represents the development mode, which has constraints
+  /// on the environment configuration, but offers an additional feature
+  /// (environment hibernation). It should be used only for test environments.
+  core.String? mode;
+
   /// Identifier.
   ///
   /// The resource name of the environment, in the form:
@@ -2026,6 +2039,8 @@ class Environment {
   /// ready for use.
   /// - "UPDATING" : The environment is being updated. It remains usable but
   /// cannot receive additional update requests or be deleted at this time.
+  /// - "HIBERNATED" : The environment is currently hibernated. It does not run
+  /// any DAGs.
   /// - "DELETING" : The environment is undergoing deletion. It cannot be used.
   /// - "ERROR" : The environment has encountered an error and cannot be used.
   core.String? state;
@@ -2051,6 +2066,7 @@ class Environment {
     this.config,
     this.createTime,
     this.labels,
+    this.mode,
     this.name,
     this.satisfiesPzi,
     this.satisfiesPzs,
@@ -2071,6 +2087,7 @@ class Environment {
         labels: (json_['labels'] as core.Map<core.String, core.dynamic>?)?.map(
           (key, value) => core.MapEntry(key, value as core.String),
         ),
+        mode: json_['mode'] as core.String?,
         name: json_['name'] as core.String?,
         satisfiesPzi: json_['satisfiesPzi'] as core.bool?,
         satisfiesPzs: json_['satisfiesPzs'] as core.bool?,
@@ -2088,6 +2105,7 @@ class Environment {
     final config = this.config;
     final createTime = this.createTime;
     final labels = this.labels;
+    final mode = this.mode;
     final name = this.name;
     final satisfiesPzi = this.satisfiesPzi;
     final satisfiesPzs = this.satisfiesPzs;
@@ -2099,6 +2117,7 @@ class Environment {
       'config': ?config,
       'createTime': ?createTime,
       'labels': ?labels,
+      'mode': ?mode,
       'name': ?name,
       'satisfiesPzi': ?satisfiesPzi,
       'satisfiesPzs': ?satisfiesPzs,
@@ -2665,6 +2684,10 @@ class ImageVersion {
   /// Whether it is impossible to create an environment with the image version.
   core.bool? creationDisabled;
 
+  /// Whether it is possible to create an environment in the `DEVELOPMENT` mode
+  /// with the image version.
+  core.bool? devModeSupported;
+
   /// The string identifier of the ImageVersion, in the form:
   /// "composer-x.y.z-airflow-a.b.c"
   core.String? imageVersionId;
@@ -2685,6 +2708,7 @@ class ImageVersion {
 
   ImageVersion({
     this.creationDisabled,
+    this.devModeSupported,
     this.imageVersionId,
     this.isDefault,
     this.releaseDate,
@@ -2695,6 +2719,7 @@ class ImageVersion {
   ImageVersion.fromJson(core.Map json_)
     : this(
         creationDisabled: json_['creationDisabled'] as core.bool?,
+        devModeSupported: json_['devModeSupported'] as core.bool?,
         imageVersionId: json_['imageVersionId'] as core.String?,
         isDefault: json_['isDefault'] as core.bool?,
         releaseDate: json_.containsKey('releaseDate')
@@ -2711,6 +2736,7 @@ class ImageVersion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final creationDisabled = this.creationDisabled;
+    final devModeSupported = this.devModeSupported;
     final imageVersionId = this.imageVersionId;
     final isDefault = this.isDefault;
     final releaseDate = this.releaseDate;
@@ -2718,12 +2744,40 @@ class ImageVersion {
     final upgradeDisabled = this.upgradeDisabled;
     return {
       'creationDisabled': ?creationDisabled,
+      'devModeSupported': ?devModeSupported,
       'imageVersionId': ?imageVersionId,
       'isDefault': ?isDefault,
       'releaseDate': ?releaseDate,
       'supportedPythonVersions': ?supportedPythonVersions,
       'upgradeDisabled': ?upgradeDisabled,
     };
+  }
+}
+
+/// The image version an environment can be rolled back to.
+class ImageVersionRollbackTarget {
+  /// The image version the environment can be rolled back to.
+  ///
+  /// Output only.
+  core.String? imageVersion;
+
+  /// The last time when the environment was running this image version.
+  ///
+  /// Output only.
+  core.String? lastActiveTime;
+
+  ImageVersionRollbackTarget({this.imageVersion, this.lastActiveTime});
+
+  ImageVersionRollbackTarget.fromJson(core.Map json_)
+    : this(
+        imageVersion: json_['imageVersion'] as core.String?,
+        lastActiveTime: json_['lastActiveTime'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final imageVersion = this.imageVersion;
+    final lastActiveTime = this.lastActiveTime;
+    return {'imageVersion': ?imageVersion, 'lastActiveTime': ?lastActiveTime};
   }
 }
 
@@ -3983,6 +4037,15 @@ class SoftwareConfig {
   /// Optional.
   core.String? imageVersion;
 
+  /// The list of image versions the environment can be rolled back to, sorted
+  /// by last_active_time in descending order (most recent first).
+  ///
+  /// This field is supported for Cloud Composer environments in versions
+  /// composer-3-airflow-*.*.*-build.* and newer.
+  ///
+  /// Output only.
+  core.List<ImageVersionRollbackTarget>? imageVersionRollbackTargets;
+
   /// Custom Python Package Index (PyPI) packages to be installed in the
   /// environment.
   ///
@@ -4033,6 +4096,7 @@ class SoftwareConfig {
     this.cloudDataLineageIntegration,
     this.envVariables,
     this.imageVersion,
+    this.imageVersionRollbackTargets,
     this.pypiPackages,
     this.pythonVersion,
     this.schedulerCount,
@@ -4058,6 +4122,14 @@ class SoftwareConfig {
             (json_['envVariables'] as core.Map<core.String, core.dynamic>?)
                 ?.map((key, value) => core.MapEntry(key, value as core.String)),
         imageVersion: json_['imageVersion'] as core.String?,
+        imageVersionRollbackTargets:
+            (json_['imageVersionRollbackTargets'] as core.List?)
+                ?.map(
+                  (value) => ImageVersionRollbackTarget.fromJson(
+                    value as core.Map<core.String, core.dynamic>,
+                  ),
+                )
+                .toList(),
         pypiPackages:
             (json_['pypiPackages'] as core.Map<core.String, core.dynamic>?)
                 ?.map((key, value) => core.MapEntry(key, value as core.String)),
@@ -4072,6 +4144,7 @@ class SoftwareConfig {
     final cloudDataLineageIntegration = this.cloudDataLineageIntegration;
     final envVariables = this.envVariables;
     final imageVersion = this.imageVersion;
+    final imageVersionRollbackTargets = this.imageVersionRollbackTargets;
     final pypiPackages = this.pypiPackages;
     final pythonVersion = this.pythonVersion;
     final schedulerCount = this.schedulerCount;
@@ -4082,6 +4155,7 @@ class SoftwareConfig {
       'cloudDataLineageIntegration': ?cloudDataLineageIntegration,
       'envVariables': ?envVariables,
       'imageVersion': ?imageVersion,
+      'imageVersionRollbackTargets': ?imageVersionRollbackTargets,
       'pypiPackages': ?pypiPackages,
       'pythonVersion': ?pythonVersion,
       'schedulerCount': ?schedulerCount,

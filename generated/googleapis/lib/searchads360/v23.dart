@@ -9956,15 +9956,50 @@ class GoogleAdsSearchads360V23CommonPolicyTopicEvidenceDestinationTextList {
 }
 
 /// A list of fragments of text that violated a policy.
-typedef GoogleAdsSearchads360V23CommonPolicyTopicEvidenceTextList = $TextList;
+class GoogleAdsSearchads360V23CommonPolicyTopicEvidenceTextList {
+  /// The fragments of text from the resource that caused the policy finding.
+  core.List<core.String>? texts;
+
+  GoogleAdsSearchads360V23CommonPolicyTopicEvidenceTextList({this.texts});
+
+  GoogleAdsSearchads360V23CommonPolicyTopicEvidenceTextList.fromJson(
+    core.Map json_,
+  ) : this(
+        texts: (json_['texts'] as core.List?)
+            ?.map((value) => value as core.String)
+            .toList(),
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final texts = this.texts;
+    return {'texts': ?texts};
+  }
+}
 
 /// A list of websites that caused a policy finding.
 ///
 /// Used for ONE_WEBSITE_PER_AD_GROUP policy topic, for example. In case there
 /// are more than five websites, only the top five (those that appear in
 /// resources the most) will be listed here.
-typedef GoogleAdsSearchads360V23CommonPolicyTopicEvidenceWebsiteList =
-    $WebsiteList;
+class GoogleAdsSearchads360V23CommonPolicyTopicEvidenceWebsiteList {
+  /// Websites that caused the policy finding.
+  core.List<core.String>? websites;
+
+  GoogleAdsSearchads360V23CommonPolicyTopicEvidenceWebsiteList({this.websites});
+
+  GoogleAdsSearchads360V23CommonPolicyTopicEvidenceWebsiteList.fromJson(
+    core.Map json_,
+  ) : this(
+        websites: (json_['websites'] as core.List?)
+            ?.map((value) => value as core.String)
+            .toList(),
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final websites = this.websites;
+    return {'websites': ?websites};
+  }
+}
 
 /// The city where the travel activity is available.
 class GoogleAdsSearchads360V23CommonActivityCityInfo {
@@ -72203,7 +72238,7 @@ class GoogleAdsSearchads360V23ServicesEnablementResult {
 }
 
 /// Request message for ExperimentService.EndExperiment.
-typedef GoogleAdsSearchads360V23ServicesEndExperimentRequest = $Request03;
+typedef GoogleAdsSearchads360V23ServicesEndExperimentRequest = $Request04;
 
 /// A single operation on an experiment arm.
 class GoogleAdsSearchads360V23ServicesExperimentArmOperation {
@@ -90024,7 +90059,7 @@ class GoogleAdsSearchads360V23ServicesPromoteCampaignDraftRequest {
 }
 
 /// Request message for ExperimentService.PromoteExperiment.
-typedef GoogleAdsSearchads360V23ServicesPromoteExperimentRequest = $Request03;
+typedef GoogleAdsSearchads360V23ServicesPromoteExperimentRequest = $Request04;
 
 /// Request message for LocalServicesLeadService.ProvideLeadFeedback.
 class GoogleAdsSearchads360V23ServicesProvideLeadFeedbackRequest {
@@ -90708,7 +90743,7 @@ class GoogleAdsSearchads360V23ServicesRemoveDataLinkRequest {
 }
 
 /// Response message for DataLinkService.RemoveDataLink.
-typedef GoogleAdsSearchads360V23ServicesRemoveDataLinkResponse = $Response02;
+typedef GoogleAdsSearchads360V23ServicesRemoveDataLinkResponse = $Response03;
 
 /// Request message for
 /// ProductLinkInvitationService.RemoveProductLinkInvitation.
@@ -90736,7 +90771,7 @@ class GoogleAdsSearchads360V23ServicesRemoveProductLinkInvitationRequest {
 
 /// Response message for product link invitation removeal.
 typedef GoogleAdsSearchads360V23ServicesRemoveProductLinkInvitationResponse =
-    $Response02;
+    $Response03;
 
 /// Request message for ProductLinkService.RemoveProductLink.
 class GoogleAdsSearchads360V23ServicesRemoveProductLinkRequest {
@@ -90771,7 +90806,7 @@ class GoogleAdsSearchads360V23ServicesRemoveProductLinkRequest {
 }
 
 /// Response message for product link removal.
-typedef GoogleAdsSearchads360V23ServicesRemoveProductLinkResponse = $Response02;
+typedef GoogleAdsSearchads360V23ServicesRemoveProductLinkResponse = $Response03;
 
 /// Contains information needed to restate a conversion's value.
 class GoogleAdsSearchads360V23ServicesRestatementValue {
@@ -90815,10 +90850,10 @@ typedef GoogleAdsSearchads360V23ServicesRunBatchJobRequest = $Empty;
 
 /// Request message for OfflineUserDataJobService.RunOfflineUserDataJob.
 typedef GoogleAdsSearchads360V23ServicesRunOfflineUserDataJobRequest =
-    $Request03;
+    $Request04;
 
 /// Request message for ExperimentService.ScheduleExperiment.
-typedef GoogleAdsSearchads360V23ServicesScheduleExperimentRequest = $Request03;
+typedef GoogleAdsSearchads360V23ServicesScheduleExperimentRequest = $Request04;
 
 /// A single operation (update) on a Search Ads 360 campaign.
 class GoogleAdsSearchads360V23ServicesSearchAds360CampaignOperation {

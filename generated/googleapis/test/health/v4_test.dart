@@ -956,6 +956,7 @@ api.DailyRollUpDataPointsResponse buildDailyRollUpDataPointsResponse() {
   final o = api.DailyRollUpDataPointsResponse();
   buildCounterDailyRollUpDataPointsResponse++;
   if (buildCounterDailyRollUpDataPointsResponse < 3) {
+    o.nextPageToken = 'foo';
     o.rollupDataPoints = buildUnnamed9();
   }
   buildCounterDailyRollUpDataPointsResponse--;
@@ -965,6 +966,7 @@ api.DailyRollUpDataPointsResponse buildDailyRollUpDataPointsResponse() {
 void checkDailyRollUpDataPointsResponse(api.DailyRollUpDataPointsResponse o) {
   buildCounterDailyRollUpDataPointsResponse++;
   if (buildCounterDailyRollUpDataPointsResponse < 3) {
+    unittest.expect(o.nextPageToken!, unittest.equals('foo'));
     checkUnnamed9(o.rollupDataPoints!);
   }
   buildCounterDailyRollUpDataPointsResponse--;
@@ -1827,6 +1829,7 @@ api.HeartRateVariability buildHeartRateVariability() {
   final o = api.HeartRateVariability();
   buildCounterHeartRateVariability++;
   if (buildCounterHeartRateVariability < 3) {
+    o.metadata = buildHeartRateVariabilityMetadata();
     o.rootMeanSquareOfSuccessiveDifferencesMilliseconds = 42.0;
     o.sampleTime = buildObservationSampleTime();
     o.standardDeviationMilliseconds = 42.0;
@@ -1838,6 +1841,7 @@ api.HeartRateVariability buildHeartRateVariability() {
 void checkHeartRateVariability(api.HeartRateVariability o) {
   buildCounterHeartRateVariability++;
   if (buildCounterHeartRateVariability < 3) {
+    checkHeartRateVariabilityMetadata(o.metadata!);
     unittest.expect(
       o.rootMeanSquareOfSuccessiveDifferencesMilliseconds!,
       unittest.equals(42.0),
@@ -1846,6 +1850,27 @@ void checkHeartRateVariability(api.HeartRateVariability o) {
     unittest.expect(o.standardDeviationMilliseconds!, unittest.equals(42.0));
   }
   buildCounterHeartRateVariability--;
+}
+
+core.int buildCounterHeartRateVariabilityMetadata = 0;
+api.HeartRateVariabilityMetadata buildHeartRateVariabilityMetadata() {
+  final o = api.HeartRateVariabilityMetadata();
+  buildCounterHeartRateVariabilityMetadata++;
+  if (buildCounterHeartRateVariabilityMetadata < 3) {
+    o.highFrequencyPower = 42.0;
+    o.lowFrequencyPower = 42.0;
+  }
+  buildCounterHeartRateVariabilityMetadata--;
+  return o;
+}
+
+void checkHeartRateVariabilityMetadata(api.HeartRateVariabilityMetadata o) {
+  buildCounterHeartRateVariabilityMetadata++;
+  if (buildCounterHeartRateVariabilityMetadata < 3) {
+    unittest.expect(o.highFrequencyPower!, unittest.equals(42.0));
+    unittest.expect(o.lowFrequencyPower!, unittest.equals(42.0));
+  }
+  buildCounterHeartRateVariabilityMetadata--;
 }
 
 core.int buildCounterHeartRateVariabilityPersonalRangeRollupValue = 0;
@@ -4845,6 +4870,17 @@ void main() {
     });
   });
 
+  unittest.group('obj-schema-HeartRateVariabilityMetadata', () {
+    unittest.test('to-json--from-json', () async {
+      final o = buildHeartRateVariabilityMetadata();
+      final oJson = convert.jsonDecode(convert.jsonEncode(o));
+      final od = api.HeartRateVariabilityMetadata.fromJson(
+        oJson as core.Map<core.String, core.dynamic>,
+      );
+      checkHeartRateVariabilityMetadata(od);
+    });
+  });
+
   unittest.group('obj-schema-HeartRateVariabilityPersonalRangeRollupValue', () {
     unittest.test('to-json--from-json', () async {
       final o = buildHeartRateVariabilityPersonalRangeRollupValue();
@@ -7016,6 +7052,7 @@ void main() {
       final mock = HttpServerMock();
       final res = api.GoogleHealthApi(mock).users.dataTypes.dataPoints;
       final arg_parent = 'foo';
+      final arg_dataSourceFamily = 'foo';
       final arg_filter = 'foo';
       final arg_pageSize = 42;
       final arg_pageToken = 'foo';
@@ -7054,6 +7091,10 @@ void main() {
             }
           }
           unittest.expect(
+            queryMap['dataSourceFamily']!.first,
+            unittest.equals(arg_dataSourceFamily),
+          );
+          unittest.expect(
             queryMap['filter']!.first,
             unittest.equals(arg_filter),
           );
@@ -7078,6 +7119,7 @@ void main() {
       );
       final response = await res.list(
         arg_parent,
+        dataSourceFamily: arg_dataSourceFamily,
         filter: arg_filter,
         pageSize: arg_pageSize,
         pageToken: arg_pageToken,

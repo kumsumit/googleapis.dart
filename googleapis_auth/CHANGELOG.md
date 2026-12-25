@@ -1,3 +1,58 @@
+## 2.4.0
+
+- Exported `defaultUniverseDomain` (`googleapis.com`), added `universeDomain` to
+  `AccessCredentials` (defaulting to `googleapis.com`, normalized to lowercase
+  and validated as a DNS domain name, omitted from `toJson()` when default), and
+  propagated universe domains across GCE metadata server credentials and
+  credential refresh.
+- Added optional `universeDomain` parameter to `clientViaRefreshToken()` and
+  `obtainAccessCredentialsViaCodeExchange()`, and rejected using default
+  `GoogleAuthEndpoints` (`oauth2.googleapis.com`) with non-default universe
+  credentials.
+- Propagated `universeDomain` through `signBlob()`, `AuthClient.sign()`, and
+  `ImpersonatedAuthClient` (exposing `ImpersonatedAuthClient.universeDomain` and
+  optional `endpoint`/`quotaProject` parameters), enforcing HTTPS IAM endpoints
+  and symmetric cross-universe isolation.
+- Added `privateKeyId` and `tokenUri` properties to `ServiceAccountCredentials`.
+- `JwtFlow` now issues self-signed JWTs directly (with `kid` when available) for
+  non-default `universe_domain` service accounts, rejects domain-wide delegation
+  and empty scopes outside `googleapis.com`, and honors custom `token_uri`
+  endpoints in the default universe.
+- Hardened STS and ADC credential loading (`authorized_user`, `external_account`,
+  and `impersonated_service_account`): rejects non-default `universe_domain` and
+  `token_uri` on `authorized_user`, validates HTTPS IAM/STS endpoints and
+  cross-universe mismatches before token exchange, supports `{universe_domain}`
+  substitution in `token_url` and `service_account_impersonation_url`, and
+  forwards `delegates` and `quotaProject`.
+
+## 2.3.7
+
+- Fix Markdown warning alert formatting in README.
+
+## 2.3.6
+
+- Reorganize and update README examples and Cloud Console setup instructions.
+
+## 2.3.5
+
+- `AuthenticatedClient` and `ApiKeyClient` now keep the `contentLength`,
+  `persistentConnection`, `followRedirects` and `maxRedirects` of the request
+  they forward. Without the content length, `IOClient` sent every request with
+  a chunked body, `GET` requests included.
+- Reject malformed ASN.1 DER multi-byte length encodings and non-sequence root
+  objects in `ASN1Parser`, and fix `Uint8List` slice offset handling.
+- Reject non-positive RSA private key integer parameters and malformed PKCS#8
+  headers with `FormatException`, and throw `ArgumentError` when optional
+  `ServiceAccountCredentials.fromJson` fields are not strings.
+
+## 2.3.4
+
+- Added a fallback `x-goog-api-client` tracking header to `AuthenticatedClient`,
+  `ApiKeyClient`, `signBlob`, and OAuth/STS token requests when not already set
+  on outgoing requests.
+- Updated README for the current Google Cloud Console credentials UI,
+  Desktop app OAuth clients, and optional client secrets.
+
 ## 2.3.3
 
 - `GOOGLE_CLOUD_QUOTA_PROJECT` now takes precedence over a credential's

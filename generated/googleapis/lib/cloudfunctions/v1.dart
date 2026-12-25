@@ -1062,8 +1062,8 @@ class CloudFunction {
   /// `projects/{projectId}/serviceAccounts/{serviceAccountEmail}`.
   core.String? buildServiceAccount;
 
-  /// Name of the Cloud Build Custom Worker Pool that should be used to build
-  /// the function.
+  /// Name of the Cloud Build private pool that should be used to build the
+  /// function.
   ///
   /// The format of this field is
   /// `projects/{project}/locations/{region}/workerPools/{workerPool}` where
@@ -2314,4 +2314,4 @@ typedef Status = $Status00;
 typedef TestIamPermissionsRequest = $TestIamPermissionsRequest00;
 
 /// Response message for `TestIamPermissions` method.
-typedef TestIamPermissionsResponse = $PermissionsResponse;
+typedef TestIamPermissionsResponse = $TestIamPermissionsResponse00;

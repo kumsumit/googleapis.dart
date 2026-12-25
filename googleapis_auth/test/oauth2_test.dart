@@ -77,6 +77,7 @@ void main() {
       'project_id': 'test-project',
       'universe_domain': 'example.com',
       'quota_project_id': 'test-quota',
+      'token_uri': 'https://oauth2.googleapis.com/token',
     };
 
     test('from valid individual params', () {
@@ -122,10 +123,12 @@ void main() {
       expect(credentialsFromJson.clientId.identifier, 'myid');
       expect(credentialsFromJson.clientId.secret, isNull);
       expect(credentialsFromJson.privateKey, testPrivateKeyString);
+      expect(credentialsFromJson.privateKeyId, '301029');
       expect(credentialsFromJson.impersonatedUser, isNull);
       expect(credentialsFromJson.projectId, 'test-project');
       expect(credentialsFromJson.universeDomain, 'example.com');
       expect(credentialsFromJson.quotaProject, 'test-quota');
+      expect(credentialsFromJson.tokenUri, googleOauth2TokenEndpoint);
     });
 
     test('from JSON string with user', () {
@@ -151,10 +154,12 @@ void main() {
       expect(credentialsFromJson.clientId.identifier, 'myid');
       expect(credentialsFromJson.clientId.secret, isNull);
       expect(credentialsFromJson.privateKey, testPrivateKeyString);
+      expect(credentialsFromJson.privateKeyId, '301029');
       expect(credentialsFromJson.impersonatedUser, isNull);
       expect(credentialsFromJson.projectId, 'test-project');
       expect(credentialsFromJson.universeDomain, 'example.com');
       expect(credentialsFromJson.quotaProject, 'test-quota');
+      expect(credentialsFromJson.tokenUri, googleOauth2TokenEndpoint);
     });
 
     test('from JSON map with user', () {
@@ -170,6 +175,69 @@ void main() {
       expect(credentialsFromJson.projectId, 'test-project');
       expect(credentialsFromJson.universeDomain, 'example.com');
       expect(credentialsFromJson.quotaProject, 'test-quota');
+    });
+
+    test('throws ArgumentError for non-String optional fields in JSON', () {
+      for (final field in [
+        'project_id',
+        'private_key_id',
+        'universe_domain',
+        'quota_project_id',
+        'token_uri',
+      ]) {
+        expect(
+          () =>
+              ServiceAccountCredentials.fromJson({...credentials, field: 123}),
+          throwsArgumentError,
+        );
+      }
+    });
+
+    test('normalizes and validates token_uri and universe_domain', () {
+      expect(
+        ServiceAccountCredentials.fromJson({
+          ...credentials,
+          'universe_domain': '',
+        }).universeDomain,
+        defaultUniverseDomain,
+      );
+      expect(
+        ServiceAccountCredentials.fromJson({
+          ...credentials,
+          'universe_domain': 'S3NSAPIS.FR',
+        }).universeDomain,
+        's3nsapis.fr',
+      );
+      expect(
+        ServiceAccountCredentials.fromJson({
+          ...credentials,
+          'token_uri': 'http://localhost:8080/token',
+        }).tokenUri,
+        Uri.parse('http://localhost:8080/token'),
+      );
+      expect(
+        () => ServiceAccountCredentials.fromJson({
+          ...credentials,
+          'token_uri': 'http://oauth2.example.com/token',
+        }),
+        throwsArgumentError,
+      );
+      expect(
+        () => ServiceAccountCredentials(
+          'a@b.com',
+          ClientId('id'),
+          testPrivateKeyString,
+          tokenUri: Uri.parse('http://oauth2.example.com/token'),
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => ServiceAccountCredentials.fromJson({
+          ...credentials,
+          'universe_domain': 'googleapis.com@evil.com',
+        }),
+        throwsArgumentError,
+      );
     });
 
     test('sign data', () {
@@ -329,11 +397,12 @@ void main() {
             expectAsync1((request) async {
               expect(request.method, 'POST');
               expect(request.url, url);
-              expect(request.headers, hasLength(1));
+              expect(request.headers, hasLength(2));
               expect(
                 request.headers,
                 containsPair('Authorization', 'Bearer bar'),
               );
+              expectXGoogApiClientHeader(request);
 
               return Response('', 204);
             }),
@@ -347,7 +416,8 @@ void main() {
         expect(response.statusCode, 204);
       });
 
-      test('successful request with quotaProject', () async {
+      test('preserves existing x-goog-api-client header', () async {
+        const existingHeader = 'gl-dart/3.8.0 gdcl/17.0.0';
         final client = authenticatedClient(
           mockClient(
             expectAsync1((request) async {
@@ -360,8 +430,38 @@ void main() {
               );
               expect(
                 request.headers,
+                containsPair('x-goog-api-client', existingHeader),
+              );
+
+              return Response('', 204);
+            }),
+            expectClose: false,
+          ),
+          credentials,
+        );
+
+        final req = RequestImpl('POST', url)
+          ..headers['X-Goog-Api-Client'] = existingHeader;
+        final response = await client.send(req);
+        expect(response.statusCode, 204);
+      });
+
+      test('successful request with quotaProject', () async {
+        final client = authenticatedClient(
+          mockClient(
+            expectAsync1((request) async {
+              expect(request.method, 'POST');
+              expect(request.url, url);
+              expect(request.headers, hasLength(3));
+              expect(
+                request.headers,
+                containsPair('Authorization', 'Bearer bar'),
+              );
+              expect(
+                request.headers,
                 containsPair('x-goog-user-project', 'test-quota-project'),
               );
+              expectXGoogApiClientHeader(request);
 
               return Response('', 204);
             }),
@@ -376,17 +476,42 @@ void main() {
         expect(response.statusCode, 204);
       });
 
+      test('keeps the content length of a request without a body', () async {
+        final recording = RecordingClient();
+        final client = authenticatedClient(recording, credentials);
+
+        await client.send(Request('GET', url));
+        expect(recording.request.contentLength, 0);
+      });
+
+      test('keeps the content length and connection settings', () async {
+        final recording = RecordingClient();
+        final client = authenticatedClient(recording, credentials);
+
+        final request = Request('POST', url)
+          ..body = 'abc'
+          ..persistentConnection = false
+          ..followRedirects = false
+          ..maxRedirects = 2;
+        await client.send(request);
+        expect(recording.request.contentLength, 3);
+        expect(recording.request.persistentConnection, false);
+        expect(recording.request.followRedirects, false);
+        expect(recording.request.maxRedirects, 2);
+      });
+
       test('throws on access denied', () {
         final client = authenticatedClient(
           mockClient(
             expectAsync1((request) async {
               expect(request.method, 'POST');
               expect(request.url, url);
-              expect(request.headers, hasLength(1));
+              expect(request.headers, hasLength(2));
               expect(
                 request.headers,
                 containsPair('Authorization', 'Bearer bar'),
               );
+              expectXGoogApiClientHeader(request);
 
               const headers = {'www-authenticate': 'foobar'};
               return Response('', 401, headers: headers);
@@ -682,6 +807,62 @@ void main() {
           throwsA(isA<Exception>()),
         );
       });
+
+      test('guards non-default universe against GoogleAuthEndpoints', () async {
+        final tpcCreds = AccessCredentials(
+          AccessToken(
+            'Bearer',
+            'expired',
+            DateTime.fromMillisecondsSinceEpoch(0, isUtc: true),
+          ),
+          'tpc-refresh',
+          ['s1'],
+          universeDomain: 's3nsapis.fr',
+        );
+
+        await expectLater(
+          refreshCredentials(clientId, tpcCreds, neverClient),
+          throwsA(
+            isArgumentError.having(
+              (e) => e.message,
+              'message',
+              contains('GoogleAuthEndpoints'),
+            ),
+          ),
+        );
+        expect(
+          () => autoRefreshingClient(clientId, tpcCreds, neverClient),
+          throwsArgumentError,
+        );
+        await expectLater(
+          clientViaRefreshToken(
+            clientId,
+            'tpc-refresh',
+            ['s1'],
+            baseClient: neverClient,
+            universeDomain: 's3nsapis.fr',
+          ),
+          throwsArgumentError,
+        );
+
+        final customEndpoints = _CustomAuthEndpoints(
+          Uri.https('oauth2.s3nsapis.fr', '/token'),
+        );
+        final refreshedClient = await clientViaRefreshToken(
+          clientId,
+          'tpc-refresh',
+          ['s1'],
+          baseClient: routeMockClient({
+            '${customEndpoints.tokenEndpoint}': (_) =>
+                oauthTokenResponse(token: 'new-tpc-token'),
+          }, count: 1),
+          authEndpoints: customEndpoints,
+          universeDomain: 'S3NSAPIS.FR',
+        );
+        addTearDown(refreshedClient.close);
+        expect(refreshedClient.credentials.universeDomain, 's3nsapis.fr');
+        expect(refreshedClient.credentials.accessToken.data, 'new-tpc-token');
+      });
     });
 
     group('Service Account Access', () {
@@ -766,6 +947,67 @@ void main() {
         client.close();
       });
 
+      test(
+        'clientViaServiceAccount uses self-signed JWT for TPC universe',
+        () async {
+          final credentials = ServiceAccountCredentials.fromJson(
+            serviceAccountJson(
+              email: 'sa@tpc-proj.iam.gserviceaccount.com',
+              privateKeyId: 'tpc-kid',
+              universeDomain: 's3nsapis.fr',
+              tokenUri: '$googleOauth2TokenEndpoint',
+            ),
+          );
+
+          final client = await clientViaServiceAccount(
+            credentials,
+            ['https://www.googleapis.com/auth/cloud-platform'],
+            baseClient: routeMockClient({
+              'https://storage.s3nsapis.fr/b/bucket': (request) {
+                final auth = request.headers['Authorization']!;
+                expect(auth, startsWith('Bearer '));
+                final (:claims, header: _) = decodeJwt(
+                  auth.substring('Bearer '.length),
+                );
+                expect(claims, isNot(contains('aud')));
+                return Response('ok', 200);
+              },
+            }, count: 1),
+          );
+          addTearDown(client.close);
+
+          expect(client.credentials.universeDomain, 's3nsapis.fr');
+          final response = await client.get(
+            Uri.https('storage.s3nsapis.fr', '/b/bucket'),
+          );
+          expect(response.statusCode, 200);
+        },
+      );
+
+      test(
+        'clientViaServiceAccount honors custom token_uri in default universe',
+        () async {
+          const customTokenUrl = 'https://oauth2.custom.example/token';
+          final credentials = ServiceAccountCredentials.fromJson(
+            serviceAccountJson(tokenUri: customTokenUrl),
+          );
+
+          final client = await clientViaServiceAccount(
+            credentials,
+            ['https://www.googleapis.com/auth/cloud-platform'],
+            baseClient: routeMockClient({
+              customTokenUrl: (request) {
+                expect(request.method, 'POST');
+                return oauthTokenResponse(token: 'test_token');
+              },
+            }, count: 1),
+          );
+          addTearDown(client.close);
+
+          expect(client.credentials.accessToken.data, 'test_token');
+        },
+      );
+
       test('clientViaMetadataServer returns null credentials', () async {
         final client = await clientViaMetadataServer(
           baseClient: mockClient(
@@ -785,13 +1027,24 @@ void main() {
                 return Response('s1\ns2', 200);
               }
               return Response('Not found', 404);
-            }, count: 2),
+            }, count: 3),
             expectClose: false,
           ),
         );
 
+        expect(client.credentials.universeDomain, defaultUniverseDomain);
         client.close();
       }, testOn: 'vm');
     });
   });
+}
+
+class _CustomAuthEndpoints extends AuthEndpoints {
+  _CustomAuthEndpoints(this.tokenEndpoint);
+
+  @override
+  Uri get authorizationEndpoint => Uri.https('accounts.s3nsapis.fr', '/auth');
+
+  @override
+  final Uri tokenEndpoint;
 }

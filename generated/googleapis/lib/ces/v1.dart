@@ -30,6 +30,7 @@
 ///   - [ProjectsLocationsResource]
 ///     - [ProjectsLocationsAppsResource]
 ///       - [ProjectsLocationsAppsAgentsResource]
+///       - [ProjectsLocationsAppsAssistantSessionsResource]
 ///       - [ProjectsLocationsAppsChangelogsResource]
 ///       - [ProjectsLocationsAppsConversationsResource]
 ///       - [ProjectsLocationsAppsDeploymentsResource]
@@ -209,6 +210,8 @@ class ProjectsLocationsAppsResource {
 
   ProjectsLocationsAppsAgentsResource get agents =>
       ProjectsLocationsAppsAgentsResource(_requester);
+  ProjectsLocationsAppsAssistantSessionsResource get assistantSessions =>
+      ProjectsLocationsAppsAssistantSessionsResource(_requester);
   ProjectsLocationsAppsChangelogsResource get changelogs =>
       ProjectsLocationsAppsChangelogsResource(_requester);
   ProjectsLocationsAppsConversationsResource get conversations =>
@@ -406,6 +409,56 @@ class ProjectsLocationsAppsResource {
       queryParams: queryParams_,
     );
     return Operation.fromJson(response_ as core.Map<core.String, core.dynamic>);
+  }
+
+  /// Generates personalized onboarding suggestions for the Arc zero state:
+  /// classifies the requesting user (new / exploring / returning) from their
+  /// assistant-session history in the app and returns suggestion chips (resume
+  /// a session, continue work, or start something new) to render before any
+  /// message is sent.
+  ///
+  /// [request] - The metadata request object.
+  ///
+  /// Request parameters:
+  ///
+  /// [name] - Required. The app whose zero state is being rendered. Format:
+  /// `projects/{project}/locations/{location}/apps/{app}`
+  /// Value must have pattern
+  /// `^projects/\[^/\]+/locations/\[^/\]+/apps/\[^/\]+$`.
+  ///
+  /// [$fields] - Selector specifying which fields to include in a partial
+  /// response.
+  ///
+  /// Completes with a [GenerateOnboardingSuggestionsResponse].
+  ///
+  /// Completes with a [commons.ApiRequestError] if the API endpoint returned an
+  /// error.
+  ///
+  /// If the used [http.Client] completes with an error when making a REST call,
+  /// this method will complete with the same error.
+  async.Future<GenerateOnboardingSuggestionsResponse>
+  generateOnboardingSuggestions(
+    GenerateOnboardingSuggestionsRequest request,
+    core.String name, {
+    core.String? $fields,
+  }) async {
+    final body_ = convert.json.encode(request);
+    final queryParams_ = <core.String, core.List<core.String>>{
+      'fields': ?$fields == null ? null : [$fields],
+    };
+
+    final url_ =
+        'v1/' + core.Uri.encodeFull('$name') + ':generateOnboardingSuggestions';
+
+    final response_ = await _requester.request(
+      url_,
+      'POST',
+      body: body_,
+      queryParams: queryParams_,
+    );
+    return GenerateOnboardingSuggestionsResponse.fromJson(
+      response_ as core.Map<core.String, core.dynamic>,
+    );
   }
 
   /// Gets details of the specified app.
@@ -916,6 +969,107 @@ class ProjectsLocationsAppsAgentsResource {
   }
 }
 
+class ProjectsLocationsAppsAssistantSessionsResource {
+  final commons.ApiRequester _requester;
+
+  ProjectsLocationsAppsAssistantSessionsResource(commons.ApiRequester client)
+    : _requester = client;
+
+  /// Cancels the assistant session's in-flight turn, if any: the explicit user
+  /// stop for a turn running detached from any stream.
+  ///
+  /// A cancel landing on a task that does not host the turn preempts it through
+  /// the session turn epoch instead, ending it within one lease renewal.
+  ///
+  /// [request] - The metadata request object.
+  ///
+  /// Request parameters:
+  ///
+  /// [name] - Required. The assistant session whose in-flight turn to cancel.
+  /// Value must have pattern
+  /// `^projects/\[^/\]+/locations/\[^/\]+/apps/\[^/\]+/assistantSessions/\[^/\]+$`.
+  ///
+  /// [$fields] - Selector specifying which fields to include in a partial
+  /// response.
+  ///
+  /// Completes with a [CancelAssistantTurnResponse].
+  ///
+  /// Completes with a [commons.ApiRequestError] if the API endpoint returned an
+  /// error.
+  ///
+  /// If the used [http.Client] completes with an error when making a REST call,
+  /// this method will complete with the same error.
+  async.Future<CancelAssistantTurnResponse> cancelAssistantTurn(
+    CancelAssistantTurnRequest request,
+    core.String name, {
+    core.String? $fields,
+  }) async {
+    final body_ = convert.json.encode(request);
+    final queryParams_ = <core.String, core.List<core.String>>{
+      'fields': ?$fields == null ? null : [$fields],
+    };
+
+    final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancelAssistantTurn';
+
+    final response_ = await _requester.request(
+      url_,
+      'POST',
+      body: body_,
+      queryParams: queryParams_,
+    );
+    return CancelAssistantTurnResponse.fromJson(
+      response_ as core.Map<core.String, core.dynamic>,
+    );
+  }
+
+  /// Runs Arc, the AI assistant, for the specified assistant session in a
+  /// streaming fashion.
+  ///
+  /// [request] - The metadata request object.
+  ///
+  /// Request parameters:
+  ///
+  /// [name] - Required. The assistant session to be used to run the assistant.
+  /// Format:
+  /// `projects/{project}/locations/{location}/apps/{app}/assistantSessions/{assistant_session}`
+  /// Value must have pattern
+  /// `^projects/\[^/\]+/locations/\[^/\]+/apps/\[^/\]+/assistantSessions/\[^/\]+$`.
+  ///
+  /// [$fields] - Selector specifying which fields to include in a partial
+  /// response.
+  ///
+  /// Completes with a [StreamChatAiAssistantResponse].
+  ///
+  /// Completes with a [commons.ApiRequestError] if the API endpoint returned an
+  /// error.
+  ///
+  /// If the used [http.Client] completes with an error when making a REST call,
+  /// this method will complete with the same error.
+  async.Future<StreamChatAiAssistantResponse> streamChatAiAssistant(
+    StreamChatAiAssistantRequest request,
+    core.String name, {
+    core.String? $fields,
+  }) async {
+    final body_ = convert.json.encode(request);
+    final queryParams_ = <core.String, core.List<core.String>>{
+      'fields': ?$fields == null ? null : [$fields],
+    };
+
+    final url_ =
+        'v1/' + core.Uri.encodeFull('$name') + ':streamChatAiAssistant';
+
+    final response_ = await _requester.request(
+      url_,
+      'POST',
+      body: body_,
+      queryParams: queryParams_,
+    );
+    return StreamChatAiAssistantResponse.fromJson(
+      response_ as core.Map<core.String, core.dynamic>,
+    );
+  }
+}
+
 class ProjectsLocationsAppsChangelogsResource {
   final commons.ApiRequester _requester;
 
@@ -1139,16 +1293,6 @@ class ProjectsLocationsAppsConversationsResource {
   /// the agent in a separate session, which is persisted for testing and
   /// debugging purposes.
   ///
-  /// [view] - Optional. The view specifying which fields in the response should
-  /// be populated.
-  /// Possible string values are:
-  /// - "CONVERSATION_VIEW_UNSPECIFIED" : Not specified, defaults to
-  /// CONVERSATION_VIEW_BASIC.
-  /// - "CONVERSATION_VIEW_BASIC" : The basic view. Returns everything except
-  /// resolved instructions.
-  /// - "CONVERSATION_VIEW_FULL" : The full view. Includes resolved instructions
-  /// dynamically per turn.
-  ///
   /// [$fields] - Selector specifying which fields to include in a partial
   /// response.
   ///
@@ -1162,12 +1306,10 @@ class ProjectsLocationsAppsConversationsResource {
   async.Future<Conversation> get(
     core.String name, {
     core.String? source,
-    core.String? view,
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'source': ?source == null ? null : [source],
-      'view': ?view == null ? null : [view],
       'fields': ?$fields == null ? null : [$fields],
     };
 
@@ -1589,6 +1731,54 @@ class ProjectsLocationsAppsDeploymentsMessageResource {
       queryParams: queryParams_,
     );
     return LfA2aV1SendMessageResponse.fromJson(
+      response_ as core.Map<core.String, core.dynamic>,
+    );
+  }
+
+  /// Sends a streaming message to an agent, allowing for real-time interaction
+  /// and status updates.
+  ///
+  /// Streaming version of `SendMessage`
+  ///
+  /// [request] - The metadata request object.
+  ///
+  /// Request parameters:
+  ///
+  /// [tenant] - Optional. Opaque routing identifier. Must match the `tenant`
+  /// value from the selected `AgentInterface` in the Agent Card when that field
+  /// is set.
+  /// Value must have pattern
+  /// `^projects/\[^/\]+/locations/\[^/\]+/apps/\[^/\]+/deployments/\[^/\]+$`.
+  ///
+  /// [$fields] - Selector specifying which fields to include in a partial
+  /// response.
+  ///
+  /// Completes with a [LfA2aV1StreamResponse].
+  ///
+  /// Completes with a [commons.ApiRequestError] if the API endpoint returned an
+  /// error.
+  ///
+  /// If the used [http.Client] completes with an error when making a REST call,
+  /// this method will complete with the same error.
+  async.Future<LfA2aV1StreamResponse> stream(
+    LfA2aV1SendMessageRequest request,
+    core.String tenant, {
+    core.String? $fields,
+  }) async {
+    final body_ = convert.json.encode(request);
+    final queryParams_ = <core.String, core.List<core.String>>{
+      'fields': ?$fields == null ? null : [$fields],
+    };
+
+    final url_ = 'v1/' + core.Uri.encodeFull('$tenant') + '/message:stream';
+
+    final response_ = await _requester.request(
+      url_,
+      'POST',
+      body: body_,
+      queryParams: queryParams_,
+    );
+    return LfA2aV1StreamResponse.fromJson(
       response_ as core.Map<core.String, core.dynamic>,
     );
   }
@@ -2120,6 +2310,54 @@ class ProjectsLocationsAppsMessageResource {
       queryParams: queryParams_,
     );
     return LfA2aV1SendMessageResponse.fromJson(
+      response_ as core.Map<core.String, core.dynamic>,
+    );
+  }
+
+  /// Sends a streaming message to an agent, allowing for real-time interaction
+  /// and status updates.
+  ///
+  /// Streaming version of `SendMessage`
+  ///
+  /// [request] - The metadata request object.
+  ///
+  /// Request parameters:
+  ///
+  /// [tenant] - Optional. Opaque routing identifier. Must match the `tenant`
+  /// value from the selected `AgentInterface` in the Agent Card when that field
+  /// is set.
+  /// Value must have pattern
+  /// `^projects/\[^/\]+/locations/\[^/\]+/apps/\[^/\]+$`.
+  ///
+  /// [$fields] - Selector specifying which fields to include in a partial
+  /// response.
+  ///
+  /// Completes with a [LfA2aV1StreamResponse].
+  ///
+  /// Completes with a [commons.ApiRequestError] if the API endpoint returned an
+  /// error.
+  ///
+  /// If the used [http.Client] completes with an error when making a REST call,
+  /// this method will complete with the same error.
+  async.Future<LfA2aV1StreamResponse> stream(
+    LfA2aV1SendMessageRequest request,
+    core.String tenant, {
+    core.String? $fields,
+  }) async {
+    final body_ = convert.json.encode(request);
+    final queryParams_ = <core.String, core.List<core.String>>{
+      'fields': ?$fields == null ? null : [$fields],
+    };
+
+    final url_ = 'v1/' + core.Uri.encodeFull('$tenant') + '/message:stream';
+
+    final response_ = await _requester.request(
+      url_,
+      'POST',
+      body: body_,
+      queryParams: queryParams_,
+    );
+    return LfA2aV1StreamResponse.fromJson(
       response_ as core.Map<core.String, core.dynamic>,
     );
   }
@@ -3044,6 +3282,55 @@ class ProjectsLocationsAppsVersionsResource {
     );
   }
 
+  /// Updates the specified app version.
+  ///
+  /// [request] - The metadata request object.
+  ///
+  /// Request parameters:
+  ///
+  /// [name] - Identifier. The unique identifier of the app version. Format:
+  /// `projects/{project}/locations/{location}/apps/{app}/versions/{version}`
+  /// Value must have pattern
+  /// `^projects/\[^/\]+/locations/\[^/\]+/apps/\[^/\]+/versions/\[^/\]+$`.
+  ///
+  /// [updateMask] - Optional. The list of fields to update. If empty, fields
+  /// `display_name` and `description` will be updated.
+  ///
+  /// [$fields] - Selector specifying which fields to include in a partial
+  /// response.
+  ///
+  /// Completes with a [AppVersion].
+  ///
+  /// Completes with a [commons.ApiRequestError] if the API endpoint returned an
+  /// error.
+  ///
+  /// If the used [http.Client] completes with an error when making a REST call,
+  /// this method will complete with the same error.
+  async.Future<AppVersion> patch(
+    AppVersion request,
+    core.String name, {
+    core.String? updateMask,
+    core.String? $fields,
+  }) async {
+    final body_ = convert.json.encode(request);
+    final queryParams_ = <core.String, core.List<core.String>>{
+      'updateMask': ?updateMask == null ? null : [updateMask],
+      'fields': ?$fields == null ? null : [$fields],
+    };
+
+    final url_ = 'v1/' + core.Uri.encodeFull('$name');
+
+    final response_ = await _requester.request(
+      url_,
+      'PATCH',
+      body: body_,
+      queryParams: queryParams_,
+    );
+    return AppVersion.fromJson(
+      response_ as core.Map<core.String, core.dynamic>,
+    );
+  }
+
   /// Restores the specified app version.
   ///
   /// This will create a new app version from the current draft app and
@@ -3136,6 +3423,54 @@ class ProjectsLocationsAppsVersionsMessageResource {
       queryParams: queryParams_,
     );
     return LfA2aV1SendMessageResponse.fromJson(
+      response_ as core.Map<core.String, core.dynamic>,
+    );
+  }
+
+  /// Sends a streaming message to an agent, allowing for real-time interaction
+  /// and status updates.
+  ///
+  /// Streaming version of `SendMessage`
+  ///
+  /// [request] - The metadata request object.
+  ///
+  /// Request parameters:
+  ///
+  /// [tenant] - Optional. Opaque routing identifier. Must match the `tenant`
+  /// value from the selected `AgentInterface` in the Agent Card when that field
+  /// is set.
+  /// Value must have pattern
+  /// `^projects/\[^/\]+/locations/\[^/\]+/apps/\[^/\]+/versions/\[^/\]+$`.
+  ///
+  /// [$fields] - Selector specifying which fields to include in a partial
+  /// response.
+  ///
+  /// Completes with a [LfA2aV1StreamResponse].
+  ///
+  /// Completes with a [commons.ApiRequestError] if the API endpoint returned an
+  /// error.
+  ///
+  /// If the used [http.Client] completes with an error when making a REST call,
+  /// this method will complete with the same error.
+  async.Future<LfA2aV1StreamResponse> stream(
+    LfA2aV1SendMessageRequest request,
+    core.String tenant, {
+    core.String? $fields,
+  }) async {
+    final body_ = convert.json.encode(request);
+    final queryParams_ = <core.String, core.List<core.String>>{
+      'fields': ?$fields == null ? null : [$fields],
+    };
+
+    final url_ = 'v1/' + core.Uri.encodeFull('$tenant') + '/message:stream';
+
+    final response_ = await _requester.request(
+      url_,
+      'POST',
+      body: body_,
+      queryParams: queryParams_,
+    );
+    return LfA2aV1StreamResponse.fromJson(
       response_ as core.Map<core.String, core.dynamic>,
     );
   }
@@ -3561,6 +3896,12 @@ class Agent {
   /// `projects/{project}/locations/{location}/apps/{app}/agents/{agent}`
   core.String? name;
 
+  /// The remote [A2A](https://github.com/a2aproject/A2A) agent to be used for
+  /// the agent execution.
+  ///
+  /// Optional.
+  AgentRemoteA2aAgent? remoteA2aAgent;
+
   /// The remote
   /// [Dialogflow](https://cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents)
   /// agent to be used for the agent execution.
@@ -3620,6 +3961,7 @@ class Agent {
     this.llmAgent,
     this.modelSettings,
     this.name,
+    this.remoteA2aAgent,
     this.remoteDialogflowAgent,
     this.tools,
     this.toolsets,
@@ -3695,6 +4037,11 @@ class Agent {
               )
             : null,
         name: json_['name'] as core.String?,
+        remoteA2aAgent: json_.containsKey('remoteA2aAgent')
+            ? AgentRemoteA2aAgent.fromJson(
+                json_['remoteA2aAgent'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         remoteDialogflowAgent: json_.containsKey('remoteDialogflowAgent')
             ? AgentRemoteDialogflowAgent.fromJson(
                 json_['remoteDialogflowAgent']
@@ -3742,6 +4089,7 @@ class Agent {
     final llmAgent = this.llmAgent;
     final modelSettings = this.modelSettings;
     final name = this.name;
+    final remoteA2aAgent = this.remoteA2aAgent;
     final remoteDialogflowAgent = this.remoteDialogflowAgent;
     final tools = this.tools;
     final toolsets = this.toolsets;
@@ -3766,6 +4114,7 @@ class Agent {
       'llmAgent': ?llmAgent,
       'modelSettings': ?modelSettings,
       'name': ?name,
+      'remoteA2aAgent': ?remoteA2aAgent,
       'remoteDialogflowAgent': ?remoteDialogflowAgent,
       'tools': ?tools,
       'toolsets': ?toolsets,
@@ -3956,6 +4305,54 @@ class AgentInterface {
 /// The agent uses instructions and callbacks specified in the agent to perform
 /// the task using a large language model.
 typedef AgentLlmAgent = $Empty;
+
+/// Configuration and status for Agent Registry deployment.
+class AgentRegistryDeployment {
+  /// The resource name of the deployed Agent Registry service.
+  ///
+  /// Format: `projects/{project}/locations/{location}/services/{service}`
+  ///
+  /// Optional. Output only.
+  core.String? agentRegistryServiceName;
+
+  AgentRegistryDeployment({this.agentRegistryServiceName});
+
+  AgentRegistryDeployment.fromJson(core.Map json_)
+    : this(
+        agentRegistryServiceName:
+            json_['agentRegistryServiceName'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final agentRegistryServiceName = this.agentRegistryServiceName;
+    return {'agentRegistryServiceName': ?agentRegistryServiceName};
+  }
+}
+
+/// The agent which will transfer execution to a remote
+/// [A2A](https://github.com/a2aproject/A2A) agent.
+class AgentRemoteA2aAgent {
+  /// The A2A connection configuration.
+  ///
+  /// Required.
+  RemoteA2aConfig? a2aConfig;
+
+  AgentRemoteA2aAgent({this.a2aConfig});
+
+  AgentRemoteA2aAgent.fromJson(core.Map json_)
+    : this(
+        a2aConfig: json_.containsKey('a2aConfig')
+            ? RemoteA2aConfig.fromJson(
+                json_['a2aConfig'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final a2aConfig = this.a2aConfig;
+    return {'a2aConfig': ?a2aConfig};
+  }
+}
 
 /// The agent which will transfer execution to a remote
 /// [Dialogflow CX](https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent)
@@ -4426,6 +4823,12 @@ class App {
   /// Output only.
   core.String? createTime;
 
+  /// App-specific dashboard settings for linking and configuring Contact Center
+  /// Insights dashboards.
+  ///
+  /// Optional.
+  DashboardSettings? dashboardSettings;
+
   /// The data store settings for the app.
   ///
   /// Optional.
@@ -4589,6 +4992,7 @@ class App {
     this.audioProcessingConfig,
     this.clientCertificateSettings,
     this.createTime,
+    this.dashboardSettings,
     this.dataStoreSettings,
     this.defaultChannelProfile,
     this.deploymentCount,
@@ -4632,6 +5036,12 @@ class App {
               )
             : null,
         createTime: json_['createTime'] as core.String?,
+        dashboardSettings: json_.containsKey('dashboardSettings')
+            ? DashboardSettings.fromJson(
+                json_['dashboardSettings']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         dataStoreSettings: json_.containsKey('dataStoreSettings')
             ? DataStoreSettings.fromJson(
                 json_['dataStoreSettings']
@@ -4724,6 +5134,7 @@ class App {
     final audioProcessingConfig = this.audioProcessingConfig;
     final clientCertificateSettings = this.clientCertificateSettings;
     final createTime = this.createTime;
+    final dashboardSettings = this.dashboardSettings;
     final dataStoreSettings = this.dataStoreSettings;
     final defaultChannelProfile = this.defaultChannelProfile;
     final deploymentCount = this.deploymentCount;
@@ -4753,6 +5164,7 @@ class App {
       'audioProcessingConfig': ?audioProcessingConfig,
       'clientCertificateSettings': ?clientCertificateSettings,
       'createTime': ?createTime,
+      'dashboardSettings': ?dashboardSettings,
       'dataStoreSettings': ?dataStoreSettings,
       'defaultChannelProfile': ?defaultChannelProfile,
       'deploymentCount': ?deploymentCount,
@@ -4966,6 +5378,11 @@ class AppVersion {
   /// Output only.
   AppSnapshot? snapshot;
 
+  /// Timestamp when the app version was last updated.
+  ///
+  /// Output only.
+  core.String? updateTime;
+
   AppVersion({
     this.createTime,
     this.creator,
@@ -4974,6 +5391,7 @@ class AppVersion {
     this.etag,
     this.name,
     this.snapshot,
+    this.updateTime,
   });
 
   AppVersion.fromJson(core.Map json_)
@@ -4989,6 +5407,7 @@ class AppVersion {
                 json_['snapshot'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        updateTime: json_['updateTime'] as core.String?,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
@@ -4999,6 +5418,7 @@ class AppVersion {
     final etag = this.etag;
     final name = this.name;
     final snapshot = this.snapshot;
+    final updateTime = this.updateTime;
     return {
       'createTime': ?createTime,
       'creator': ?creator,
@@ -5007,7 +5427,345 @@ class AppVersion {
       'etag': ?etag,
       'name': ?name,
       'snapshot': ?snapshot,
+      'updateTime': ?updateTime,
     };
+  }
+}
+
+/// A streamed fragment of a document artifact (e.g. a markdown TDD) that the
+/// assistant is generating.
+///
+/// Content deltas stream while the document is being written so clients can
+/// render a live preview; the FINALIZED chunk carries the GCS URI once the file
+/// has been persisted.
+class ArtifactChunk {
+  /// Identifier of the artifact, stable across all chunks of one artifact
+  /// within the stream.
+  core.String? artifactId;
+
+  /// Incremental artifact content.
+  ///
+  /// Set on DELTA chunks.
+  core.String? contentDelta;
+
+  /// The file name shown to the user, e.g. "hotel_booking_tdd.md".
+  ///
+  /// Set on STARTED (and repeated on FINALIZED).
+  core.String? displayName;
+
+  /// The GCS object the artifact was persisted to.
+  ///
+  /// Set on FINALIZED chunks.
+  core.String? gcsUri;
+
+  /// The IANA media type of the artifact content, e.g. "text/markdown".
+  core.String? mimeType;
+
+  /// Lifecycle position of this chunk.
+  /// Possible string values are:
+  /// - "STATE_UNSPECIFIED" : Unused default.
+  /// - "STARTED" : The assistant started generating the artifact.
+  /// - "DELTA" : A content increment; content_delta is set.
+  /// - "FINALIZED" : The artifact was persisted; gcs_uri is set.
+  /// - "FAILED" : Generation or persistence failed; the artifact was not saved.
+  /// - "CLOSED" : The document finished streaming: its content was fully
+  /// delivered via content_delta chunks. Persistence may still follow; a
+  /// FINALIZED chunk with a gcs_uri is sent if and when the artifact is saved.
+  core.String? state;
+
+  ArtifactChunk({
+    this.artifactId,
+    this.contentDelta,
+    this.displayName,
+    this.gcsUri,
+    this.mimeType,
+    this.state,
+  });
+
+  ArtifactChunk.fromJson(core.Map json_)
+    : this(
+        artifactId: json_['artifactId'] as core.String?,
+        contentDelta: json_['contentDelta'] as core.String?,
+        displayName: json_['displayName'] as core.String?,
+        gcsUri: json_['gcsUri'] as core.String?,
+        mimeType: json_['mimeType'] as core.String?,
+        state: json_['state'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final artifactId = this.artifactId;
+    final contentDelta = this.contentDelta;
+    final displayName = this.displayName;
+    final gcsUri = this.gcsUri;
+    final mimeType = this.mimeType;
+    final state = this.state;
+    return {
+      'artifactId': ?artifactId,
+      'contentDelta': ?contentDelta,
+      'displayName': ?displayName,
+      'gcsUri': ?gcsUri,
+      'mimeType': ?mimeType,
+      'state': ?state,
+    };
+  }
+}
+
+/// A blocking question or confirmation the assistant needs answered before an
+/// agent action can proceed.
+///
+/// The requesting agent is paused and resumes only when the answer arrives on a
+/// later StreamChatAiAssistantRequest.confirmation_response.
+class AssistantConfirmationRequest {
+  /// Display label of the agent that raised the confirmation (e.g. `"Contract
+  /// Architect"`), for the card header.
+  core.String? agentName;
+
+  /// Identifier correlating this request with its response.
+  ///
+  /// Opaque to clients; must be echoed verbatim on the answering request.
+  core.String? confirmationId;
+
+  /// Context describing what is being confirmed (e.g. the action the agent
+  /// wants to take, or the question it needs answered).
+  ///
+  /// Rendered as plain text, not Markdown.
+  core.String? context;
+
+  /// Time after which this confirmation can no longer be answered.
+  ///
+  /// An expired card renders as inactive, and the server declines the
+  /// confirmation on the next turn so the paused agent does not wait
+  /// indefinitely.
+  core.String? expireTime;
+
+  /// Label for the declining action of a binary confirmation (e.g. "Not yet").
+  ///
+  /// Unset when `questions` is populated.
+  core.String? negativeLabel;
+
+  /// Label for the approving action of a binary confirmation (e.g. "Publish").
+  ///
+  /// Unset when `questions` is populated.
+  core.String? positiveLabel;
+
+  /// Multi-choice form of the confirmation.
+  ///
+  /// When populated, the card renders a selectable option list and the chosen
+  /// option's submit_text (or free-form user text) is returned as
+  /// AssistantConfirmationResponse.answer_text.
+  core.List<OptionQuestionsChunkQuestion>? questions;
+
+  /// Name of the tool call the agent paused on (e.g. "update_app"), for the
+  /// card header.
+  ///
+  /// Unset for pure questions.
+  core.String? tool;
+
+  AssistantConfirmationRequest({
+    this.agentName,
+    this.confirmationId,
+    this.context,
+    this.expireTime,
+    this.negativeLabel,
+    this.positiveLabel,
+    this.questions,
+    this.tool,
+  });
+
+  AssistantConfirmationRequest.fromJson(core.Map json_)
+    : this(
+        agentName: json_['agentName'] as core.String?,
+        confirmationId: json_['confirmationId'] as core.String?,
+        context: json_['context'] as core.String?,
+        expireTime: json_['expireTime'] as core.String?,
+        negativeLabel: json_['negativeLabel'] as core.String?,
+        positiveLabel: json_['positiveLabel'] as core.String?,
+        questions: (json_['questions'] as core.List?)
+            ?.map(
+              (value) => OptionQuestionsChunkQuestion.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+        tool: json_['tool'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final agentName = this.agentName;
+    final confirmationId = this.confirmationId;
+    final context = this.context;
+    final expireTime = this.expireTime;
+    final negativeLabel = this.negativeLabel;
+    final positiveLabel = this.positiveLabel;
+    final questions = this.questions;
+    final tool = this.tool;
+    return {
+      'agentName': ?agentName,
+      'confirmationId': ?confirmationId,
+      'context': ?context,
+      'expireTime': ?expireTime,
+      'negativeLabel': ?negativeLabel,
+      'positiveLabel': ?positiveLabel,
+      'questions': ?questions,
+      'tool': ?tool,
+    };
+  }
+}
+
+/// The user's answer to an AssistantConfirmationRequest, sent on the next
+/// SessionService.StreamChatAiAssistant call to resume the paused agent.
+class AssistantConfirmationResponse {
+  /// The chosen option's submit_text, or free-form user text.
+  ///
+  /// The paused action is cancelled and the text is handed to the agent to act
+  /// on.
+  core.String? answerText;
+
+  /// The AssistantConfirmationRequest.confirmation_id being answered.
+  core.String? confirmationId;
+
+  /// Binary answer: true approves the paused action, false declines it.
+  core.bool? confirmed;
+
+  AssistantConfirmationResponse({
+    this.answerText,
+    this.confirmationId,
+    this.confirmed,
+  });
+
+  AssistantConfirmationResponse.fromJson(core.Map json_)
+    : this(
+        answerText: json_['answerText'] as core.String?,
+        confirmationId: json_['confirmationId'] as core.String?,
+        confirmed: json_['confirmed'] as core.bool?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final answerText = this.answerText;
+    final confirmationId = this.confirmationId;
+    final confirmed = this.confirmed;
+    return {
+      'answerText': ?answerText,
+      'confirmationId': ?confirmationId,
+      'confirmed': ?confirmed,
+    };
+  }
+}
+
+/// A single personalized onboarding suggestion chip for Arc's zero state.
+class AssistantSuggestion {
+  /// Rule-table candidate type in kebab-case (e.g. "resume-pending-review"),
+  /// for metrics.
+  core.String? candidateType;
+
+  /// Icon hint for the chip.
+  /// Possible string values are:
+  /// - "ICON_UNSPECIFIED" : Unspecified icon.
+  /// - "RESUME" : Resume a previous session.
+  /// - "BUILD" : Build something new.
+  /// - "EVALUATE" : Evaluation-related suggestion.
+  /// - "DEPLOY" : Deployment-related suggestion.
+  /// - "EXPLORE" : Exploration / discovery suggestion.
+  /// - "FIX" : Fix an error or failing state.
+  core.String? icon;
+
+  /// Chip label shown to the user (at most 60 characters).
+  core.String? label;
+
+  /// Open an existing assistant session.
+  AssistantSuggestionLoadSession? loadSession;
+
+  /// Optional short explanation of why this suggestion is shown (tooltip /
+  /// rationale popover).
+  core.String? rationale;
+
+  /// Prefill the composer with this text; the user reviews and sends.
+  core.String? seedPrompt;
+
+  /// Prefill the composer with this text and submit immediately.
+  ///
+  /// Only used for quick-reply chips inside an active onboarding conversation.
+  core.String? sendMessage;
+
+  /// How this suggestion was produced.
+  /// Possible string values are:
+  /// - "SOURCE_UNSPECIFIED" : Unspecified source.
+  /// - "RULE" : Deterministic rule-table candidate with template phrasing.
+  /// - "LLM_RANKED" : Rule-table candidate re-ranked and phrased by the LLM
+  /// phrasing step.
+  core.String? source;
+
+  /// Stable identifier for this suggestion, round-tripped by clients in
+  /// interaction logging.
+  core.String? suggestionId;
+
+  AssistantSuggestion({
+    this.candidateType,
+    this.icon,
+    this.label,
+    this.loadSession,
+    this.rationale,
+    this.seedPrompt,
+    this.sendMessage,
+    this.source,
+    this.suggestionId,
+  });
+
+  AssistantSuggestion.fromJson(core.Map json_)
+    : this(
+        candidateType: json_['candidateType'] as core.String?,
+        icon: json_['icon'] as core.String?,
+        label: json_['label'] as core.String?,
+        loadSession: json_.containsKey('loadSession')
+            ? AssistantSuggestionLoadSession.fromJson(
+                json_['loadSession'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        rationale: json_['rationale'] as core.String?,
+        seedPrompt: json_['seedPrompt'] as core.String?,
+        sendMessage: json_['sendMessage'] as core.String?,
+        source: json_['source'] as core.String?,
+        suggestionId: json_['suggestionId'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final candidateType = this.candidateType;
+    final icon = this.icon;
+    final label = this.label;
+    final loadSession = this.loadSession;
+    final rationale = this.rationale;
+    final seedPrompt = this.seedPrompt;
+    final sendMessage = this.sendMessage;
+    final source = this.source;
+    final suggestionId = this.suggestionId;
+    return {
+      'candidateType': ?candidateType,
+      'icon': ?icon,
+      'label': ?label,
+      'loadSession': ?loadSession,
+      'rationale': ?rationale,
+      'seedPrompt': ?seedPrompt,
+      'sendMessage': ?sendMessage,
+      'source': ?source,
+      'suggestionId': ?suggestionId,
+    };
+  }
+}
+
+/// Parameters for the load_session action.
+class AssistantSuggestionLoadSession {
+  /// Identifier of the assistant session to open (the final segment of the
+  /// AssistantSession resource name).
+  core.String? assistantSessionId;
+
+  AssistantSuggestionLoadSession({this.assistantSessionId});
+
+  AssistantSuggestionLoadSession.fromJson(core.Map json_)
+    : this(assistantSessionId: json_['assistantSessionId'] as core.String?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final assistantSessionId = this.assistantSessionId;
+    return {'assistantSessionId': ?assistantSessionId};
   }
 }
 
@@ -5024,6 +5782,11 @@ class AudioProcessingConfig {
   ///
   /// Optional.
   BargeInConfig? bargeInConfig;
+
+  /// Configures custom voice samples for voice cloning.
+  ///
+  /// Optional.
+  core.List<CustomVoiceSample>? customVoiceSamples;
 
   /// The duration of user inactivity (no speech or interaction) before the
   /// agent prompts the user for reengagement.
@@ -5048,6 +5811,7 @@ class AudioProcessingConfig {
   AudioProcessingConfig({
     this.ambientSoundConfig,
     this.bargeInConfig,
+    this.customVoiceSamples,
     this.inactivityTimeout,
     this.synthesizeSpeechConfigs,
   });
@@ -5065,6 +5829,13 @@ class AudioProcessingConfig {
                 json_['bargeInConfig'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        customVoiceSamples: (json_['customVoiceSamples'] as core.List?)
+            ?.map(
+              (value) => CustomVoiceSample.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
         inactivityTimeout: json_['inactivityTimeout'] as core.String?,
         synthesizeSpeechConfigs:
             (json_['synthesizeSpeechConfigs']
@@ -5082,11 +5853,13 @@ class AudioProcessingConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final ambientSoundConfig = this.ambientSoundConfig;
     final bargeInConfig = this.bargeInConfig;
+    final customVoiceSamples = this.customVoiceSamples;
     final inactivityTimeout = this.inactivityTimeout;
     final synthesizeSpeechConfigs = this.synthesizeSpeechConfigs;
     return {
       'ambientSoundConfig': ?ambientSoundConfig,
       'bargeInConfig': ?bargeInConfig,
+      'customVoiceSamples': ?customVoiceSamples,
       'inactivityTimeout': ?inactivityTimeout,
       'synthesizeSpeechConfigs': ?synthesizeSpeechConfigs,
     };
@@ -5316,6 +6089,43 @@ class Callback {
       'proactiveExecutionEnabled': ?proactiveExecutionEnabled,
       'pythonCode': ?pythonCode,
     };
+  }
+}
+
+/// Request to cancel an assistant session's in-flight turn.
+class CancelAssistantTurnRequest {
+  /// The turn to cancel; empty cancels whichever turn is running.
+  ///
+  /// A cancel naming a turn that is no longer the running one is a no-op.
+  ///
+  /// Optional.
+  core.String? turnId;
+
+  CancelAssistantTurnRequest({this.turnId});
+
+  CancelAssistantTurnRequest.fromJson(core.Map json_)
+    : this(turnId: json_['turnId'] as core.String?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final turnId = this.turnId;
+    return {'turnId': ?turnId};
+  }
+}
+
+/// Response for CancelAssistantTurn.
+class CancelAssistantTurnResponse {
+  /// Whether an in-flight turn was found and asked to stop (directly on this
+  /// task, or through an epoch preemption for a turn hosted elsewhere).
+  core.bool? cancelled;
+
+  CancelAssistantTurnResponse({this.cancelled});
+
+  CancelAssistantTurnResponse.fromJson(core.Map json_)
+    : this(cancelled: json_['cancelled'] as core.bool?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final cancelled = this.cancelled;
+    return {'cancelled': ?cancelled};
   }
 }
 
@@ -6016,7 +6826,12 @@ class Citations {
   /// List of cited pieces of information.
   core.List<CitationsCitedChunk>? citedChunks;
 
-  Citations({this.citedChunks});
+  /// List of inline citations in the agent response.
+  ///
+  /// Optional.
+  core.List<CitationsInlineCitation>? inlineCitations;
+
+  Citations({this.citedChunks, this.inlineCitations});
 
   Citations.fromJson(core.Map json_)
     : this(
@@ -6027,11 +6842,19 @@ class Citations {
               ),
             )
             .toList(),
+        inlineCitations: (json_['inlineCitations'] as core.List?)
+            ?.map(
+              (value) => CitationsInlineCitation.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
       );
 
   core.Map<core.String, core.dynamic> toJson() {
     final citedChunks = this.citedChunks;
-    return {'citedChunks': ?citedChunks};
+    final inlineCitations = this.inlineCitations;
+    return {'citedChunks': ?citedChunks, 'inlineCitations': ?inlineCitations};
   }
 }
 
@@ -6074,6 +6897,46 @@ class CitationsCitedChunk {
       'text': ?text,
       'title': ?title,
       'uri': ?uri,
+    };
+  }
+}
+
+/// An inline citation in the response text.
+class CitationsInlineCitation {
+  /// The indices of the cited chunks that back this text segment.
+  ///
+  /// Indices refer to the elements in `cited_chunks`.
+  core.List<core.int>? citedChunkIndices;
+
+  /// The ending index (in bytes) of the text segment in the agent response.
+  core.int? endIndex;
+
+  /// The starting index (in bytes) of the text segment in the agent response.
+  core.int? startIndex;
+
+  CitationsInlineCitation({
+    this.citedChunkIndices,
+    this.endIndex,
+    this.startIndex,
+  });
+
+  CitationsInlineCitation.fromJson(core.Map json_)
+    : this(
+        citedChunkIndices: (json_['citedChunkIndices'] as core.List?)
+            ?.map((value) => value as core.int)
+            .toList(),
+        endIndex: json_['endIndex'] as core.int?,
+        startIndex: json_['startIndex'] as core.int?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final citedChunkIndices = this.citedChunkIndices;
+    final endIndex = this.endIndex;
+    final startIndex = this.startIndex;
+    return {
+      'citedChunkIndices': ?citedChunkIndices,
+      'endIndex': ?endIndex,
+      'startIndex': ?startIndex,
     };
   }
 }
@@ -6593,31 +7456,10 @@ class ConversationTurn {
   /// Optional.
   core.List<Message>? messages;
 
-  /// The full dynamically resolved developer instruction generated from
-  /// templates.
-  ///
-  /// This field is only populated on-demand when requested during history
-  /// retrieval. It is not persisted.
-  ///
-  /// Output only.
-  core.String? resolvedDeveloperInstruction;
-
   /// The root span of the action processing.
   ///
   /// Optional.
   Span? rootSpan;
-
-  /// Variables or configurations referenced by the template engine during
-  /// dynamic prompt generation.
-  ///
-  /// This allows reconstructing the exact prompt sent to the model for this
-  /// turn.
-  ///
-  /// Optional.
-  ///
-  /// The values for Object must be JSON objects. It can consist of `num`,
-  /// `String`, `bool` and `null` as well as `Map` and `List` values.
-  core.Map<core.String, core.Object?>? templateAttributes;
 
   /// The intended ground-truth text from the Simulated Caller (Polysynth).
   ///
@@ -6626,13 +7468,7 @@ class ConversationTurn {
   /// Optional.
   core.String? userIntendedText;
 
-  ConversationTurn({
-    this.messages,
-    this.resolvedDeveloperInstruction,
-    this.rootSpan,
-    this.templateAttributes,
-    this.userIntendedText,
-  });
+  ConversationTurn({this.messages, this.rootSpan, this.userIntendedText});
 
   ConversationTurn.fromJson(core.Map json_)
     : this(
@@ -6643,32 +7479,194 @@ class ConversationTurn {
               ),
             )
             .toList(),
-        resolvedDeveloperInstruction:
-            json_['resolvedDeveloperInstruction'] as core.String?,
         rootSpan: json_.containsKey('rootSpan')
             ? Span.fromJson(
                 json_['rootSpan'] as core.Map<core.String, core.dynamic>,
               )
-            : null,
-        templateAttributes: json_.containsKey('templateAttributes')
-            ? json_['templateAttributes'] as core.Map<core.String, core.dynamic>
             : null,
         userIntendedText: json_['userIntendedText'] as core.String?,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
     final messages = this.messages;
-    final resolvedDeveloperInstruction = this.resolvedDeveloperInstruction;
     final rootSpan = this.rootSpan;
-    final templateAttributes = this.templateAttributes;
     final userIntendedText = this.userIntendedText;
     return {
       'messages': ?messages,
-      'resolvedDeveloperInstruction': ?resolvedDeveloperInstruction,
       'rootSpan': ?rootSpan,
-      'templateAttributes': ?templateAttributes,
       'userIntendedText': ?userIntendedText,
     };
+  }
+}
+
+/// Configuration for a custom voice sample used for voice cloning.
+class CustomVoiceSample {
+  /// Consent audio for voice cloning.
+  ///
+  /// Optional.
+  core.String? consentAudioGcsUri;
+
+  /// The user-defined name for the custom voice sample.
+  ///
+  /// Optional.
+  core.String? name;
+
+  /// Synthesized preview audio for custom voice, formatted as canonical WAV
+  /// (LINEAR16, 24kHz, 16-bit, mono).
+  ///
+  /// Output only.
+  core.String? previewAudioContent;
+  core.List<core.int> get previewAudioContentAsBytes =>
+      convert.base64.decode(previewAudioContent!);
+
+  set previewAudioContentAsBytes(core.List<core.int> bytes_) {
+    previewAudioContent = convert.base64
+        .encode(bytes_)
+        .replaceAll('/', '_')
+        .replaceAll('+', '-');
+  }
+
+  /// Text for synthesizing preview audio for custom voice.
+  ///
+  /// Optional.
+  core.String? previewText;
+
+  /// Natural language instructions for voice style, tone, pacing, or
+  /// pronunciation.
+  ///
+  /// Optional.
+  core.String? voiceInstruction;
+
+  /// Instruction mode for the voice sample.
+  ///
+  /// If unspecified, defaults to NO_INSTRUCTION.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "VOICE_INSTRUCTION_MODE_UNSPECIFIED" : Unspecified instruction mode.
+  /// Defaults to NO_INSTRUCTION.
+  /// - "NO_INSTRUCTION" : No voice instruction will be used.
+  /// - "GENERATE_INSTRUCTION" : Voice instruction will be automatically
+  /// generated by AI from the audio sample.
+  /// - "CUSTOM_INSTRUCTION" : Custom voice instruction provided by the user.
+  core.String? voiceInstructionMode;
+
+  /// The Cloud Storage URI to the audio sample for voice cloning.
+  ///
+  /// The audio sample should be a mono-channel, 24kHz WAV file.
+  ///
+  /// Optional.
+  core.String? voiceSampleGcsUri;
+
+  /// Warning messages encountered during voice clone processing (e.g. low audio
+  /// level).
+  ///
+  /// Output only.
+  core.List<CustomVoiceSampleWarning>? warnings;
+
+  CustomVoiceSample({
+    this.consentAudioGcsUri,
+    this.name,
+    this.previewAudioContent,
+    this.previewText,
+    this.voiceInstruction,
+    this.voiceInstructionMode,
+    this.voiceSampleGcsUri,
+    this.warnings,
+  });
+
+  CustomVoiceSample.fromJson(core.Map json_)
+    : this(
+        consentAudioGcsUri: json_['consentAudioGcsUri'] as core.String?,
+        name: json_['name'] as core.String?,
+        previewAudioContent: json_['previewAudioContent'] as core.String?,
+        previewText: json_['previewText'] as core.String?,
+        voiceInstruction: json_['voiceInstruction'] as core.String?,
+        voiceInstructionMode: json_['voiceInstructionMode'] as core.String?,
+        voiceSampleGcsUri: json_['voiceSampleGcsUri'] as core.String?,
+        warnings: (json_['warnings'] as core.List?)
+            ?.map(
+              (value) => CustomVoiceSampleWarning.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final consentAudioGcsUri = this.consentAudioGcsUri;
+    final name = this.name;
+    final previewAudioContent = this.previewAudioContent;
+    final previewText = this.previewText;
+    final voiceInstruction = this.voiceInstruction;
+    final voiceInstructionMode = this.voiceInstructionMode;
+    final voiceSampleGcsUri = this.voiceSampleGcsUri;
+    final warnings = this.warnings;
+    return {
+      'consentAudioGcsUri': ?consentAudioGcsUri,
+      'name': ?name,
+      'previewAudioContent': ?previewAudioContent,
+      'previewText': ?previewText,
+      'voiceInstruction': ?voiceInstruction,
+      'voiceInstructionMode': ?voiceInstructionMode,
+      'voiceSampleGcsUri': ?voiceSampleGcsUri,
+      'warnings': ?warnings,
+    };
+  }
+}
+
+/// A warning message encountered during voice sample processing.
+class CustomVoiceSampleWarning {
+  /// A human-readable description of the warning.
+  ///
+  /// Output only.
+  core.String? message;
+
+  /// The type of the warning.
+  ///
+  /// Output only.
+  /// Possible string values are:
+  /// - "WARNING_TYPE_UNSPECIFIED" : Unspecified warning type.
+  /// - "LOW_AUDIO_LEVEL" : The audio level of the voice sample is too low (e.g.
+  /// low RMS amplitude).
+  core.String? type;
+
+  CustomVoiceSampleWarning({this.message, this.type});
+
+  CustomVoiceSampleWarning.fromJson(core.Map json_)
+    : this(
+        message: json_['message'] as core.String?,
+        type: json_['type'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final message = this.message;
+    final type = this.type;
+    return {'message': ?message, 'type': ?type};
+  }
+}
+
+/// Settings for dashboards associated with the app, that show up in the
+/// Monitoring view.
+class DashboardSettings {
+  /// The resource name of the default Contact Center Insights dashboard
+  /// associated with the app.
+  ///
+  /// This is the dashboard that will be displayed when users navigate to the
+  /// Monitoring view for the app. Format:
+  /// `projects/{project}/locations/{location}/dashboards/{dashboard}`
+  ///
+  /// Optional.
+  core.String? defaultDashboard;
+
+  DashboardSettings({this.defaultDashboard});
+
+  DashboardSettings.fromJson(core.Map json_)
+    : this(defaultDashboard: json_['defaultDashboard'] as core.String?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final defaultDashboard = this.defaultDashboard;
+    return {'defaultDashboard': ?defaultDashboard};
   }
 }
 
@@ -7487,14 +8485,25 @@ class DataStoreToolSnippetsConfig {
   /// Optional.
   core.bool? enableSnippets;
 
-  DataStoreToolSnippetsConfig({this.enableSnippets});
+  /// Number of snippets to return per query.
+  ///
+  /// If unset, returns all snippets from the service by default.
+  ///
+  /// Optional.
+  core.int? maxSnippets;
+
+  DataStoreToolSnippetsConfig({this.enableSnippets, this.maxSnippets});
 
   DataStoreToolSnippetsConfig.fromJson(core.Map json_)
-    : this(enableSnippets: json_['enableSnippets'] as core.bool?);
+    : this(
+        enableSnippets: json_['enableSnippets'] as core.bool?,
+        maxSnippets: json_['maxSnippets'] as core.int?,
+      );
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableSnippets = this.enableSnippets;
-    return {'enableSnippets': ?enableSnippets};
+    final maxSnippets = this.maxSnippets;
+    return {'enableSnippets': ?enableSnippets, 'maxSnippets': ?maxSnippets};
   }
 }
 
@@ -7550,6 +8559,13 @@ class DataStoreToolSummarizationConfig {
 ///
 /// It is used to deploy an app version with a specific channel profile.
 class Deployment {
+  /// Configuration for deploying this deployment to Agent Registry.
+  ///
+  /// If present, this deployment will be published to Agent Registry.
+  ///
+  /// Optional.
+  AgentRegistryDeployment? agentRegistryDeployment;
+
   /// The resource name of the app version to deploy.
   ///
   /// Format:
@@ -7638,6 +8654,7 @@ class Deployment {
   WhatsAppCredentials? whatsappCredentials;
 
   Deployment({
+    this.agentRegistryDeployment,
     this.appVersion,
     this.channelProfile,
     this.createTime,
@@ -7654,6 +8671,12 @@ class Deployment {
 
   Deployment.fromJson(core.Map json_)
     : this(
+        agentRegistryDeployment: json_.containsKey('agentRegistryDeployment')
+            ? AgentRegistryDeployment.fromJson(
+                json_['agentRegistryDeployment']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         appVersion: json_['appVersion'] as core.String?,
         channelProfile: json_.containsKey('channelProfile')
             ? ChannelProfile.fromJson(
@@ -7692,6 +8715,7 @@ class Deployment {
       );
 
   core.Map<core.String, core.dynamic> toJson() {
+    final agentRegistryDeployment = this.agentRegistryDeployment;
     final appVersion = this.appVersion;
     final channelProfile = this.channelProfile;
     final createTime = this.createTime;
@@ -7705,6 +8729,7 @@ class Deployment {
     final updateTime = this.updateTime;
     final whatsappCredentials = this.whatsappCredentials;
     return {
+      'agentRegistryDeployment': ?agentRegistryDeployment,
       'appVersion': ?appVersion,
       'channelProfile': ?channelProfile,
       'createTime': ?createTime,
@@ -8241,13 +9266,28 @@ class Event {
   /// Required.
   core.String? event;
 
-  Event({this.event});
+  /// Additional variables associated with the event.
+  ///
+  /// Optional.
+  ///
+  /// The values for Object must be JSON objects. It can consist of `num`,
+  /// `String`, `bool` and `null` as well as `Map` and `List` values.
+  core.Map<core.String, core.Object?>? variables;
 
-  Event.fromJson(core.Map json_) : this(event: json_['event'] as core.String?);
+  Event({this.event, this.variables});
+
+  Event.fromJson(core.Map json_)
+    : this(
+        event: json_['event'] as core.String?,
+        variables: json_.containsKey('variables')
+            ? json_['variables'] as core.Map<core.String, core.dynamic>
+            : null,
+      );
 
   core.Map<core.String, core.dynamic> toJson() {
     final event = this.event;
-    return {'event': ?event};
+    final variables = this.variables;
+    return {'event': ?event, 'variables': ?variables};
   }
 }
 
@@ -8864,6 +9904,77 @@ class GenerateChatTokenResponse {
   }
 }
 
+/// Request message for SessionService.GenerateOnboardingSuggestions.
+class GenerateOnboardingSuggestionsRequest {
+  /// Maximum number of suggestions to return.
+  ///
+  /// Defaults to 4 when unset.
+  ///
+  /// Optional.
+  core.int? maxSuggestions;
+
+  GenerateOnboardingSuggestionsRequest({this.maxSuggestions});
+
+  GenerateOnboardingSuggestionsRequest.fromJson(core.Map json_)
+    : this(maxSuggestions: json_['maxSuggestions'] as core.int?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final maxSuggestions = this.maxSuggestions;
+    return {'maxSuggestions': ?maxSuggestions};
+  }
+}
+
+/// Response message for SessionService.GenerateOnboardingSuggestions.
+class GenerateOnboardingSuggestionsResponse {
+  /// Opaque token capturing the onboarding snapshot used to generate these
+  /// suggestions.
+  ///
+  /// Clients echo it on the first StreamChatAiAssistantRequest so the server
+  /// can reuse the snapshot.
+  core.String? contextToken;
+
+  /// Personalized suggestions, ranked most relevant first.
+  core.List<AssistantSuggestion>? suggestions;
+
+  /// Classification of the requesting user's history.
+  /// Possible string values are:
+  /// - "USER_PROFILE_UNSPECIFIED" : Unspecified profile.
+  /// - "NEW" : No assistant sessions containing messages.
+  /// - "EXPLORING" : One or two assistant sessions containing messages.
+  /// - "RETURNING" : More than two assistant sessions containing messages.
+  core.String? userProfile;
+
+  GenerateOnboardingSuggestionsResponse({
+    this.contextToken,
+    this.suggestions,
+    this.userProfile,
+  });
+
+  GenerateOnboardingSuggestionsResponse.fromJson(core.Map json_)
+    : this(
+        contextToken: json_['contextToken'] as core.String?,
+        suggestions: (json_['suggestions'] as core.List?)
+            ?.map(
+              (value) => AssistantSuggestion.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+        userProfile: json_['userProfile'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final contextToken = this.contextToken;
+    final suggestions = this.suggestions;
+    final userProfile = this.userProfile;
+    return {
+      'contextToken': ?contextToken,
+      'suggestions': ?suggestions,
+      'userProfile': ?userProfile,
+    };
+  }
+}
+
 /// Search suggestions from Google Search Tool.
 class GoogleSearchSuggestions {
   /// Compliant HTML and CSS styling for search suggestions.
@@ -9095,6 +10206,11 @@ class Guardrail {
   /// `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}`
   core.String? name;
 
+  /// Guardrail that runs supervisor intervention.
+  ///
+  /// Optional.
+  GuardrailSupervisor? supervisor;
+
   /// Timestamp when the guardrail was last updated.
   ///
   /// Output only.
@@ -9113,6 +10229,7 @@ class Guardrail {
     this.llmPromptSecurity,
     this.modelSafety,
     this.name,
+    this.supervisor,
     this.updateTime,
   });
 
@@ -9155,6 +10272,11 @@ class Guardrail {
               )
             : null,
         name: json_['name'] as core.String?,
+        supervisor: json_.containsKey('supervisor')
+            ? GuardrailSupervisor.fromJson(
+                json_['supervisor'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         updateTime: json_['updateTime'] as core.String?,
       );
 
@@ -9171,6 +10293,7 @@ class Guardrail {
     final llmPromptSecurity = this.llmPromptSecurity;
     final modelSafety = this.modelSafety;
     final name = this.name;
+    final supervisor = this.supervisor;
     final updateTime = this.updateTime;
     return {
       'action': ?action,
@@ -9185,6 +10308,7 @@ class Guardrail {
       'llmPromptSecurity': ?llmPromptSecurity,
       'modelSafety': ?modelSafety,
       'name': ?name,
+      'supervisor': ?supervisor,
       'updateTime': ?updateTime,
     };
   }
@@ -9322,7 +10446,21 @@ class GuardrailContentFilter {
   /// in the text is surrounded by word delimiters. Banned phrases can also
   /// contain word delimiters.
   /// - "REGEXP_MATCH" : Content is matched using regular expression syntax.
+  /// - "SENSITIVE_WORDS" : Content is matched against a system-managed list of
+  /// sensitive words and phrases. Attaching a guardrail with this match type to
+  /// an app or agent replaces the default sensitive words filter for the
+  /// affected agents; disable the guardrail to opt out of the default filter.
   core.String? matchType;
+
+  /// Entries of the sensitive words list that this guardrail allows.
+  ///
+  /// Only valid when match_type is SENSITIVE_WORDS. Each value must equal a
+  /// list entry (case-insensitive, surrounding whitespace ignored); other
+  /// values have no effect. Applies to this guardrail only. At most 1000
+  /// entries of up to 256 characters each.
+  ///
+  /// Optional.
+  core.List<core.String>? sensitiveWordsExemptions;
 
   GuardrailContentFilter({
     this.bannedContents,
@@ -9330,6 +10468,7 @@ class GuardrailContentFilter {
     this.bannedContentsInUserInput,
     this.disregardDiacritics,
     this.matchType,
+    this.sensitiveWordsExemptions,
   });
 
   GuardrailContentFilter.fromJson(core.Map json_)
@@ -9347,6 +10486,10 @@ class GuardrailContentFilter {
                 .toList(),
         disregardDiacritics: json_['disregardDiacritics'] as core.bool?,
         matchType: json_['matchType'] as core.String?,
+        sensitiveWordsExemptions:
+            (json_['sensitiveWordsExemptions'] as core.List?)
+                ?.map((value) => value as core.String)
+                .toList(),
       );
 
   core.Map<core.String, core.dynamic> toJson() {
@@ -9355,12 +10498,14 @@ class GuardrailContentFilter {
     final bannedContentsInUserInput = this.bannedContentsInUserInput;
     final disregardDiacritics = this.disregardDiacritics;
     final matchType = this.matchType;
+    final sensitiveWordsExemptions = this.sensitiveWordsExemptions;
     return {
       'bannedContents': ?bannedContents,
       'bannedContentsInAgentResponse': ?bannedContentsInAgentResponse,
       'bannedContentsInUserInput': ?bannedContentsInUserInput,
       'disregardDiacritics': ?disregardDiacritics,
       'matchType': ?matchType,
+      'sensitiveWordsExemptions': ?sensitiveWordsExemptions,
     };
   }
 }
@@ -9414,6 +10559,10 @@ class GuardrailLlmPolicy {
   core.String? policyScope;
 
   /// Policy prompt.
+  ///
+  /// Supports session variable placeholders (`{var}`) as well as
+  /// `{agent_system_instruction}` to inject the agent's resolved system
+  /// instructions.
   ///
   /// Required.
   core.String? prompt;
@@ -9585,6 +10734,8 @@ class GuardrailModelSafetySafetySetting {
   /// - "HARM_CATEGORY_HARASSMENT" : The harm category is harassment.
   /// - "HARM_CATEGORY_SEXUALLY_EXPLICIT" : The harm category is sexually
   /// explicit content.
+  /// - "HARM_CATEGORY_PROFANITY" : The harm category is profanity.
+  /// - "HARM_CATEGORY_TOXIC" : The harm category is toxic.
   core.String? category;
 
   /// The harm block threshold.
@@ -9611,6 +10762,50 @@ class GuardrailModelSafetySafetySetting {
     final category = this.category;
     final threshold = this.threshold;
     return {'category': ?category, 'threshold': ?threshold};
+  }
+}
+
+/// Guardrail that runs supervisor intervention.
+class GuardrailSupervisor {
+  /// The detection mode of the supervisor.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "DETECTION_MODE_UNSPECIFIED" : Detection mode is unspecified. Default to
+  /// NON_BLOCKING.
+  /// - "NON_BLOCKING" : Non blocking detection mode. Response is not blocked
+  /// when the supervisor detection is ongoing.
+  /// - "BLOCKING" : Blocking detection mode. Response is blocked when the
+  /// supervisor detection is ongoing.
+  core.String? detectionMode;
+
+  /// The type of the supervisor.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "TYPE_UNSPECIFIED" : Type is unspecified.
+  /// - "INVALID_TEXT" : Invalid text issue type.
+  /// - "LANGUAGE_SHIFT" : Language shift issue type.
+  /// - "SPEAKER_SHIFT" : Speaker shift issue type.
+  /// - "AUDIO_MISMATCH" : Audio mismatch issue type.
+  /// - "MISSING_TOOL_CALL" : Missing tool call issue type.
+  /// - "CUSTOM" : Custom issue type.
+  /// - "CHOPPY_AUDIO" : Choppy audio issue type.
+  /// - "PROFANITY" : Agent profanity issue type.
+  core.String? type;
+
+  GuardrailSupervisor({this.detectionMode, this.type});
+
+  GuardrailSupervisor.fromJson(core.Map json_)
+    : this(
+        detectionMode: json_['detectionMode'] as core.String?,
+        type: json_['type'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final detectionMode = this.detectionMode;
+    final type = this.type;
+    return {'detectionMode': ?detectionMode, 'type': ?type};
   }
 }
 
@@ -9673,6 +10868,16 @@ class ImportAppRequest {
   /// Optional.
   ImportAppRequestImportOptions? importOptions;
 
+  /// Patch content as a JSON string.
+  ///
+  /// Optional.
+  core.String? jsonPatchContent;
+
+  /// A Cloud Storage URI pointing to a JSON file containing the patches.
+  ///
+  /// Optional.
+  core.String? jsonPatchGcsUri;
+
   ImportAppRequest({
     this.appContent,
     this.appId,
@@ -9680,6 +10885,8 @@ class ImportAppRequest {
     this.gcsUri,
     this.ignoreAppLock,
     this.importOptions,
+    this.jsonPatchContent,
+    this.jsonPatchGcsUri,
   });
 
   ImportAppRequest.fromJson(core.Map json_)
@@ -9694,6 +10901,8 @@ class ImportAppRequest {
                 json_['importOptions'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        jsonPatchContent: json_['jsonPatchContent'] as core.String?,
+        jsonPatchGcsUri: json_['jsonPatchGcsUri'] as core.String?,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
@@ -9703,6 +10912,8 @@ class ImportAppRequest {
     final gcsUri = this.gcsUri;
     final ignoreAppLock = this.ignoreAppLock;
     final importOptions = this.importOptions;
+    final jsonPatchContent = this.jsonPatchContent;
+    final jsonPatchGcsUri = this.jsonPatchGcsUri;
     return {
       'appContent': ?appContent,
       'appId': ?appId,
@@ -9710,6 +10921,8 @@ class ImportAppRequest {
       'gcsUri': ?gcsUri,
       'ignoreAppLock': ?ignoreAppLock,
       'importOptions': ?importOptions,
+      'jsonPatchContent': ?jsonPatchContent,
+      'jsonPatchGcsUri': ?jsonPatchGcsUri,
     };
   }
 }
@@ -9860,7 +11073,7 @@ class LanguageSettings {
 
   /// Enables multilingual support.
   ///
-  /// If true, agents in the app will use pre-built instructions to improve
+  /// If `true`, agents in the app will use pre-built instructions to improve
   /// handling of multilingual input.
   ///
   /// Optional.
@@ -10810,51 +12023,7 @@ class LfA2aV1HTTPAuthSecurityScheme {
 }
 
 /// Deprecated: Use Authorization Code + PKCE instead.
-class LfA2aV1ImplicitOAuthFlow {
-  /// The authorization URL to be used for this flow.
-  ///
-  /// This MUST be in the form of a URL. The OAuth2 standard requires the use of
-  /// TLS
-  core.String? authorizationUrl;
-
-  /// The URL to be used for obtaining refresh tokens.
-  ///
-  /// This MUST be in the form of a URL. The OAuth2 standard requires the use of
-  /// TLS.
-  core.String? refreshUrl;
-
-  /// The available scopes for the OAuth2 security scheme.
-  ///
-  /// A map between the scope name and a short description for it. The map MAY
-  /// be empty.
-  core.Map<core.String, core.String>? scopes;
-
-  LfA2aV1ImplicitOAuthFlow({
-    this.authorizationUrl,
-    this.refreshUrl,
-    this.scopes,
-  });
-
-  LfA2aV1ImplicitOAuthFlow.fromJson(core.Map json_)
-    : this(
-        authorizationUrl: json_['authorizationUrl'] as core.String?,
-        refreshUrl: json_['refreshUrl'] as core.String?,
-        scopes: (json_['scopes'] as core.Map<core.String, core.dynamic>?)?.map(
-          (key, value) => core.MapEntry(key, value as core.String),
-        ),
-      );
-
-  core.Map<core.String, core.dynamic> toJson() {
-    final authorizationUrl = this.authorizationUrl;
-    final refreshUrl = this.refreshUrl;
-    final scopes = this.scopes;
-    return {
-      'authorizationUrl': ?authorizationUrl,
-      'refreshUrl': ?refreshUrl,
-      'scopes': ?scopes,
-    };
-  }
-}
+typedef LfA2aV1ImplicitOAuthFlow = $ImplicitOAuthFlow;
 
 /// `Message` is one unit of communication between client and server.
 ///
@@ -11230,47 +12399,7 @@ class LfA2aV1Part {
 }
 
 /// Deprecated: Use Authorization Code + PKCE or Device Code.
-class LfA2aV1PasswordOAuthFlow {
-  /// The URL to be used for obtaining refresh tokens.
-  ///
-  /// This MUST be in the form of a URL. The OAuth2 standard requires the use of
-  /// TLS.
-  core.String? refreshUrl;
-
-  /// The available scopes for the OAuth2 security scheme.
-  ///
-  /// A map between the scope name and a short description for it. The map MAY
-  /// be empty.
-  core.Map<core.String, core.String>? scopes;
-
-  /// The token URL to be used for this flow.
-  ///
-  /// This MUST be in the form of a URL. The OAuth2 standard requires the use of
-  /// TLS.
-  core.String? tokenUrl;
-
-  LfA2aV1PasswordOAuthFlow({this.refreshUrl, this.scopes, this.tokenUrl});
-
-  LfA2aV1PasswordOAuthFlow.fromJson(core.Map json_)
-    : this(
-        refreshUrl: json_['refreshUrl'] as core.String?,
-        scopes: (json_['scopes'] as core.Map<core.String, core.dynamic>?)?.map(
-          (key, value) => core.MapEntry(key, value as core.String),
-        ),
-        tokenUrl: json_['tokenUrl'] as core.String?,
-      );
-
-  core.Map<core.String, core.dynamic> toJson() {
-    final refreshUrl = this.refreshUrl;
-    final scopes = this.scopes;
-    final tokenUrl = this.tokenUrl;
-    return {
-      'refreshUrl': ?refreshUrl,
-      'scopes': ?scopes,
-      'tokenUrl': ?tokenUrl,
-    };
-  }
-}
+typedef LfA2aV1PasswordOAuthFlow = $OAuthFlow;
 
 /// Defines the security requirements for an agent.
 class LfA2aV1SecurityRequirement {
@@ -11522,6 +12651,66 @@ class LfA2aV1SendMessageResponse {
   }
 }
 
+/// A wrapper object used in streaming operations to encapsulate different types
+/// of response data.
+class LfA2aV1StreamResponse {
+  /// An event indicating a task artifact update.
+  LfA2aV1TaskArtifactUpdateEvent? artifactUpdate;
+
+  /// A Message object containing a message from the agent.
+  LfA2aV1Message? message;
+
+  /// An event indicating a task status update.
+  LfA2aV1TaskStatusUpdateEvent? statusUpdate;
+
+  /// A Task object containing the current state of the task.
+  LfA2aV1Task? task;
+
+  LfA2aV1StreamResponse({
+    this.artifactUpdate,
+    this.message,
+    this.statusUpdate,
+    this.task,
+  });
+
+  LfA2aV1StreamResponse.fromJson(core.Map json_)
+    : this(
+        artifactUpdate: json_.containsKey('artifactUpdate')
+            ? LfA2aV1TaskArtifactUpdateEvent.fromJson(
+                json_['artifactUpdate'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        message: json_.containsKey('message')
+            ? LfA2aV1Message.fromJson(
+                json_['message'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        statusUpdate: json_.containsKey('statusUpdate')
+            ? LfA2aV1TaskStatusUpdateEvent.fromJson(
+                json_['statusUpdate'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        task: json_.containsKey('task')
+            ? LfA2aV1Task.fromJson(
+                json_['task'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final artifactUpdate = this.artifactUpdate;
+    final message = this.message;
+    final statusUpdate = this.statusUpdate;
+    final task = this.task;
+    return {
+      'artifactUpdate': ?artifactUpdate,
+      'message': ?message,
+      'statusUpdate': ?statusUpdate,
+      'task': ?task,
+    };
+  }
+}
+
 /// protolint:disable REPEATED_FIELD_NAMES_PLURALIZED A list of strings.
 class LfA2aV1StringList {
   /// The individual string values.
@@ -11628,6 +12817,81 @@ class LfA2aV1Task {
       'id': ?id,
       'metadata': ?metadata,
       'status': ?status,
+    };
+  }
+}
+
+/// A task delta where an artifact has been generated.
+class LfA2aV1TaskArtifactUpdateEvent {
+  /// If true, the content of this artifact should be appended to a previously
+  /// sent artifact with the same ID.
+  core.bool? append;
+
+  /// The artifact that was generated or updated.
+  ///
+  /// Required.
+  LfA2aV1Artifact? artifact;
+
+  /// The ID of the context that this task belongs to.
+  ///
+  /// Required.
+  core.String? contextId;
+
+  /// If true, this is the final chunk of the artifact.
+  core.bool? lastChunk;
+
+  /// Metadata associated with the artifact update.
+  ///
+  /// Optional.
+  ///
+  /// The values for Object must be JSON objects. It can consist of `num`,
+  /// `String`, `bool` and `null` as well as `Map` and `List` values.
+  core.Map<core.String, core.Object?>? metadata;
+
+  /// The ID of the task for this artifact.
+  ///
+  /// Required.
+  core.String? taskId;
+
+  LfA2aV1TaskArtifactUpdateEvent({
+    this.append,
+    this.artifact,
+    this.contextId,
+    this.lastChunk,
+    this.metadata,
+    this.taskId,
+  });
+
+  LfA2aV1TaskArtifactUpdateEvent.fromJson(core.Map json_)
+    : this(
+        append: json_['append'] as core.bool?,
+        artifact: json_.containsKey('artifact')
+            ? LfA2aV1Artifact.fromJson(
+                json_['artifact'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        contextId: json_['contextId'] as core.String?,
+        lastChunk: json_['lastChunk'] as core.bool?,
+        metadata: json_.containsKey('metadata')
+            ? json_['metadata'] as core.Map<core.String, core.dynamic>
+            : null,
+        taskId: json_['taskId'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final append = this.append;
+    final artifact = this.artifact;
+    final contextId = this.contextId;
+    final lastChunk = this.lastChunk;
+    final metadata = this.metadata;
+    final taskId = this.taskId;
+    return {
+      'append': ?append,
+      'artifact': ?artifact,
+      'contextId': ?contextId,
+      'lastChunk': ?lastChunk,
+      'metadata': ?metadata,
+      'taskId': ?taskId,
     };
   }
 }
@@ -11757,6 +13021,67 @@ class LfA2aV1TaskStatus {
     final state = this.state;
     final timestamp = this.timestamp;
     return {'message': ?message, 'state': ?state, 'timestamp': ?timestamp};
+  }
+}
+
+/// An event sent by the agent to notify the client of a change in a task's
+/// status.
+class LfA2aV1TaskStatusUpdateEvent {
+  /// The ID of the context that the task belongs to.
+  ///
+  /// Required.
+  core.String? contextId;
+
+  /// Metadata associated with the task update.
+  ///
+  /// Optional.
+  ///
+  /// The values for Object must be JSON objects. It can consist of `num`,
+  /// `String`, `bool` and `null` as well as `Map` and `List` values.
+  core.Map<core.String, core.Object?>? metadata;
+
+  /// The new status of the task.
+  ///
+  /// Required.
+  LfA2aV1TaskStatus? status;
+
+  /// The ID of the task that has changed.
+  ///
+  /// Required.
+  core.String? taskId;
+
+  LfA2aV1TaskStatusUpdateEvent({
+    this.contextId,
+    this.metadata,
+    this.status,
+    this.taskId,
+  });
+
+  LfA2aV1TaskStatusUpdateEvent.fromJson(core.Map json_)
+    : this(
+        contextId: json_['contextId'] as core.String?,
+        metadata: json_.containsKey('metadata')
+            ? json_['metadata'] as core.Map<core.String, core.dynamic>
+            : null,
+        status: json_.containsKey('status')
+            ? LfA2aV1TaskStatus.fromJson(
+                json_['status'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        taskId: json_['taskId'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final contextId = this.contextId;
+    final metadata = this.metadata;
+    final status = this.status;
+    final taskId = this.taskId;
+    return {
+      'contextId': ?contextId,
+      'metadata': ?metadata,
+      'status': ?status,
+      'taskId': ?taskId,
+    };
   }
 }
 
@@ -12216,6 +13541,18 @@ class LoggingSettings {
   /// Optional.
   RedactionConfig? redactionConfig;
 
+  /// Whether the app has to say what may be recorded before anything is kept.
+  ///
+  /// When true, a session starts with recording off and stays off until the
+  /// client sends SessionInput.recording_control, which then decides every turn
+  /// from that point on. This covers audio recording as well as conversation
+  /// history, BigQuery export and Cloud Logging. When `false`, the default, the
+  /// settings above decide on their own and the client does not have to send
+  /// anything.
+  ///
+  /// Optional.
+  core.bool? requiredRecordingConsent;
+
   /// Configures an additional recording of unredacted audio.
   ///
   /// This can be used to maintain a raw audio copy when audio redaction is
@@ -12240,6 +13577,7 @@ class LoggingSettings {
     this.evaluationAudioRecordingConfig,
     this.metricAnalysisSettings,
     this.redactionConfig,
+    this.requiredRecordingConsent,
     this.unredactedAudioRecordingConfig,
     this.unredactedBigqueryExportSettings,
   });
@@ -12289,6 +13627,8 @@ class LoggingSettings {
                 json_['redactionConfig'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        requiredRecordingConsent:
+            json_['requiredRecordingConsent'] as core.bool?,
         unredactedAudioRecordingConfig:
             json_.containsKey('unredactedAudioRecordingConfig')
             ? AudioRecordingConfig.fromJson(
@@ -12313,6 +13653,7 @@ class LoggingSettings {
     final evaluationAudioRecordingConfig = this.evaluationAudioRecordingConfig;
     final metricAnalysisSettings = this.metricAnalysisSettings;
     final redactionConfig = this.redactionConfig;
+    final requiredRecordingConsent = this.requiredRecordingConsent;
     final unredactedAudioRecordingConfig = this.unredactedAudioRecordingConfig;
     final unredactedBigqueryExportSettings =
         this.unredactedBigqueryExportSettings;
@@ -12324,6 +13665,7 @@ class LoggingSettings {
       'evaluationAudioRecordingConfig': ?evaluationAudioRecordingConfig,
       'metricAnalysisSettings': ?metricAnalysisSettings,
       'redactionConfig': ?redactionConfig,
+      'requiredRecordingConsent': ?requiredRecordingConsent,
       'unredactedAudioRecordingConfig': ?unredactedAudioRecordingConfig,
       'unredactedBigqueryExportSettings': ?unredactedBigqueryExportSettings,
     };
@@ -12939,18 +14281,35 @@ class ModelSettings {
   /// Optional.
   core.double? temperature;
 
-  ModelSettings({this.model, this.temperature});
+  /// The thinking level of the model.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "THINKING_LEVEL_UNSPECIFIED" : Thinking level is unspecified.
+  /// - "DEFAULT" : Default thinking level.
+  /// - "LOW" : Low thinking level.
+  /// - "MEDIUM" : Medium thinking level.
+  /// - "HIGH" : High thinking level.
+  core.String? thinkingLevel;
+
+  ModelSettings({this.model, this.temperature, this.thinkingLevel});
 
   ModelSettings.fromJson(core.Map json_)
     : this(
         model: json_['model'] as core.String?,
         temperature: (json_['temperature'] as core.num?)?.toDouble(),
+        thinkingLevel: json_['thinkingLevel'] as core.String?,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
     final model = this.model;
     final temperature = this.temperature;
-    return {'model': ?model, 'temperature': ?temperature};
+    final thinkingLevel = this.thinkingLevel;
+    return {
+      'model': ?model,
+      'temperature': ?temperature,
+      'thinkingLevel': ?thinkingLevel,
+    };
   }
 }
 
@@ -13312,6 +14671,173 @@ class Operation {
   }
 }
 
+/// Event sent by the client or background worker to resume an assistant session
+/// after an asynchronous Long-Running Operation (LRO) completes.
+class OperationCompletedEvent {
+  /// Optional deduplication token (e.g. UUID) to prevent duplicate turn
+  /// execution from concurrent browser tabs.
+  core.String? deduplicationToken;
+
+  /// Optional canonical error status if the operation failed.
+  Status? error;
+
+  /// Optional structured result metadata (e.g. pass_rate, total_examples,
+  /// export_uri).
+  ///
+  /// The values for Object must be JSON objects. It can consist of `num`,
+  /// `String`, `bool` and `null` as well as `Map` and `List` values.
+  core.Map<core.String, core.Object?>? metadata;
+
+  /// The operation resource name (e.g. `operations/{op}`).
+  core.String? operationName;
+
+  /// The operation type or tool name (e.g. "run_evaluation", "copy_app",
+  /// "export_app").
+  core.String? operationType;
+
+  /// Status of the operation run (e.g. "SUCCEEDED", "FAILED", "CANCELLED").
+  core.String? status;
+
+  /// The primary resource targeted or produced by the operation (e.g.
+  /// evaluation run ID, app ID, dataset ID).
+  core.String? targetResourceName;
+
+  OperationCompletedEvent({
+    this.deduplicationToken,
+    this.error,
+    this.metadata,
+    this.operationName,
+    this.operationType,
+    this.status,
+    this.targetResourceName,
+  });
+
+  OperationCompletedEvent.fromJson(core.Map json_)
+    : this(
+        deduplicationToken: json_['deduplicationToken'] as core.String?,
+        error: json_.containsKey('error')
+            ? Status.fromJson(
+                json_['error'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        metadata: json_.containsKey('metadata')
+            ? json_['metadata'] as core.Map<core.String, core.dynamic>
+            : null,
+        operationName: json_['operationName'] as core.String?,
+        operationType: json_['operationType'] as core.String?,
+        status: json_['status'] as core.String?,
+        targetResourceName: json_['targetResourceName'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final deduplicationToken = this.deduplicationToken;
+    final error = this.error;
+    final metadata = this.metadata;
+    final operationName = this.operationName;
+    final operationType = this.operationType;
+    final status = this.status;
+    final targetResourceName = this.targetResourceName;
+    return {
+      'deduplicationToken': ?deduplicationToken,
+      'error': ?error,
+      'metadata': ?metadata,
+      'operationName': ?operationName,
+      'operationType': ?operationType,
+      'status': ?status,
+      'targetResourceName': ?targetResourceName,
+    };
+  }
+}
+
+/// Structured clarification options the assistant asks the user to choose
+/// among, transduced server-side out of the model's turn (the option block is
+/// stripped from the streamed and persisted text).
+///
+/// The console renders a keyboard-navigable option list docked above the
+/// composer.
+class OptionQuestionsChunk {
+  /// The questions asked this turn.
+  ///
+  /// More than one entry drives the console's "1 of N" pager.
+  core.List<OptionQuestionsChunkQuestion>? questions;
+
+  OptionQuestionsChunk({this.questions});
+
+  OptionQuestionsChunk.fromJson(core.Map json_)
+    : this(
+        questions: (json_['questions'] as core.List?)
+            ?.map(
+              (value) => OptionQuestionsChunkQuestion.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final questions = this.questions;
+    return {'questions': ?questions};
+  }
+}
+
+/// A single selectable option.
+class OptionQuestionsChunkOption {
+  /// Optional trade-off details shown as secondary text.
+  core.String? details;
+
+  /// Optional message text to send when the option is chosen; defaults to
+  /// `title` when empty.
+  core.String? submitText;
+
+  /// Short plain-text option title (no markdown, no numbering).
+  core.String? title;
+
+  OptionQuestionsChunkOption({this.details, this.submitText, this.title});
+
+  OptionQuestionsChunkOption.fromJson(core.Map json_)
+    : this(
+        details: json_['details'] as core.String?,
+        submitText: json_['submitText'] as core.String?,
+        title: json_['title'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final details = this.details;
+    final submitText = this.submitText;
+    final title = this.title;
+    return {'details': ?details, 'submitText': ?submitText, 'title': ?title};
+  }
+}
+
+/// One question with its options.
+class OptionQuestionsChunkQuestion {
+  /// The selectable options, in presentation order.
+  core.List<OptionQuestionsChunkOption>? options;
+
+  /// The question header text.
+  core.String? question;
+
+  OptionQuestionsChunkQuestion({this.options, this.question});
+
+  OptionQuestionsChunkQuestion.fromJson(core.Map json_)
+    : this(
+        options: (json_['options'] as core.List?)
+            ?.map(
+              (value) => OptionQuestionsChunkOption.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+        question: json_['question'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final options = this.options;
+    final question = this.question;
+    return {'options': ?options, 'question': ?question};
+  }
+}
+
 /// OutputAudioConfig configures how the CES agent should synthesize outgoing
 /// audio responses.
 class OutputAudioConfig {
@@ -13440,8 +14966,8 @@ class RedactionConfig {
   /// Optional.
   core.String? deidentifyTemplate;
 
-  /// If true, redaction will be applied in various logging scenarios, including
-  /// conversation history, Cloud Logging and audio recording.
+  /// If `true`, redaction will be applied in various logging scenarios,
+  /// including conversation history, Cloud Logging and audio recording.
   ///
   /// Optional.
   core.bool? enableRedaction;
@@ -13480,6 +15006,108 @@ class RedactionConfig {
   }
 }
 
+/// Shared configuration for connecting to a remote
+/// [A2A](https://github.com/a2aproject/A2A) agent.
+class RemoteA2aConfig {
+  /// The full agent card defined inline.
+  ///
+  /// Optional.
+  AgentCard? agentCard;
+
+  /// Reference to the agent in the Agent Registry.
+  ///
+  /// Format: `projects/{project}/locations/{location}/agents/{agent}`
+  ///
+  /// Optional.
+  core.String? agentRegistry;
+
+  /// Authentication configuration for calling the remote agent.
+  ///
+  /// Optional if the registry reference already handles authentication.
+  ///
+  /// Optional.
+  ApiAuthentication? apiAuthentication;
+
+  /// If not empty, interactions with the remote A2A agent will use this context
+  /// ID.
+  ///
+  /// This context_id field can refer to a session variable like
+  /// `$context.variables.order_agent_session_id`.
+  ///
+  /// Optional.
+  core.String? contextId;
+
+  /// Mapping of input variable names of remote agent to GECX variable names.
+  ///
+  /// Optional.
+  core.Map<core.String, core.String>? inputVariableMapping;
+
+  /// Mapping of output variable names of remote agent to GECX variable names.
+  ///
+  /// Optional.
+  core.Map<core.String, core.String>? outputVariableMapping;
+
+  /// Whether streaming is enabled for the remote agent.
+  ///
+  /// Optional.
+  core.bool? streamingEnabled;
+
+  RemoteA2aConfig({
+    this.agentCard,
+    this.agentRegistry,
+    this.apiAuthentication,
+    this.contextId,
+    this.inputVariableMapping,
+    this.outputVariableMapping,
+    this.streamingEnabled,
+  });
+
+  RemoteA2aConfig.fromJson(core.Map json_)
+    : this(
+        agentCard: json_.containsKey('agentCard')
+            ? AgentCard.fromJson(
+                json_['agentCard'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        agentRegistry: json_['agentRegistry'] as core.String?,
+        apiAuthentication: json_.containsKey('apiAuthentication')
+            ? ApiAuthentication.fromJson(
+                json_['apiAuthentication']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        contextId: json_['contextId'] as core.String?,
+        inputVariableMapping:
+            (json_['inputVariableMapping']
+                    as core.Map<core.String, core.dynamic>?)
+                ?.map((key, value) => core.MapEntry(key, value as core.String)),
+        outputVariableMapping:
+            (json_['outputVariableMapping']
+                    as core.Map<core.String, core.dynamic>?)
+                ?.map((key, value) => core.MapEntry(key, value as core.String)),
+        streamingEnabled: json_['streamingEnabled'] as core.bool?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final agentCard = this.agentCard;
+    final agentRegistry = this.agentRegistry;
+    final apiAuthentication = this.apiAuthentication;
+    final contextId = this.contextId;
+    final inputVariableMapping = this.inputVariableMapping;
+    final outputVariableMapping = this.outputVariableMapping;
+    final streamingEnabled = this.streamingEnabled;
+    return {
+      'agentCard': ?agentCard,
+      'agentRegistry': ?agentRegistry,
+      'apiAuthentication': ?apiAuthentication,
+      'contextId': ?contextId,
+      'inputVariableMapping': ?inputVariableMapping,
+      'outputVariableMapping': ?outputVariableMapping,
+      'streamingEnabled': ?streamingEnabled,
+    };
+  }
+}
+
 /// Represents a tool that allows the agent to call another remote agent.
 class RemoteAgentTool {
   /// The agent card of the remote agent that this tool invokes.
@@ -13487,17 +15115,49 @@ class RemoteAgentTool {
   /// Required.
   AgentCard? agentCard;
 
+  /// Authentication configuration for calling the remote agent.
+  ///
+  /// Optional.
+  ApiAuthentication? apiAuthentication;
+
   /// The description of the tool.
   ///
   /// Required.
   core.String? description;
+
+  /// Mapping of input variable names of remote agent to GECX variable names.
+  ///
+  /// Optional.
+  core.Map<core.String, core.String>? inputVariableMapping;
 
   /// The name of the tool.
   ///
   /// Required.
   core.String? name;
 
-  RemoteAgentTool({this.agentCard, this.description, this.name});
+  /// Mapping of output variable names of remote agent to GECX variable names.
+  ///
+  /// Optional.
+  core.Map<core.String, core.String>? outputVariableMapping;
+
+  /// When enabled, the interaction between the CXAS app and the remote agent
+  /// will share the same context.
+  ///
+  /// If the remote agent returns a context_id, it will be persisted for the
+  /// entirety of the session for this remote agent tool.
+  ///
+  /// Optional.
+  core.bool? statefulAgent;
+
+  RemoteAgentTool({
+    this.agentCard,
+    this.apiAuthentication,
+    this.description,
+    this.inputVariableMapping,
+    this.name,
+    this.outputVariableMapping,
+    this.statefulAgent,
+  });
 
   RemoteAgentTool.fromJson(core.Map json_)
     : this(
@@ -13506,18 +15166,41 @@ class RemoteAgentTool {
                 json_['agentCard'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        apiAuthentication: json_.containsKey('apiAuthentication')
+            ? ApiAuthentication.fromJson(
+                json_['apiAuthentication']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         description: json_['description'] as core.String?,
+        inputVariableMapping:
+            (json_['inputVariableMapping']
+                    as core.Map<core.String, core.dynamic>?)
+                ?.map((key, value) => core.MapEntry(key, value as core.String)),
         name: json_['name'] as core.String?,
+        outputVariableMapping:
+            (json_['outputVariableMapping']
+                    as core.Map<core.String, core.dynamic>?)
+                ?.map((key, value) => core.MapEntry(key, value as core.String)),
+        statefulAgent: json_['statefulAgent'] as core.bool?,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
     final agentCard = this.agentCard;
+    final apiAuthentication = this.apiAuthentication;
     final description = this.description;
+    final inputVariableMapping = this.inputVariableMapping;
     final name = this.name;
+    final outputVariableMapping = this.outputVariableMapping;
+    final statefulAgent = this.statefulAgent;
     return {
       'agentCard': ?agentCard,
+      'apiAuthentication': ?apiAuthentication,
       'description': ?description,
+      'inputVariableMapping': ?inputVariableMapping,
       'name': ?name,
+      'outputVariableMapping': ?outputVariableMapping,
+      'statefulAgent': ?statefulAgent,
     };
   }
 }
@@ -14053,6 +15736,23 @@ class ServiceDirectoryConfig {
   }
 }
 
+/// Session checkpoint containing inferred user intent for session title and UI.
+class SessionCheckpoint {
+  /// Inferred user goal or topic for the session (e.g. "Building E-Commerce
+  /// Support Agent").
+  core.String? userIntent;
+
+  SessionCheckpoint({this.userIntent});
+
+  SessionCheckpoint.fromJson(core.Map json_)
+    : this(userIntent: json_['userIntent'] as core.String?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final userIntent = this.userIntent;
+    return {'userIntent': ?userIntent};
+  }
+}
+
 /// The configuration for the session.
 class SessionConfig {
   /// The deployment of the app to use for the session.
@@ -14063,11 +15763,16 @@ class SessionConfig {
   /// Optional.
   core.String? deployment;
 
-  /// Whether to enable streaming text outputs from the model.
+  /// Whether to stream text output from the model to the client incrementally
+  /// as it is generated.
   ///
-  /// By default, text outputs from the model are collected before sending to
-  /// the client. NOTE: This is only supported for text (non-voice) sessions via
-  /// StreamRunSession or BidiRunSession.
+  /// Defaults to `false`. * When disabled, the model's text output is buffered,
+  /// and each text output sent to the client is a complete sentence. Clients
+  /// can render each text output on a new line. * When enabled, each text
+  /// output may contain only part of a sentence. Clients should concatenate
+  /// consecutive text outputs to render the complete response. NOTE: This is
+  /// only supported for text (non-voice) sessions using StreamRunSession or
+  /// BidiRunSession.
   ///
   /// Optional.
   core.bool? enableTextStreaming;
@@ -14096,6 +15801,18 @@ class SessionConfig {
   ///
   /// Optional.
   core.List<Message>? historicalContexts;
+
+  /// Whether to include LLM thought summaries in the session outputs.
+  ///
+  /// Optional.
+  core.bool? includeLlmThoughtSummary;
+
+  /// Whether to include intermediate processing update to the client.
+  ///
+  /// If enabled, the update will be sent back in SessionOutput.progress.
+  ///
+  /// Optional.
+  core.bool? includeProgressUpdate;
 
   /// Configuration for processing the input audio.
   ///
@@ -14139,6 +15856,8 @@ class SessionConfig {
     this.entryAgent,
     this.excludeDiagnosticInfo,
     this.historicalContexts,
+    this.includeLlmThoughtSummary,
+    this.includeProgressUpdate,
     this.inputAudioConfig,
     this.outputAudioConfig,
     this.remoteDialogflowQueryParameters,
@@ -14159,6 +15878,9 @@ class SessionConfig {
               ),
             )
             .toList(),
+        includeLlmThoughtSummary:
+            json_['includeLlmThoughtSummary'] as core.bool?,
+        includeProgressUpdate: json_['includeProgressUpdate'] as core.bool?,
         inputAudioConfig: json_.containsKey('inputAudioConfig')
             ? InputAudioConfig.fromJson(
                 json_['inputAudioConfig']
@@ -14188,6 +15910,8 @@ class SessionConfig {
     final entryAgent = this.entryAgent;
     final excludeDiagnosticInfo = this.excludeDiagnosticInfo;
     final historicalContexts = this.historicalContexts;
+    final includeLlmThoughtSummary = this.includeLlmThoughtSummary;
+    final includeProgressUpdate = this.includeProgressUpdate;
     final inputAudioConfig = this.inputAudioConfig;
     final outputAudioConfig = this.outputAudioConfig;
     final remoteDialogflowQueryParameters =
@@ -14200,6 +15924,8 @@ class SessionConfig {
       'entryAgent': ?entryAgent,
       'excludeDiagnosticInfo': ?excludeDiagnosticInfo,
       'historicalContexts': ?historicalContexts,
+      'includeLlmThoughtSummary': ?includeLlmThoughtSummary,
+      'includeProgressUpdate': ?includeProgressUpdate,
       'inputAudioConfig': ?inputAudioConfig,
       'outputAudioConfig': ?outputAudioConfig,
       'remoteDialogflowQueryParameters': ?remoteDialogflowQueryParameters,
@@ -14304,6 +16030,31 @@ class SessionInput {
   /// Optional.
   Image? image;
 
+  /// Whether the conversation may be recorded and logged from here on.
+  ///
+  /// Use this when the app, rather than the agent, decides what may be kept:
+  /// for example when the end user has to consent to being recorded before
+  /// anything about the call can be stored. The value stays in effect until the
+  /// client sends a different one, so it only needs to be sent when the answer
+  /// changes. Whatever is in effect when a turn completes decides that turn,
+  /// both whether its audio reaches the recording bucket and whether its
+  /// transcript reaches conversation history, BigQuery and Cloud Logging. It
+  /// covers the agent's side of the turn as well as the end user's. Turns that
+  /// complete before the client first sends this are recorded according to the
+  /// app's logging settings, as though the field did not exist. If more than
+  /// one input in the same request sets it, the last one wins.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "RECORDING_CONTROL_UNSPECIFIED" : The app is not controlling recording.
+  /// The app's logging settings decide, as they do for every session that never
+  /// sets this field.
+  /// - "RECORDING_ENABLED" : The conversation may be recorded and logged from
+  /// here on.
+  /// - "RECORDING_DISABLED" : The conversation may not be recorded or logged
+  /// from here on.
+  core.String? recordingControl;
+
   /// Text data from the end user.
   ///
   /// Optional.
@@ -14344,6 +16095,7 @@ class SessionInput {
     this.dtmf,
     this.event,
     this.image,
+    this.recordingControl,
     this.text,
     this.toolResponses,
     this.variables,
@@ -14369,6 +16121,7 @@ class SessionInput {
                 json_['image'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        recordingControl: json_['recordingControl'] as core.String?,
         text: json_['text'] as core.String?,
         toolResponses: json_.containsKey('toolResponses')
             ? ToolResponses.fromJson(
@@ -14387,6 +16140,7 @@ class SessionInput {
     final dtmf = this.dtmf;
     final event = this.event;
     final image = this.image;
+    final recordingControl = this.recordingControl;
     final text = this.text;
     final toolResponses = this.toolResponses;
     final variables = this.variables;
@@ -14397,6 +16151,7 @@ class SessionInput {
       'dtmf': ?dtmf,
       'event': ?event,
       'image': ?image,
+      'recordingControl': ?recordingControl,
       'text': ?text,
       'toolResponses': ?toolResponses,
       'variables': ?variables,
@@ -14422,12 +16177,6 @@ class SessionOutput {
   /// text.
   Citations? citations;
 
-  /// Context messages for external supervision guardrails.
-  ///
-  /// The values for Object must be JSON objects. It can consist of `num`,
-  /// `String`, `bool` and `null` as well as `Map` and `List` values.
-  core.List<core.Map<core.String, core.Object?>>? context;
-
   /// Diagnostic information contains execution details during the processing of
   /// the input.
   ///
@@ -14444,11 +16193,17 @@ class SessionOutput {
   /// GoogleSearchTool.
   GoogleSearchSuggestions? googleSearchSuggestions;
 
+  /// Output image from the CES agent.
+  Image? image;
+
   /// Custom payload with structured output from the CES agent.
   ///
   /// The values for Object must be JSON objects. It can consist of `num`,
   /// `String`, `bool` and `null` as well as `Map` and `List` values.
   core.Map<core.String, core.Object?>? payload;
+
+  /// Intermediate progress update from the CES agent.
+  core.String? progress;
 
   /// Output text from the CES agent.
   core.String? text;
@@ -14467,11 +16222,12 @@ class SessionOutput {
   SessionOutput({
     this.audio,
     this.citations,
-    this.context,
     this.diagnosticInfo,
     this.endSession,
     this.googleSearchSuggestions,
+    this.image,
     this.payload,
+    this.progress,
     this.text,
     this.toolCalls,
     this.turnCompleted,
@@ -14486,9 +16242,6 @@ class SessionOutput {
                 json_['citations'] as core.Map<core.String, core.dynamic>,
               )
             : null,
-        context: (json_['context'] as core.List?)
-            ?.map((value) => value as core.Map<core.String, core.dynamic>)
-            .toList(),
         diagnosticInfo: json_.containsKey('diagnosticInfo')
             ? SessionOutputDiagnosticInfo.fromJson(
                 json_['diagnosticInfo'] as core.Map<core.String, core.dynamic>,
@@ -14505,9 +16258,15 @@ class SessionOutput {
                     as core.Map<core.String, core.dynamic>,
               )
             : null,
+        image: json_.containsKey('image')
+            ? Image.fromJson(
+                json_['image'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         payload: json_.containsKey('payload')
             ? json_['payload'] as core.Map<core.String, core.dynamic>
             : null,
+        progress: json_['progress'] as core.String?,
         text: json_['text'] as core.String?,
         toolCalls: json_.containsKey('toolCalls')
             ? ToolCalls.fromJson(
@@ -14521,11 +16280,12 @@ class SessionOutput {
   core.Map<core.String, core.dynamic> toJson() {
     final audio = this.audio;
     final citations = this.citations;
-    final context = this.context;
     final diagnosticInfo = this.diagnosticInfo;
     final endSession = this.endSession;
     final googleSearchSuggestions = this.googleSearchSuggestions;
+    final image = this.image;
     final payload = this.payload;
+    final progress = this.progress;
     final text = this.text;
     final toolCalls = this.toolCalls;
     final turnCompleted = this.turnCompleted;
@@ -14533,11 +16293,12 @@ class SessionOutput {
     return {
       'audio': ?audio,
       'citations': ?citations,
-      'context': ?context,
       'diagnosticInfo': ?diagnosticInfo,
       'endSession': ?endSession,
       'googleSearchSuggestions': ?googleSearchSuggestions,
+      'image': ?image,
       'payload': ?payload,
+      'progress': ?progress,
       'text': ?text,
       'toolCalls': ?toolCalls,
       'turnCompleted': ?turnCompleted,
@@ -14670,18 +16431,351 @@ class Span {
 /// [API Design Guide](https://cloud.google.com/apis/design/errors).
 typedef Status = $Status00;
 
-/// Configuration for how the agent response should be synthesized.
-class SynthesizeSpeechConfig {
-  /// Deprecated: Use `custom_voice_samples` in AudioProcessingConfig instead.
-  ///
-  /// The Cloud Storage URI to the consent audio for voice cloning.
+/// Request message for SessionService.StreamChatAiAssistant.
+class StreamChatAiAssistantRequest {
+  /// Optional flag to attach to an existing in-flight turn without submitting a
+  /// new message.
   ///
   /// Optional.
-  @core.Deprecated(
-    'Not supported. Member documentation may have more information.',
-  )
-  core.String? consentAudioGcsUri;
+  core.bool? attachOnly;
 
+  /// Cloud Storage URIs for files uploaded by the user during this turn.
+  ///
+  /// Example: "gs://cxas-transient-uploads/uuid/prd.pdf"
+  ///
+  /// Optional.
+  core.List<core.String>? attachedGcsUris;
+
+  /// Response features this client can render.
+  ///
+  /// The server only emits events that need a capability (e.g.
+  /// `confirmation_request`) when the capability is declared, so older clients
+  /// never receive events they would silently drop.
+  ///
+  /// Optional.
+  core.List<core.String>? clientCapabilities;
+
+  /// The user's answer to a pending AssistantConfirmationRequest.
+  ///
+  /// When set, the server resumes the paused agent with this answer instead of
+  /// (or in addition to) starting a new prompt turn.
+  ///
+  /// Optional.
+  AssistantConfirmationResponse? confirmationResponse;
+
+  /// Opaque onboarding context token returned by
+  /// SessionService.GenerateOnboardingSuggestions.
+  ///
+  /// When set and still fresh, the server reuses the onboarding snapshot
+  /// computed for the zero state instead of recomputing it for the first
+  /// conversation turn.
+  ///
+  /// Optional.
+  core.String? contextToken;
+
+  /// The message to send to the assistant agent.
+  ///
+  /// May be empty when `confirmation_response` is set (answering a pending
+  /// confirmation without adding a new message); at least one of the two must
+  /// be provided.
+  ///
+  /// Optional.
+  core.String? message;
+
+  /// Resumes an assistant session paused waiting for a client-managed
+  /// long-running operation to complete.
+  ///
+  /// Optional.
+  OperationCompletedEvent? operationCompletedEvent;
+
+  /// Optional cursor to resume and replay events from an in-flight or completed
+  /// turn.
+  ///
+  /// Optional.
+  core.String? resumeFromSequenceNumber;
+
+  StreamChatAiAssistantRequest({
+    this.attachOnly,
+    this.attachedGcsUris,
+    this.clientCapabilities,
+    this.confirmationResponse,
+    this.contextToken,
+    this.message,
+    this.operationCompletedEvent,
+    this.resumeFromSequenceNumber,
+  });
+
+  StreamChatAiAssistantRequest.fromJson(core.Map json_)
+    : this(
+        attachOnly: json_['attachOnly'] as core.bool?,
+        attachedGcsUris: (json_['attachedGcsUris'] as core.List?)
+            ?.map((value) => value as core.String)
+            .toList(),
+        clientCapabilities: (json_['clientCapabilities'] as core.List?)
+            ?.map((value) => value as core.String)
+            .toList(),
+        confirmationResponse: json_.containsKey('confirmationResponse')
+            ? AssistantConfirmationResponse.fromJson(
+                json_['confirmationResponse']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        contextToken: json_['contextToken'] as core.String?,
+        message: json_['message'] as core.String?,
+        operationCompletedEvent: json_.containsKey('operationCompletedEvent')
+            ? OperationCompletedEvent.fromJson(
+                json_['operationCompletedEvent']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        resumeFromSequenceNumber:
+            json_['resumeFromSequenceNumber'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final attachOnly = this.attachOnly;
+    final attachedGcsUris = this.attachedGcsUris;
+    final clientCapabilities = this.clientCapabilities;
+    final confirmationResponse = this.confirmationResponse;
+    final contextToken = this.contextToken;
+    final message = this.message;
+    final operationCompletedEvent = this.operationCompletedEvent;
+    final resumeFromSequenceNumber = this.resumeFromSequenceNumber;
+    return {
+      'attachOnly': ?attachOnly,
+      'attachedGcsUris': ?attachedGcsUris,
+      'clientCapabilities': ?clientCapabilities,
+      'confirmationResponse': ?confirmationResponse,
+      'contextToken': ?contextToken,
+      'message': ?message,
+      'operationCompletedEvent': ?operationCompletedEvent,
+      'resumeFromSequenceNumber': ?resumeFromSequenceNumber,
+    };
+  }
+}
+
+/// Response message for SessionService.StreamChatAiAssistant.
+class StreamChatAiAssistantResponse {
+  /// Generated-document artifact event (live preview deltas + final GCS
+  /// pointer).
+  ArtifactChunk? artifactChunk;
+
+  /// A blocking confirmation the agent paused on.
+  ///
+  /// The agent resumes when the answer arrives on a later request's
+  /// `confirmation_response`. Only sent to clients that declared the
+  /// CONFIRMATION_CARDS capability on the request.
+  AssistantConfirmationRequest? confirmationRequest;
+
+  /// Unique identifier for the event.
+  core.String? eventId;
+
+  /// Timestamp when the event occurred.
+  core.String? eventTime;
+
+  /// Tells the client to silently reconnect with resume_from_sequence_number:
+  /// the task serving this stream is going away and the turn will continue
+  /// elsewhere.
+  ///
+  /// Not an error; the stream completes normally after this event.
+  TurnHandoffEvent? handoff;
+
+  /// Structured clarification options parsed out of the model turn.
+  ///
+  /// The console renders these as a selectable option list instead of raw text.
+  OptionQuestionsChunk? optionQuestionsChunk;
+
+  /// A compacted replay of an in-flight turn, sent as the first event of every
+  /// attach or resume before any live event.
+  ///
+  /// The client replaces any locally rendered state for this turn with the
+  /// snapshot's contents.
+  TurnResumeSnapshot? resumeSnapshot;
+
+  /// Monotonically increasing sequence number for this session turn.
+  ///
+  /// Optional.
+  core.String? sequenceNumber;
+
+  /// Session checkpoint/compaction recap event containing user intent and
+  /// rolling summary.
+  SessionCheckpoint? sessionCheckpoint;
+
+  /// Simple status update.
+  Status? status;
+
+  /// Text Token (for streaming Gemini responses word-by-word).
+  core.String? textChunk;
+
+  /// Thought text chunk (agent's reasoning before generating response).
+  core.String? thoughtChunk;
+
+  /// Tool call execution event.
+  ToolCall? toolCall;
+
+  /// Tool call response event.
+  ToolResponse? toolResponse;
+
+  /// The turn has ended.
+  ///
+  /// Sent as the last event of every turn, on the original stream and on every
+  /// attached or resumed stream, so clients can end the turn on an explicit
+  /// signal instead of inferring it from stream closure.
+  TurnCompletedEvent? turnCompleted;
+
+  /// Indicates whether the turn is still actively running in the background.
+  ///
+  /// Optional.
+  core.bool? turnInProgress;
+
+  /// Turn-level metadata and intent categorization.
+  ///
+  /// Optional.
+  TurnMetadata? turnMetadata;
+
+  /// UI event payload.
+  ///
+  /// Optional.
+  UiEvent? uiEvent;
+
+  StreamChatAiAssistantResponse({
+    this.artifactChunk,
+    this.confirmationRequest,
+    this.eventId,
+    this.eventTime,
+    this.handoff,
+    this.optionQuestionsChunk,
+    this.resumeSnapshot,
+    this.sequenceNumber,
+    this.sessionCheckpoint,
+    this.status,
+    this.textChunk,
+    this.thoughtChunk,
+    this.toolCall,
+    this.toolResponse,
+    this.turnCompleted,
+    this.turnInProgress,
+    this.turnMetadata,
+    this.uiEvent,
+  });
+
+  StreamChatAiAssistantResponse.fromJson(core.Map json_)
+    : this(
+        artifactChunk: json_.containsKey('artifactChunk')
+            ? ArtifactChunk.fromJson(
+                json_['artifactChunk'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        confirmationRequest: json_.containsKey('confirmationRequest')
+            ? AssistantConfirmationRequest.fromJson(
+                json_['confirmationRequest']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        eventId: json_['eventId'] as core.String?,
+        eventTime: json_['eventTime'] as core.String?,
+        handoff: json_.containsKey('handoff')
+            ? TurnHandoffEvent.fromJson(
+                json_['handoff'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        optionQuestionsChunk: json_.containsKey('optionQuestionsChunk')
+            ? OptionQuestionsChunk.fromJson(
+                json_['optionQuestionsChunk']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        resumeSnapshot: json_.containsKey('resumeSnapshot')
+            ? TurnResumeSnapshot.fromJson(
+                json_['resumeSnapshot'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        sequenceNumber: json_['sequenceNumber'] as core.String?,
+        sessionCheckpoint: json_.containsKey('sessionCheckpoint')
+            ? SessionCheckpoint.fromJson(
+                json_['sessionCheckpoint']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        status: json_.containsKey('status')
+            ? Status.fromJson(
+                json_['status'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        textChunk: json_['textChunk'] as core.String?,
+        thoughtChunk: json_['thoughtChunk'] as core.String?,
+        toolCall: json_.containsKey('toolCall')
+            ? ToolCall.fromJson(
+                json_['toolCall'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        toolResponse: json_.containsKey('toolResponse')
+            ? ToolResponse.fromJson(
+                json_['toolResponse'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        turnCompleted: json_.containsKey('turnCompleted')
+            ? TurnCompletedEvent.fromJson(
+                json_['turnCompleted'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        turnInProgress: json_['turnInProgress'] as core.bool?,
+        turnMetadata: json_.containsKey('turnMetadata')
+            ? TurnMetadata.fromJson(
+                json_['turnMetadata'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        uiEvent: json_.containsKey('uiEvent')
+            ? UiEvent.fromJson(
+                json_['uiEvent'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final artifactChunk = this.artifactChunk;
+    final confirmationRequest = this.confirmationRequest;
+    final eventId = this.eventId;
+    final eventTime = this.eventTime;
+    final handoff = this.handoff;
+    final optionQuestionsChunk = this.optionQuestionsChunk;
+    final resumeSnapshot = this.resumeSnapshot;
+    final sequenceNumber = this.sequenceNumber;
+    final sessionCheckpoint = this.sessionCheckpoint;
+    final status = this.status;
+    final textChunk = this.textChunk;
+    final thoughtChunk = this.thoughtChunk;
+    final toolCall = this.toolCall;
+    final toolResponse = this.toolResponse;
+    final turnCompleted = this.turnCompleted;
+    final turnInProgress = this.turnInProgress;
+    final turnMetadata = this.turnMetadata;
+    final uiEvent = this.uiEvent;
+    return {
+      'artifactChunk': ?artifactChunk,
+      'confirmationRequest': ?confirmationRequest,
+      'eventId': ?eventId,
+      'eventTime': ?eventTime,
+      'handoff': ?handoff,
+      'optionQuestionsChunk': ?optionQuestionsChunk,
+      'resumeSnapshot': ?resumeSnapshot,
+      'sequenceNumber': ?sequenceNumber,
+      'sessionCheckpoint': ?sessionCheckpoint,
+      'status': ?status,
+      'textChunk': ?textChunk,
+      'thoughtChunk': ?thoughtChunk,
+      'toolCall': ?toolCall,
+      'toolResponse': ?toolResponse,
+      'turnCompleted': ?turnCompleted,
+      'turnInProgress': ?turnInProgress,
+      'turnMetadata': ?turnMetadata,
+      'uiEvent': ?uiEvent,
+    };
+  }
+}
+
+/// Configuration for how the agent response should be synthesized.
+class SynthesizeSpeechConfig {
   /// The instruction used to synthesize speech when using a generative model.
   ///
   /// Optional.
@@ -14714,52 +16808,31 @@ class SynthesizeSpeechConfig {
   /// Optional.
   core.String? voice;
 
-  /// Deprecated: Use `custom_voice_samples` in AudioProcessingConfig instead.
-  ///
-  /// The Cloud Storage URI to the audio sample for voice cloning. The audio
-  /// sample should be a mono-channel, 24kHz WAV file. Note: Please make sure
-  /// the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com` has
-  /// `storage.objects.get` permission to the Cloud Storage object.
-  ///
-  /// Optional.
-  @core.Deprecated(
-    'Not supported. Member documentation may have more information.',
-  )
-  core.String? voiceSampleGcsUri;
-
   SynthesizeSpeechConfig({
-    this.consentAudioGcsUri,
     this.instruction,
     this.model,
     this.speakingRate,
     this.voice,
-    this.voiceSampleGcsUri,
   });
 
   SynthesizeSpeechConfig.fromJson(core.Map json_)
     : this(
-        consentAudioGcsUri: json_['consentAudioGcsUri'] as core.String?,
         instruction: json_['instruction'] as core.String?,
         model: json_['model'] as core.String?,
         speakingRate: (json_['speakingRate'] as core.num?)?.toDouble(),
         voice: json_['voice'] as core.String?,
-        voiceSampleGcsUri: json_['voiceSampleGcsUri'] as core.String?,
       );
 
   core.Map<core.String, core.dynamic> toJson() {
-    final consentAudioGcsUri = this.consentAudioGcsUri;
     final instruction = this.instruction;
     final model = this.model;
     final speakingRate = this.speakingRate;
     final voice = this.voice;
-    final voiceSampleGcsUri = this.voiceSampleGcsUri;
     return {
-      'consentAudioGcsUri': ?consentAudioGcsUri,
       'instruction': ?instruction,
       'model': ?model,
       'speakingRate': ?speakingRate,
       'voice': ?voice,
-      'voiceSampleGcsUri': ?voiceSampleGcsUri,
     };
   }
 }
@@ -14980,6 +17053,13 @@ class Tool {
   /// Optional.
   PythonFunction? pythonFunction;
 
+  /// Indicates whether the tool is read-only.
+  ///
+  /// If true, the tool cannot be modified by the user.
+  ///
+  /// Output only.
+  core.bool? readOnly;
+
   /// The remote agent tool.
   ///
   /// Optional.
@@ -15029,6 +17109,7 @@ class Tool {
     this.name,
     this.openApiTool,
     this.pythonFunction,
+    this.readOnly,
     this.remoteAgentTool,
     this.systemTool,
     this.timeout,
@@ -15091,6 +17172,7 @@ class Tool {
                 json_['pythonFunction'] as core.Map<core.String, core.dynamic>,
               )
             : null,
+        readOnly: json_['readOnly'] as core.bool?,
         remoteAgentTool: json_.containsKey('remoteAgentTool')
             ? RemoteAgentTool.fromJson(
                 json_['remoteAgentTool'] as core.Map<core.String, core.dynamic>,
@@ -15131,6 +17213,7 @@ class Tool {
     final name = this.name;
     final openApiTool = this.openApiTool;
     final pythonFunction = this.pythonFunction;
+    final readOnly = this.readOnly;
     final remoteAgentTool = this.remoteAgentTool;
     final systemTool = this.systemTool;
     final timeout = this.timeout;
@@ -15153,6 +17236,7 @@ class Tool {
       'name': ?name,
       'openApiTool': ?openApiTool,
       'pythonFunction': ?pythonFunction,
+      'readOnly': ?readOnly,
       'remoteAgentTool': ?remoteAgentTool,
       'systemTool': ?systemTool,
       'timeout': ?timeout,
@@ -15165,6 +17249,14 @@ class Tool {
 
 /// Request for the client or the agent to execute the specified tool.
 class ToolCall {
+  /// Human-readable name of the agent that issued this call, e.g. "Contract
+  /// Architect".
+  ///
+  /// Empty when the root agent issued it.
+  ///
+  /// Output only.
+  core.String? agentName;
+
   /// The input parameters and values for the tool in JSON object format.
   ///
   /// Optional.
@@ -15186,6 +17278,15 @@ class ToolCall {
   /// Optional.
   core.String? id;
 
+  /// The id of the tool call that caused this one, when it was issued by a
+  /// sub-agent working on behalf of a parent call.
+  ///
+  /// Empty for top-level calls. Lets a client group a sub-agent's work under
+  /// the call that started it instead of rendering every step as a sibling.
+  ///
+  /// Output only.
+  core.String? parentToolCallId;
+
   /// The name of the tool to execute.
   ///
   /// Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}`
@@ -15198,15 +17299,25 @@ class ToolCall {
   /// Optional.
   ToolsetTool? toolsetTool;
 
-  ToolCall({this.args, this.displayName, this.id, this.tool, this.toolsetTool});
+  ToolCall({
+    this.agentName,
+    this.args,
+    this.displayName,
+    this.id,
+    this.parentToolCallId,
+    this.tool,
+    this.toolsetTool,
+  });
 
   ToolCall.fromJson(core.Map json_)
     : this(
+        agentName: json_['agentName'] as core.String?,
         args: json_.containsKey('args')
             ? json_['args'] as core.Map<core.String, core.dynamic>
             : null,
         displayName: json_['displayName'] as core.String?,
         id: json_['id'] as core.String?,
+        parentToolCallId: json_['parentToolCallId'] as core.String?,
         tool: json_['tool'] as core.String?,
         toolsetTool: json_.containsKey('toolsetTool')
             ? ToolsetTool.fromJson(
@@ -15216,15 +17327,19 @@ class ToolCall {
       );
 
   core.Map<core.String, core.dynamic> toJson() {
+    final agentName = this.agentName;
     final args = this.args;
     final displayName = this.displayName;
     final id = this.id;
+    final parentToolCallId = this.parentToolCallId;
     final tool = this.tool;
     final toolsetTool = this.toolsetTool;
     return {
+      'agentName': ?agentName,
       'args': ?args,
       'displayName': ?displayName,
       'id': ?id,
+      'parentToolCallId': ?parentToolCallId,
       'tool': ?tool,
       'toolsetTool': ?toolsetTool,
     };
@@ -15291,6 +17406,14 @@ class ToolFakeConfig {
 
 /// The execution result of a specific tool from the client or the agent.
 class ToolResponse {
+  /// Human-readable name of the agent that issued this call, e.g. "Contract
+  /// Architect".
+  ///
+  /// Empty when the root agent issued it.
+  ///
+  /// Output only.
+  core.String? agentName;
+
   /// Display name of the tool.
   ///
   /// Output only.
@@ -15300,6 +17423,15 @@ class ToolResponse {
   ///
   /// Optional.
   core.String? id;
+
+  /// The id of the tool call that caused this one, when it was issued by a
+  /// sub-agent working on behalf of a parent call.
+  ///
+  /// Empty for top-level calls. Lets a client group a sub-agent's work under
+  /// the call that started it instead of rendering every step as a sibling.
+  ///
+  /// Output only.
+  core.String? parentToolCallId;
 
   /// The tool execution result in JSON object format.
   ///
@@ -15326,8 +17458,10 @@ class ToolResponse {
   ToolsetTool? toolsetTool;
 
   ToolResponse({
+    this.agentName,
     this.displayName,
     this.id,
+    this.parentToolCallId,
     this.response,
     this.tool,
     this.toolsetTool,
@@ -15335,8 +17469,10 @@ class ToolResponse {
 
   ToolResponse.fromJson(core.Map json_)
     : this(
+        agentName: json_['agentName'] as core.String?,
         displayName: json_['displayName'] as core.String?,
         id: json_['id'] as core.String?,
+        parentToolCallId: json_['parentToolCallId'] as core.String?,
         response: json_.containsKey('response')
             ? json_['response'] as core.Map<core.String, core.dynamic>
             : null,
@@ -15349,14 +17485,18 @@ class ToolResponse {
       );
 
   core.Map<core.String, core.dynamic> toJson() {
+    final agentName = this.agentName;
     final displayName = this.displayName;
     final id = this.id;
+    final parentToolCallId = this.parentToolCallId;
     final response = this.response;
     final tool = this.tool;
     final toolsetTool = this.toolsetTool;
     return {
+      'agentName': ?agentName,
       'displayName': ?displayName,
       'id': ?id,
+      'parentToolCallId': ?parentToolCallId,
       'response': ?response,
       'tool': ?tool,
       'toolsetTool': ?toolsetTool,
@@ -15843,6 +17983,231 @@ class TriggerActionTransferAgent {
   core.Map<core.String, core.dynamic> toJson() {
     final agent = this.agent;
     return {'agent': ?agent};
+  }
+}
+
+/// Terminal event of a turn (see StreamChatAiAssistantResponse.turn_completed).
+class TurnCompletedEvent {
+  /// Sequence number of the last event the turn produced.
+  ///
+  /// A client whose cursor is lower missed content and should reload the
+  /// session to see it.
+  core.String? finalSequenceNumber;
+
+  /// Why the turn ended.
+  /// Possible string values are:
+  /// - "REASON_UNSPECIFIED" : Unspecified.
+  /// - "COMPLETED" : The turn ran to completion; the session holds its
+  /// committed output.
+  /// - "ABANDONED" : No task was driving the turn any more; it was sealed to a
+  /// committed partial and cannot be continued.
+  /// - "RESUME_UNAVAILABLE" : This server does not serve attach or resume for
+  /// the session, so nothing was tailed; the client should reload the session
+  /// instead.
+  core.String? reason;
+
+  /// Identifier of the turn that ended; matches TurnResumeSnapshot.turn_id and
+  /// ActiveTurnInfo.turn_id.
+  core.String? turnId;
+
+  TurnCompletedEvent({this.finalSequenceNumber, this.reason, this.turnId});
+
+  TurnCompletedEvent.fromJson(core.Map json_)
+    : this(
+        finalSequenceNumber: json_['finalSequenceNumber'] as core.String?,
+        reason: json_['reason'] as core.String?,
+        turnId: json_['turnId'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final finalSequenceNumber = this.finalSequenceNumber;
+    final reason = this.reason;
+    final turnId = this.turnId;
+    return {
+      'finalSequenceNumber': ?finalSequenceNumber,
+      'reason': ?reason,
+      'turnId': ?turnId,
+    };
+  }
+}
+
+/// Emitted before this task stops serving the stream mid-turn (e.g. a server
+/// restart).
+///
+/// The turn's state is persisted; a reconnect carrying
+/// resume_from_sequence_number continues it on another task.
+class TurnHandoffEvent {
+  /// Why the stream is handing off.
+  /// Possible string values are:
+  /// - "REASON_UNSPECIFIED" : Unspecified.
+  /// - "SERVER_RESTART" : The serving task is shutting down (release push or
+  /// rescheduling).
+  core.String? reason;
+
+  /// Identifies the turn to resume.
+  core.String? turnId;
+
+  TurnHandoffEvent({this.reason, this.turnId});
+
+  TurnHandoffEvent.fromJson(core.Map json_)
+    : this(
+        reason: json_['reason'] as core.String?,
+        turnId: json_['turnId'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final reason = this.reason;
+    final turnId = this.turnId;
+    return {'reason': ?reason, 'turnId': ?turnId};
+  }
+}
+
+/// Turn-level metadata and intent categorization.
+class TurnMetadata {
+  /// Set on the terminal event of a contract draft whose every placeholder is
+  /// resolved (contract_progress is 100%), whether or not the draft was
+  /// published.
+  ///
+  /// Clients complete and dismiss the contract progress display on it;
+  /// publication is reported separately by contract_finalized.
+  core.bool? contractDraftComplete;
+
+  /// Set on the final artifact event of a turn whose contract draft was
+  /// published (a revision was activated).
+  ///
+  /// Terminal for the clarification flow of this draft: contract_progress is
+  /// authoritative and complete.
+  core.bool? contractFinalized;
+
+  /// Indicates whether this assistant turn was contract-related (e.g. contract
+  /// drafting, alignment, extraction, or revision).
+  core.bool? contractRelated;
+
+  /// Set only on in-flight progress estimates emitted while a contract artifact
+  /// fence is streaming, and on the revision-turn-start event.
+  ///
+  /// Unset on authoritative payloads.
+  /// Possible string values are:
+  /// - "CONTRACT_STREAMING_PHASE_UNSPECIFIED" : The payload is authoritative
+  /// (computed from a complete contract document, a persisted snapshot, or the
+  /// pre-draft state). Clients must replace any previously received progress
+  /// with it.
+  /// - "DRAFTING" : An initial contract draft is streaming. contract_progress
+  /// is an in-flight estimate: non-decreasing within one artifact fence, capped
+  /// below the authoritative range, with pillar_breakdowns carrying
+  /// total_item_count == 0 to mark estimated pillar states.
+  /// - "REVISING" : A revision of an existing contract is streaming (for
+  /// example after an annotation submission). Same estimate semantics as
+  /// DRAFTING.
+  core.String? contractStreamingPhase;
+
+  TurnMetadata({
+    this.contractDraftComplete,
+    this.contractFinalized,
+    this.contractRelated,
+    this.contractStreamingPhase,
+  });
+
+  TurnMetadata.fromJson(core.Map json_)
+    : this(
+        contractDraftComplete: json_['contractDraftComplete'] as core.bool?,
+        contractFinalized: json_['contractFinalized'] as core.bool?,
+        contractRelated: json_['contractRelated'] as core.bool?,
+        contractStreamingPhase: json_['contractStreamingPhase'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final contractDraftComplete = this.contractDraftComplete;
+    final contractFinalized = this.contractFinalized;
+    final contractRelated = this.contractRelated;
+    final contractStreamingPhase = this.contractStreamingPhase;
+    return {
+      'contractDraftComplete': ?contractDraftComplete,
+      'contractFinalized': ?contractFinalized,
+      'contractRelated': ?contractRelated,
+      'contractStreamingPhase': ?contractStreamingPhase,
+    };
+  }
+}
+
+/// A compacted replay of an in-flight turn: everything needed to render the
+/// turn's visible output so far, plus the position live events continue from.
+class TurnResumeSnapshot {
+  /// Compacted events reconstructing the turn's visible output, in render
+  /// order, using the same event shapes as live streaming.
+  core.List<StreamChatAiAssistantResponse>? events;
+
+  /// When the turn will be wound down if no client remains attached.
+  core.String? orphanDeadlineTime;
+
+  /// The position this snapshot represents.
+  ///
+  /// Live events follow with sequence_number strictly greater than this. When
+  /// lower than the resume_from_sequence_number the client requested, flushed
+  /// progress lags what the client already rendered: the client must discard
+  /// its rendered content of this turn beyond this position before applying the
+  /// snapshot.
+  core.String? resolvedSequenceNumber;
+
+  /// Identifies the turn being attached to.
+  core.String? turnId;
+
+  TurnResumeSnapshot({
+    this.events,
+    this.orphanDeadlineTime,
+    this.resolvedSequenceNumber,
+    this.turnId,
+  });
+
+  TurnResumeSnapshot.fromJson(core.Map json_)
+    : this(
+        events: (json_['events'] as core.List?)
+            ?.map(
+              (value) => StreamChatAiAssistantResponse.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+        orphanDeadlineTime: json_['orphanDeadlineTime'] as core.String?,
+        resolvedSequenceNumber: json_['resolvedSequenceNumber'] as core.String?,
+        turnId: json_['turnId'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final events = this.events;
+    final orphanDeadlineTime = this.orphanDeadlineTime;
+    final resolvedSequenceNumber = this.resolvedSequenceNumber;
+    final turnId = this.turnId;
+    return {
+      'events': ?events,
+      'orphanDeadlineTime': ?orphanDeadlineTime,
+      'resolvedSequenceNumber': ?resolvedSequenceNumber,
+      'turnId': ?turnId,
+    };
+  }
+}
+
+/// Represents a UI event payload.
+class UiEvent {
+  /// The JSON payload representing the A2UI surface.
+  core.String? jsonPayload;
+
+  /// The media type (MIME type) indicating the format of the UI event payload
+  /// (e.g., "application/json+a2ui").
+  core.String? mimeType;
+
+  UiEvent({this.jsonPayload, this.mimeType});
+
+  UiEvent.fromJson(core.Map json_)
+    : this(
+        jsonPayload: json_['jsonPayload'] as core.String?,
+        mimeType: json_['mimeType'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final jsonPayload = this.jsonPayload;
+    final mimeType = this.mimeType;
+    return {'jsonPayload': ?jsonPayload, 'mimeType': ?mimeType};
   }
 }
 

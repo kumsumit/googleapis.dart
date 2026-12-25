@@ -58,7 +58,7 @@
     "ownerDomain": "google.com",
     "ownerName": "Google",
     "protocol": "rest",
-    "revision": "20260817",
+    "revision": "20261019",
     "rootUrl": "https://cloudidentity.googleapis.com/",
     "servicePath": "",
     "title": "Cloud Identity API",
@@ -1264,7 +1264,7 @@
                             "type": "string"
                         },
                         "query": {
-                            "description": "Required. The search query. * Must be specified in [Common Expression Language](https://opensource.google/projects/cel). * Must contain equality operators on the parent, e.g. `parent == 'customers/{customer_id}'`. The `customer_id` must begin with \"C\" (for example, 'C046psxkn'). [Find your customer ID.] (https://support.google.com/cloudidentity/answer/10070793) * Can contain optional inclusion operators on `labels` such as `'cloudidentity.googleapis.com/groups.discussion_forum' in labels`). * Can contain an optional equality operator on `domain_name`. e.g. `domain_name == 'examplepetstore.com'` * Can contain optional `startsWith/contains/equality` operators on `group_key`, e.g. `group_key.startsWith('dev')`, `group_key.contains('dev'), group_key == 'dev@examplepetstore.com'` * Can contain optional `startsWith/contains/equality` operators on `display_name`, such as `display_name.startsWith('dev')` , `display_name.contains('dev')`, `display_name == 'dev'`",
+                            "description": "Required. The search query. * Must be specified in [Common Expression Language](https://opensource.google/projects/cel). See [CEL Introduction](https://github.com/google/cel-spec/blob/master/doc/intro.md) for CEL syntax usage and examples. * Must contain equality operators on the parent, e.g. `parent == 'customers/{customer_id}'`. The `customer_id` must begin with \"C\" (for example, 'C046psxkn'). [Find your customer ID.] (https://support.google.com/cloudidentity/answer/10070793) * Can contain optional inclusion operators on `labels` such as `'cloudidentity.googleapis.com/groups.discussion_forum' in labels`). * Can contain an optional equality operator on `domain_name`. e.g. `domain_name == 'examplepetstore.com'` * Can contain optional `startsWith/contains/equality` operators on `group_key`, e.g. `group_key.startsWith('dev')`, `group_key.contains('dev'), group_key == 'dev@examplepetstore.com'` * Can contain optional `startsWith/contains/equality` operators on `display_name`, such as `display_name.startsWith('dev')` , `display_name.contains('dev')`, `display_name == 'dev'` Examples: * Search for all discussion forums under a customer: `parent == 'customers/C046psxkn' && 'cloudidentity.googleapis.com/groups.discussion_forum' in labels` * Search for groups with key starting with 'sales': `parent == 'customers/C046psxkn' && group_key.startsWith('sales')` * Search for groups with display name containing 'test': `parent == 'customers/C046psxkn' && display_name.contains('test')`",
                             "location": "query",
                             "type": "string"
                         },
@@ -2668,6 +2668,21 @@
             },
             "type": "object"
         },
+        "ExternalId": {
+            "description": "Represents an external identifier that links a Group in the Cloud Identity Groups API with a corresponding entity in an external directory or identity provider.",
+            "id": "ExternalId",
+            "properties": {
+                "id": {
+                    "description": "Required. The unique identifier assigned by the external identity provider. The API does not enforce unique IDs across entities, but clients **must** ensure IDs are unique within their namespace.",
+                    "type": "string"
+                },
+                "namespace": {
+                    "description": "Required. The namespace in which the entity exists. The only supported namespace is `system/external`.",
+                    "type": "string"
+                }
+            },
+            "type": "object"
+        },
         "GetMembershipGraphMetadata": {
             "description": "Metadata of GetMembershipGraphResponse LRO. This is currently empty to permit future extensibility.",
             "id": "GetMembershipGraphMetadata",
@@ -3277,7 +3292,8 @@
                         "WINDOWS",
                         "MAC_OS",
                         "LINUX",
-                        "CHROME_OS"
+                        "CHROME_OS",
+                        "GOOGLEBOOK"
                     ],
                     "enumDescriptions": [
                         "Unknown device type",
@@ -3287,7 +3303,8 @@
                         "Device is a Windows device.",
                         "Device is a MacOS device.",
                         "Device is a Linux device.",
-                        "Device is a ChromeOS device."
+                        "Device is a ChromeOS device.",
+                        "Device is a Googlebook device."
                     ],
                     "readOnly": true,
                     "type": "string"
@@ -3761,6 +3778,13 @@
                 "dynamicGroupMetadata": {
                     "$ref": "DynamicGroupMetadata",
                     "description": "Optional. Dynamic group metadata like queries and status."
+                },
+                "externalIds": {
+                    "description": "Optional. External identifiers associated with the `Group`. Allows external identity providers and directory sync tools link their native unique identifiers with this group. The only supported namespace is `system/external`.",
+                    "items": {
+                        "$ref": "ExternalId"
+                    },
+                    "type": "array"
                 },
                 "groupKey": {
                     "$ref": "EntityKey",
@@ -4291,6 +4315,8 @@
                         "SHARED_DRIVE",
                         "CBCM_BROWSER",
                         "CHROME_OS_DEVICE",
+                        "PERSONAL_AGENT",
+                        "COWORKER_AGENT",
                         "OTHER"
                     ],
                     "enumDescriptions": [
@@ -4301,6 +4327,8 @@
                         "Represents Shared drive.",
                         "Represents a CBCM-managed Chrome Browser type.",
                         "Represents a ChromeOS-managed ChromeOS device type.",
+                        "Represents a Personal Agent type.",
+                        "Represents a Coworker Agent type.",
                         "Represents other type."
                     ],
                     "readOnly": true,

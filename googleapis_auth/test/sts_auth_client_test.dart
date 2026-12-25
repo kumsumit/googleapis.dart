@@ -26,6 +26,7 @@ void main() {
       scopes: ['s1'],
       baseClient: mockClient(expectClose: false, (Request request) async {
         if (request.url.toString() == 'https://sts.googleapis.com/v1/token') {
+          expectXGoogApiClientHeader(request);
           final body = jsonDecode(request.body) as Map<String, dynamic>;
           expect(body['subjectToken'], 'my-token');
           expect(body['audience'], 'my-audience');
@@ -109,4 +110,30 @@ void main() {
       );
     },
   );
+
+  test('StsAuthClient validates tokenUrl and universeDomain', () {
+    expect(
+      () => StsAuthClient(
+        credentialSource: const {'file': 'unused'},
+        audience: 'aud',
+        subjectTokenType: 'type',
+        tokenUrl: 'http://sts.s3nsapis.fr/v1/token',
+        scopes: const ['s1'],
+        baseClient: neverClient,
+      ),
+      throwsArgumentError,
+    );
+    expect(
+      () => StsAuthClient(
+        credentialSource: const {'file': 'unused'},
+        audience: 'aud',
+        subjectTokenType: 'type',
+        tokenUrl: 'https://sts.s3nsapis.fr/v1/token',
+        scopes: const ['s1'],
+        universeDomain: 'googleapis.com@evil.com',
+        baseClient: neverClient,
+      ),
+      throwsArgumentError,
+    );
+  });
 }

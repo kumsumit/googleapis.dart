@@ -9585,11 +9585,9 @@ class BulkDeleteResourcesRequest {
   /// Optional.
   core.String? until;
 
-  /// If set to true, the request will only perform a dry run.
+  /// If set to `true`, the request will only perform a dry run.
   ///
-  /// By default (once the behavior change is fully rolled out), this will
-  /// default to true. During the transition period, the default depends on the
-  /// Mendel flag status for the project.
+  /// By default this will default to `false`.
   ///
   /// Optional.
   core.bool? validateOnly;
@@ -10422,6 +10420,36 @@ class CryptoHashConfig {
     final cryptoKey = this.cryptoKey;
     final kmsWrapped = this.kmsWrapped;
     return {'cryptoKey': ?cryptoKey, 'kmsWrapped': ?kmsWrapped};
+  }
+}
+
+/// Defines a custom regular expression pattern to detect and redact in the
+/// image.
+class CustomRegex {
+  /// The capturing group indexes to redact.
+  ///
+  /// Optional.
+  core.List<core.int>? groupIndexes;
+
+  /// The regular expression pattern to match.
+  ///
+  /// Optional.
+  core.String? pattern;
+
+  CustomRegex({this.groupIndexes, this.pattern});
+
+  CustomRegex.fromJson(core.Map json_)
+    : this(
+        groupIndexes: (json_['groupIndexes'] as core.List?)
+            ?.map((value) => value as core.int)
+            .toList(),
+        pattern: json_['pattern'] as core.String?,
+      );
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final groupIndexes = this.groupIndexes;
+    final pattern = this.pattern;
+    return {'groupIndexes': ?groupIndexes, 'pattern': ?pattern};
   }
 }
 
@@ -11761,13 +11789,20 @@ class ExportDicomDataRequest {
   /// `roles/bigquery.dataEditor` and `roles/bigquery.jobUser`.
   GoogleCloudHealthcareV1DicomBigQueryDestination? bigqueryDestination;
 
+  /// Specifies the filter configuration.
+  DicomFilterConfig? filterConfig;
+
   /// The Cloud Storage output destination.
   ///
   /// The Cloud Healthcare Service Agent requires the
   /// `roles/storage.objectAdmin` Cloud IAM roles on the Cloud Storage location.
   GoogleCloudHealthcareV1DicomGcsDestination? gcsDestination;
 
-  ExportDicomDataRequest({this.bigqueryDestination, this.gcsDestination});
+  ExportDicomDataRequest({
+    this.bigqueryDestination,
+    this.filterConfig,
+    this.gcsDestination,
+  });
 
   ExportDicomDataRequest.fromJson(core.Map json_)
     : this(
@@ -11775,6 +11810,11 @@ class ExportDicomDataRequest {
             ? GoogleCloudHealthcareV1DicomBigQueryDestination.fromJson(
                 json_['bigqueryDestination']
                     as core.Map<core.String, core.dynamic>,
+              )
+            : null,
+        filterConfig: json_.containsKey('filterConfig')
+            ? DicomFilterConfig.fromJson(
+                json_['filterConfig'] as core.Map<core.String, core.dynamic>,
               )
             : null,
         gcsDestination: json_.containsKey('gcsDestination')
@@ -11786,9 +11826,11 @@ class ExportDicomDataRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bigqueryDestination = this.bigqueryDestination;
+    final filterConfig = this.filterConfig;
     final gcsDestination = this.gcsDestination;
     return {
       'bigqueryDestination': ?bigqueryDestination,
+      'filterConfig': ?filterConfig,
       'gcsDestination': ?gcsDestination,
     };
   }
@@ -13561,6 +13603,11 @@ class Image {
 
 /// Specifies how to handle de-identification of image pixels.
 class ImageConfig {
+  /// Custom regex patterns to redact from the image.
+  ///
+  /// Optional.
+  core.List<CustomRegex>? customRegexes;
+
   /// Determines how to redact text from image.
   ///
   /// Optional.
@@ -13573,14 +13620,27 @@ class ImageConfig {
   /// - "REDACT_NO_TEXT" : Do not redact text.
   core.String? textRedactionMode;
 
-  ImageConfig({this.textRedactionMode});
+  ImageConfig({this.customRegexes, this.textRedactionMode});
 
   ImageConfig.fromJson(core.Map json_)
-    : this(textRedactionMode: json_['textRedactionMode'] as core.String?);
+    : this(
+        customRegexes: (json_['customRegexes'] as core.List?)
+            ?.map(
+              (value) => CustomRegex.fromJson(
+                value as core.Map<core.String, core.dynamic>,
+              ),
+            )
+            .toList(),
+        textRedactionMode: json_['textRedactionMode'] as core.String?,
+      );
 
   core.Map<core.String, core.dynamic> toJson() {
+    final customRegexes = this.customRegexes;
     final textRedactionMode = this.textRedactionMode;
-    return {'textRedactionMode': ?textRedactionMode};
+    return {
+      'customRegexes': ?customRegexes,
+      'textRedactionMode': ?textRedactionMode,
+    };
   }
 }
 
@@ -16190,7 +16250,7 @@ class TagFilterList {
 typedef TestIamPermissionsRequest = $TestIamPermissionsRequest00;
 
 /// Response message for `TestIamPermissions` method.
-typedef TestIamPermissionsResponse = $PermissionsResponse;
+typedef TestIamPermissionsResponse = $TestIamPermissionsResponse00;
 
 class TextConfig {
   /// Transformations to apply to the detected data, overridden by

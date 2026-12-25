@@ -2305,7 +2305,7 @@ typedef Lien = $Lien;
 
 /// The request sent to the `ListAvailableOrgPolicyConstraints` method on the
 /// project, folder, or organization.
-typedef ListAvailableOrgPolicyConstraintsRequest = $Request08;
+typedef ListAvailableOrgPolicyConstraintsRequest = $Request09;
 
 /// The response returned from the `ListAvailableOrgPolicyConstraints` method.
 ///
@@ -2406,7 +2406,7 @@ class ListLiensResponse {
 }
 
 /// The request sent to the ListOrgPolicies method.
-typedef ListOrgPoliciesRequest = $Request08;
+typedef ListOrgPoliciesRequest = $Request09;
 
 /// The response returned from the `ListOrgPolicies` method.
 ///
@@ -2933,6 +2933,14 @@ class Project {
   /// Read-only.
   core.String? createTime;
 
+  /// If `true`, this project is a Management Project.
+  ///
+  /// A Management Project manages dedicated project groups for specific
+  /// purposes (e.g., agent management or app management).
+  ///
+  /// Output only.
+  core.bool? isManagementProject;
+
   /// The labels associated with this Project.
   ///
   /// Label keys must be between 1 and 63 characters long and must conform to
@@ -2957,6 +2965,19 @@ class Project {
   /// - "DELETE_IN_PROGRESS" : This lifecycle state is no longer used and not
   /// returned by the API.
   core.String? lifecycleState;
+
+  /// The type of Management Project.
+  ///
+  /// This field is only populated if `is_management_project` is `true`.
+  ///
+  /// Output only.
+  /// Possible string values are:
+  /// - "MANAGEMENT_TYPE_UNSPECIFIED" : Unspecified type.
+  /// - "SELF_MANAGED" : The Management Project is a self-managed project that
+  /// constitutes its own boundary.
+  /// - "HUB" : The Management Project is a hub project that manages resources
+  /// across a boundary.
+  core.String? managementType;
 
   /// The optional user-assigned display name of the Project.
   ///
@@ -2999,8 +3020,10 @@ class Project {
   Project({
     this.configuredCapabilities,
     this.createTime,
+    this.isManagementProject,
     this.labels,
     this.lifecycleState,
+    this.managementType,
     this.name,
     this.parent,
     this.projectId,
@@ -3014,10 +3037,12 @@ class Project {
             ?.map((value) => value as core.String)
             .toList(),
         createTime: json_['createTime'] as core.String?,
+        isManagementProject: json_['isManagementProject'] as core.bool?,
         labels: (json_['labels'] as core.Map<core.String, core.dynamic>?)?.map(
           (key, value) => core.MapEntry(key, value as core.String),
         ),
         lifecycleState: json_['lifecycleState'] as core.String?,
+        managementType: json_['managementType'] as core.String?,
         name: json_['name'] as core.String?,
         parent: json_.containsKey('parent')
             ? ResourceId.fromJson(
@@ -3034,8 +3059,10 @@ class Project {
   core.Map<core.String, core.dynamic> toJson() {
     final configuredCapabilities = this.configuredCapabilities;
     final createTime = this.createTime;
+    final isManagementProject = this.isManagementProject;
     final labels = this.labels;
     final lifecycleState = this.lifecycleState;
+    final managementType = this.managementType;
     final name = this.name;
     final parent = this.parent;
     final projectId = this.projectId;
@@ -3044,8 +3071,10 @@ class Project {
     return {
       'configuredCapabilities': ?configuredCapabilities,
       'createTime': ?createTime,
+      'isManagementProject': ?isManagementProject,
       'labels': ?labels,
       'lifecycleState': ?lifecycleState,
+      'managementType': ?managementType,
       'name': ?name,
       'parent': ?parent,
       'projectId': ?projectId,
@@ -3248,7 +3277,7 @@ typedef Status = $Status00;
 typedef TestIamPermissionsRequest = $TestIamPermissionsRequest00;
 
 /// Response message for `TestIamPermissions` method.
-typedef TestIamPermissionsResponse = $PermissionsResponse;
+typedef TestIamPermissionsResponse = $TestIamPermissionsResponse00;
 
 /// The request sent to the UndeleteProject method.
 typedef UndeleteProjectRequest = $Empty;

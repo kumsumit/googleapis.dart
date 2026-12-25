@@ -11,6 +11,21 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 
+/// Represents integers obtained while creating a Public key.
+@internal
+final class RSAPublicKey {
+  /// Modulus for public and private keys. Satisfies `n=p*q`.
+  final BigInt n;
+
+  /// Public key exponent. Satisfies `d*e=1 mod phi(n)`.
+  final BigInt e;
+
+  /// The number of bits used for the modulus. Usually 1024, 2048 or 4096 bits.
+  int get bitLength => n.bitLength;
+
+  RSAPublicKey(this.n, this.e);
+}
+
 /// Represents integers obtained while creating a Public/Private key pair.
 final class RSAPrivateKey {
   /// First prime number.
@@ -70,11 +85,8 @@ Uint8List rawSign(RSAPrivateKey key, List<int> bytes, int intendedLength) {
 BigInt _encryptInteger(RSAPrivateKey key, BigInt x) {
   // The following is equivalent to `(x % key.n).modPow(key.d, key.n)` but is
   // much more efficient. It exploits the fact that we have dmp1/dmq1.
-  var xp = (x % key.p).modPow(key.dmp1, key.p);
+  final xp = (x % key.p).modPow(key.dmp1, key.p);
   final xq = (x % key.q).modPow(key.dmq1, key.q);
-  while (xp < xq) {
-    xp += key.p;
-  }
   return ((((xp - xq) * key.coeff) % key.p) * key.q) + xq;
 }
 
@@ -87,7 +99,7 @@ BigInt bytes2BigInt(List<int> bytes) {
   return number;
 }
 
-@visibleForTesting
+@internal
 Uint8List integer2Bytes(BigInt integer, int intendedLength) {
   if (integer < BigInt.one) {
     throw ArgumentError('Only positive integers are supported.');

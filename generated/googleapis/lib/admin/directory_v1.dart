@@ -5571,8 +5571,6 @@ class UsersResource {
   /// Create a guest user with access to a
   /// [subset of Workspace capabilities](https://support.google.com/a/answer/16558545).
   ///
-  /// This feature is currently in Open Beta.
-  ///
   /// [request] - The metadata request object.
   ///
   /// Request parameters:
@@ -5706,21 +5704,28 @@ class UsersResource {
   /// the user isn't fully created due to propagation delay in our backends.
   /// Check the error details for the "User creation is not complete" message to
   /// see if this is the case. Retrying the calls after some time can help in
-  /// this case. If `resolveConflictAccount` is set to `true`, a `202` response
-  /// code means that a conflicting unmanaged account exists and was invited to
-  /// join the organization. A `409` response code means that a conflicting
-  /// account exists so the user wasn't created based on the
-  /// [handling unmanaged user accounts](https://support.google.com/a/answer/11112794)
-  /// option selected.
+  /// this case. If `resolve_conflict_account` is set to `true`, the option
+  /// selected for
+  /// [Find and add unmanaged users](https://knowledge.workspace.google.com/admin/users/find-and-add-unmanaged-users)
+  /// will apply to resolve conflicting accounts: - A `200` response code
+  /// indicates the user was created (or replaced an existing unmanaged personal
+  /// account). - A `202` response code means that a conflicting unmanaged
+  /// personal account exists and was invited to join the organization. - A
+  /// `409` response code means that a conflicting account exists so the user
+  /// wasn't created (e.g. based on the option selected to preserve the account,
+  /// or if the email conflicts with an unmanaged work account or existing
+  /// managed user). For details on resolving duplicate account errors, see
+  /// [Resolve duplicate account errors](https://knowledge.workspace.google.com/p/duplicate-account-errors)
+  /// and
+  /// [Transfer unmanaged work accounts](https://knowledge.workspace.google.com/p/unmanaged-work-accounts).
   ///
   /// [request] - The metadata request object.
   ///
   /// Request parameters:
   ///
-  /// [resolveConflictAccount] - Optional. If set to `true`, the option selected
-  /// for
-  /// [handling unmanaged user accounts](https://support.google.com/a/answer/11112794)
-  /// will apply. Default: `false`
+  /// [resolveConflictAccount] - Optional. Applies the option selected for
+  /// [Find and add unmanaged users](https://knowledge.workspace.google.com/admin/users/find-and-add-unmanaged-users)
+  /// to resolve conflicting accounts when set to `true`. Default: `false`
   ///
   /// [$fields] - Selector specifying which fields to include in a partial
   /// response.
@@ -9994,6 +9999,24 @@ class Domains2 {
 /// (google.protobuf.Empty); }
 typedef Empty = $Empty;
 
+/// Details regarding the expiration of this role assignment.
+///
+/// Used to automatically revoke access when the time limit is reached.
+class ExpirationDetails {
+  /// The specific timestamp when the role assignment expires.
+  core.String? expireTime;
+
+  ExpirationDetails({this.expireTime});
+
+  ExpirationDetails.fromJson(core.Map json_)
+    : this(expireTime: json_['expireTime'] as core.String?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final expireTime = this.expireTime;
+    return {'expireTime': ?expireTime};
+  }
+}
+
 /// External identifier used to link and identify this group across external
 /// directory systems.
 class ExternalId {
@@ -12049,6 +12072,11 @@ class RoleAssignment {
   /// ETag of the resource.
   core.String? etag;
 
+  /// Details regarding the expiration of this role assignment.
+  ///
+  /// Optional.
+  ExpirationDetails? expirationDetails;
+
   /// The type of the API resource.
   ///
   /// This is always `admin#directory#roleAssignment`.
@@ -12072,6 +12100,7 @@ class RoleAssignment {
     this.assigneeType,
     this.condition,
     this.etag,
+    this.expirationDetails,
     this.kind,
     this.orgUnitId,
     this.roleAssignmentId,
@@ -12085,6 +12114,12 @@ class RoleAssignment {
         assigneeType: json_['assigneeType'] as core.String?,
         condition: json_['condition'] as core.String?,
         etag: json_['etag'] as core.String?,
+        expirationDetails: json_.containsKey('expirationDetails')
+            ? ExpirationDetails.fromJson(
+                json_['expirationDetails']
+                    as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         kind: json_['kind'] as core.String?,
         orgUnitId: json_['orgUnitId'] as core.String?,
         roleAssignmentId: json_['roleAssignmentId'] as core.String?,
@@ -12097,6 +12132,7 @@ class RoleAssignment {
     final assigneeType = this.assigneeType;
     final condition = this.condition;
     final etag = this.etag;
+    final expirationDetails = this.expirationDetails;
     final kind = this.kind;
     final orgUnitId = this.orgUnitId;
     final roleAssignmentId = this.roleAssignmentId;
@@ -12107,6 +12143,7 @@ class RoleAssignment {
       'assigneeType': ?assigneeType,
       'condition': ?condition,
       'etag': ?etag,
+      'expirationDetails': ?expirationDetails,
       'kind': ?kind,
       'orgUnitId': ?orgUnitId,
       'roleAssignmentId': ?roleAssignmentId,

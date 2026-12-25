@@ -244,7 +244,8 @@ class ProjectsLocationsCloudLocationsResource {
   ///
   /// [pageSize] - Optional. The maximum number of cloud locations to return per
   /// page. The service might return fewer cloud locations than this value. If
-  /// unspecified, server will pick an appropriate default.
+  /// unspecified, at most 500 cloud locations will be returned. The maximum
+  /// value is 1000; values above 1000 will be coerced to 1000.
   ///
   /// [pageToken] - Optional. A token identifying a page of results the server
   /// should return. Provide page token returned by a previous
@@ -298,7 +299,8 @@ class ProjectsLocationsCloudLocationsResource {
   ///
   /// [pageSize] - Optional. The maximum number of cloud locations to return.
   /// The service might return fewer cloud locations than this value. If
-  /// unspecified, server will pick an appropriate default.
+  /// unspecified, at most 500 cloud locations will be returned. The maximum
+  /// value is 1000; values above 1000 will be coerced to 1000.
   ///
   /// [pageToken] - Optional. A token identifying a page of results the server
   /// should return. Provide Page token returned by a previous
@@ -379,6 +381,7 @@ class CloudLocation {
   /// - "CLOUD_LOCATION_TYPE_ZONE" : CloudLocation type for zone.
   /// - "CLOUD_LOCATION_TYPE_GDCC_ZONE" : CloudLocation type for Google
   /// Distributed Cloud Connected Zone.
+  /// - "CLOUD_LOCATION_TYPE_GLOBAL" : CloudLocation type for global.
   core.String? cloudLocationType;
 
   /// The provider of the cloud location.
@@ -409,6 +412,11 @@ class CloudLocation {
   /// Optional.
   core.String? displayName;
 
+  /// GCP-specific attributes.
+  ///
+  /// Optional.
+  GcpAttributes? gcpAttributes;
+
   /// Identifier.
   ///
   /// Name of the cloud location. Unique name of the cloud location including
@@ -429,6 +437,7 @@ class CloudLocation {
     this.cloudProvider,
     this.containingCloudLocation,
     this.displayName,
+    this.gcpAttributes,
     this.name,
     this.territoryCode,
   });
@@ -442,6 +451,11 @@ class CloudLocation {
         containingCloudLocation:
             json_['containingCloudLocation'] as core.String?,
         displayName: json_['displayName'] as core.String?,
+        gcpAttributes: json_.containsKey('gcpAttributes')
+            ? GcpAttributes.fromJson(
+                json_['gcpAttributes'] as core.Map<core.String, core.dynamic>,
+              )
+            : null,
         name: json_['name'] as core.String?,
         territoryCode: json_['territoryCode'] as core.String?,
       );
@@ -452,6 +466,7 @@ class CloudLocation {
     final cloudProvider = this.cloudProvider;
     final containingCloudLocation = this.containingCloudLocation;
     final displayName = this.displayName;
+    final gcpAttributes = this.gcpAttributes;
     final name = this.name;
     final territoryCode = this.territoryCode;
     return {
@@ -460,9 +475,32 @@ class CloudLocation {
       'cloudProvider': ?cloudProvider,
       'containingCloudLocation': ?containingCloudLocation,
       'displayName': ?displayName,
+      'gcpAttributes': ?gcpAttributes,
       'name': ?name,
       'territoryCode': ?territoryCode,
     };
+  }
+}
+
+/// GCP-specific attributes.
+class GcpAttributes {
+  /// The type of the cloud zone.
+  ///
+  /// Optional.
+  /// Possible string values are:
+  /// - "GCP_ZONE_TYPE_UNSPECIFIED" : Default value. Unspecified zone type.
+  /// - "GENERAL_PURPOSE" : General purpose zone type.
+  /// - "AI_ZONE" : AI zone type.
+  core.String? zoneType;
+
+  GcpAttributes({this.zoneType});
+
+  GcpAttributes.fromJson(core.Map json_)
+    : this(zoneType: json_['zoneType'] as core.String?);
+
+  core.Map<core.String, core.dynamic> toJson() {
+    final zoneType = this.zoneType;
+    return {'zoneType': ?zoneType};
   }
 }
 
